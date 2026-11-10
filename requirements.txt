@@ -1,0 +1,7 @@
+beautifulsoup4==4.14.3
+SudachiPy==0.6.10
+sudachidict_core==20260116
+lxml==6.0.1
+UnityPy>=1.25.3
+zstandard>=0.23.0
+pycryptodome>=3.20.0

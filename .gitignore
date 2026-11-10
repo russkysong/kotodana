@@ -1,0 +1,63 @@
+.worktrees/
+.DS_Store
+.wrangler/
+**/__pycache__/
+/JMdict*.gz
+/scripts/translation-batches/
+open-rezero-reader.command
+
+# Local-only rebuild inputs. output/ is ignored. Raw ncode, Anki packages,
+# and extracted notes stay on disk for rebuilds. Root *-reader.html is ignored
+# below (regenerate locally).
+sources/
+scripts/jlpt/
+output/manosaba-*.html
+/manosaba-act*.html
+/manosaba-common.html
+output/aai1-*.html
+/aai1-*.html
+output/aai2-*.html
+/aai2-*.html
+output/aa1-*.html
+/aa1-*.html
+scripts/local_game_paths.json
+
+# Browser-saved ncode chapter pages dropped at the repo root
+*『*.html
+
+# Playwright CLI session snapshots from local QA
+.playwright-cli/
+
+# AppleDouble resource forks (macOS Finder)
+._*
+
+# Generated build/output tree. Rebuild into output/ locally; do not re-commit.
+output/
+
+# Generated chapter/game readers at repo root (same content as output/).
+# Rebuild via scripts/build_readers.py / build_*_part.py / build_jlpt_reader.py /
+# build_wagahai.py etc. Sources + build scripts stay tracked.
+/*-reader.html
+# The shared page template (rezero-prologue-reader.html) contains story text,
+# so it stays local-only too and is covered by the rule above. Builders and
+# template tests need a local copy.
+
+# Large regenerable glossary / JLPT intermediates (rebuild locally from JMdict,
+# Anki JLPT decks, and translation queue). Verified / context / worldview layers
+# stay tracked — those are curated runtime inputs.
+scripts/glossary_translation_queue.json
+scripts/jmdict_subset.json
+scripts/glossary_auto_ko.json
+scripts/jlpt_ko.json
+scripts/jmdict_compound_allowlist.json
+
+# Aozora Wagahai source snapshots (download/rebuild via build_wagahai.py).
+aozora/
+
+# Impeccable visual QA screenshots — local design review only.
+.impeccable/review/
+
+# AAI2 remaster inserts / text corrections quote game dialogue, so they stay
+# local-only. aai2_script.py treats a missing file as "no edits".
+scripts/aai2_remaster_inserts.json
+scripts/aai2_text_corrections.json

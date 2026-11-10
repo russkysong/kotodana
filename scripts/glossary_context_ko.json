@@ -1,0 +1,1981 @@
+{
+  "entries": {
+    "それ␟それ": {
+      "lemma": "それ",
+      "reading": "それ",
+      "pos_ko": "대명사",
+      "meanings_ko": [
+        "그것"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N5"
+    },
+    "その␟その": {
+      "lemma": "その",
+      "reading": "その",
+      "pos_ko": "연체사 · 감동사",
+      "meanings_ko": [
+        "그"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N5"
+    },
+    "ない␟ない": {
+      "lemma": "ない",
+      "reading": "ない",
+      "pos_ko": "기타",
+      "meanings_ko": [
+        "…지 않다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "tophap",
+      "jlpt_level": "N4"
+    },
+    "なる␟なる": {
+      "lemma": "なる",
+      "reading": "なる",
+      "pos_ko": "5단동사 · 자동사",
+      "meanings_ko": [
+        "되다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N5"
+    },
+    "する␟する": {
+      "lemma": "する",
+      "reading": "する",
+      "pos_ko": "サ변동사 · 자동사",
+      "meanings_ko": [
+        "하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N5"
+    },
+    "言う␟いう": {
+      "lemma": "言う",
+      "reading": "いう",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "말하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N5"
+    },
+    "わかる␟わかる": {
+      "lemma": "わかる",
+      "reading": "わかる",
+      "pos_ko": "동사",
+      "meanings_ko": [
+        "알다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "tophap",
+      "jlpt_level": "N5"
+    },
+    "そんな␟そんな": {
+      "lemma": "そんな",
+      "reading": "そんな",
+      "pos_ko": "연체사 · 감동사",
+      "meanings_ko": [
+        "그런"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N5"
+    },
+    "これ␟これ": {
+      "lemma": "これ",
+      "reading": "これ",
+      "pos_ko": "대명사",
+      "meanings_ko": [
+        "이것"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N5"
+    },
+    "そこ␟そこ": {
+      "lemma": "そこ",
+      "reading": "そこ",
+      "pos_ko": "명사 · 대명사",
+      "meanings_ko": [
+        "거기"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N5"
+    },
+    "ここ␟ここ": {
+      "lemma": "ここ",
+      "reading": "ここ",
+      "pos_ko": "대명사",
+      "meanings_ko": [
+        "여기"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N5"
+    },
+    "しかし␟しかし": {
+      "lemma": "しかし",
+      "reading": "しかし",
+      "pos_ko": "기타",
+      "meanings_ko": [
+        "그러나",
+        "앞의 내용을 받아 화제를 전환할 때 사용하는 말"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "tophap",
+      "jlpt_level": "N4"
+    },
+    "かける␟かける": {
+      "lemma": "かける",
+      "reading": "かける",
+      "pos_ko": "1단동사 · 타동사",
+      "meanings_ko": [
+        "걸다",
+        "덮다 · 걸치다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N5"
+    },
+    "こう␟こう": {
+      "lemma": "こう",
+      "reading": "こう",
+      "pos_ko": "부사 감동사",
+      "meanings_ko": [
+        "이렇게"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "tophap",
+      "jlpt_level": "N3"
+    },
+    "出す␟だす": {
+      "lemma": "出す",
+      "reading": "だす",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "꺼내다",
+        "내다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N5"
+    },
+    "振る␟ふる": {
+      "lemma": "振る",
+      "reading": "ふる",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "흔들다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N3"
+    },
+    "別␟べつ": {
+      "lemma": "別",
+      "reading": "べつ",
+      "pos_ko": "명사 · 형용동사",
+      "meanings_ko": [
+        "다름"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N4"
+    },
+    "確か␟たしか": {
+      "lemma": "確か",
+      "reading": "たしか",
+      "pos_ko": "형용동사 · 부사",
+      "meanings_ko": [
+        "확실하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "通り␟とおり": {
+      "lemma": "通り",
+      "reading": "とおり",
+      "pos_ko": "명사 · 조수사",
+      "meanings_ko": [
+        "거리",
+        "종류 · 가지"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N4"
+    },
+    "引く␟ひく": {
+      "lemma": "引く",
+      "reading": "ひく",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "당기다 · 끌다",
+        "빼다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N4"
+    },
+    "あまり␟あまり": {
+      "lemma": "あまり",
+      "reading": "あまり",
+      "pos_ko": "명사 · 형용동사 · 부사",
+      "meanings_ko": [
+        "나머지",
+        "너무"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N5"
+    },
+    "抱く␟いだく": {
+      "lemma": "抱く",
+      "reading": "いだく",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "안다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "忘れる␟わすれる": {
+      "lemma": "忘れる",
+      "reading": "わすれる",
+      "pos_ko": "1단동사 · 타동사",
+      "meanings_ko": [
+        "잊다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N5"
+    },
+    "勢い␟いきおい": {
+      "lemma": "勢い",
+      "reading": "いきおい",
+      "pos_ko": "명사",
+      "meanings_ko": [
+        "기세"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "当てる␟あてる": {
+      "lemma": "当てる",
+      "reading": "あてる",
+      "pos_ko": "1단동사 · 타동사",
+      "meanings_ko": [
+        "맞히다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "切る␟きる": {
+      "lemma": "切る",
+      "reading": "きる",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "자르다 · 끊다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N5"
+    },
+    "決める␟きめる": {
+      "lemma": "決める",
+      "reading": "きめる",
+      "pos_ko": "1단동사 · 타동사",
+      "meanings_ko": [
+        "정하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N5"
+    },
+    "語る␟かたる": {
+      "lemma": "語る",
+      "reading": "かたる",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "이야기하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N3"
+    },
+    "助ける␟たすける": {
+      "lemma": "助ける",
+      "reading": "たすける",
+      "pos_ko": "1단동사 · 타동사",
+      "meanings_ko": [
+        "돕다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N3"
+    },
+    "抱える␟かかえる": {
+      "lemma": "抱える",
+      "reading": "かかえる",
+      "pos_ko": "1단동사 · 타동사",
+      "meanings_ko": [
+        "안다 · 끼다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "尽くす␟つくす": {
+      "lemma": "尽くす",
+      "reading": "つくす",
+      "pos_ko": "5단동사 · 자동사 · 타동사",
+      "meanings_ko": [
+        "있는 힘을 다하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "うまい␟うまい": {
+      "lemma": "うまい",
+      "reading": "うまい",
+      "pos_ko": "형용사",
+      "meanings_ko": [
+        "맛있다",
+        "능숙하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N4"
+    },
+    "止まる␟とまる": {
+      "lemma": "止まる",
+      "reading": "とまる",
+      "pos_ko": "5단동사 · 자동사",
+      "meanings_ko": [
+        "멈추다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N4"
+    },
+    "とても␟とても": {
+      "lemma": "とても",
+      "reading": "とても",
+      "pos_ko": "부사",
+      "meanings_ko": [
+        "매우"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N5"
+    },
+    "進む␟すすむ": {
+      "lemma": "進む",
+      "reading": "すすむ",
+      "pos_ko": "5단동사 · 자동사",
+      "meanings_ko": [
+        "나아가다",
+        "진행되다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N5"
+    },
+    "下げる␟さげる": {
+      "lemma": "下げる",
+      "reading": "さげる",
+      "pos_ko": "1단동사 · 타동사",
+      "meanings_ko": [
+        "걸다",
+        "치우다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N3"
+    },
+    "組む␟くむ": {
+      "lemma": "組む",
+      "reading": "くむ",
+      "pos_ko": "5단동사 · 자동사 · 타동사",
+      "meanings_ko": [
+        "짜다",
+        "손잡다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N3"
+    },
+    "青い␟あおい": {
+      "lemma": "青い",
+      "reading": "あおい",
+      "pos_ko": "형용사",
+      "meanings_ko": [
+        "파랗다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N5"
+    },
+    "負ける␟まける": {
+      "lemma": "負ける",
+      "reading": "まける",
+      "pos_ko": "1단동사 · 자동사 · 타동사",
+      "meanings_ko": [
+        "지다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N4"
+    },
+    "限り␟かぎり": {
+      "lemma": "限り",
+      "reading": "かぎり",
+      "pos_ko": "명사 · 부사",
+      "meanings_ko": [
+        "한계",
+        "한정",
+        "더할 나위 없다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "噛む␟かむ": {
+      "lemma": "噛む",
+      "reading": "かむ",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "물다",
+        "씹다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N4"
+    },
+    "方␟かた": {
+      "lemma": "方",
+      "reading": "かた",
+      "pos_ko": "명사",
+      "meanings_ko": [
+        "분"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N4"
+    },
+    "邪魔␟じゃま": {
+      "lemma": "邪魔",
+      "reading": "じゃま",
+      "pos_ko": "명사 · サ변동사 · 자동사 · 타동사 · 형용동사",
+      "meanings_ko": [
+        "방해 · 거추장스럽다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N4"
+    },
+    "訪れる␟おとずれる": {
+      "lemma": "訪れる",
+      "reading": "おとずれる",
+      "pos_ko": "1단동사 · 자동사 · 타동사",
+      "meanings_ko": [
+        "방문하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "仕方ない␟しかたない": {
+      "lemma": "仕方ない",
+      "reading": "しかたない",
+      "pos_ko": "형용사",
+      "meanings_ko": [
+        "어쩔 수 없다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N4"
+    },
+    "外す␟はずす": {
+      "lemma": "外す",
+      "reading": "はずす",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "떼다 · 풀다 · 벗다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "加える␟くわえる": {
+      "lemma": "加える",
+      "reading": "くわえる",
+      "pos_ko": "1단동사 · 타동사",
+      "meanings_ko": [
+        "더하다",
+        "포함시키다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N3"
+    },
+    "欲しい␟ほしい": {
+      "lemma": "欲しい",
+      "reading": "ほしい",
+      "pos_ko": "형용사",
+      "meanings_ko": [
+        "갖고 싶다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N5"
+    },
+    "押す␟おす": {
+      "lemma": "押す",
+      "reading": "おす",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "누르다 · 밀다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N4"
+    },
+    "当たる␟あたる": {
+      "lemma": "当たる",
+      "reading": "あたる",
+      "pos_ko": "5단동사 · 자동사 · 타동사",
+      "meanings_ko": [
+        "맞다",
+        "해당하다",
+        "당첨되다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N3"
+    },
+    "外れる␟はずれる": {
+      "lemma": "外れる",
+      "reading": "はずれる",
+      "pos_ko": "1단동사 · 자동사",
+      "meanings_ko": [
+        "빗나가다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "掲げる␟かかげる": {
+      "lemma": "掲げる",
+      "reading": "かかげる",
+      "pos_ko": "1단동사 · 타동사",
+      "meanings_ko": [
+        "내걸다",
+        "높이 들다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "苦しい␟くるしい": {
+      "lemma": "苦しい",
+      "reading": "くるしい",
+      "pos_ko": "형용사",
+      "meanings_ko": [
+        "힘들다 · 괴롭다",
+        "난처하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N3"
+    },
+    "負う␟おう": {
+      "lemma": "負う",
+      "reading": "おう",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "짊어지다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "受け取る␟うけとる": {
+      "lemma": "受け取る",
+      "reading": "うけとる",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "받다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N3"
+    },
+    "限る␟かぎる": {
+      "lemma": "限る",
+      "reading": "かぎる",
+      "pos_ko": "5단동사 · 자동사 · 타동사",
+      "meanings_ko": [
+        "한정하다 · 한정되다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "急␟きゅう": {
+      "lemma": "急",
+      "reading": "きゅう",
+      "pos_ko": "명사 · 형용동사",
+      "meanings_ko": [
+        "급하다",
+        "갑작스럽다",
+        "위급하다(急を告げる)"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N3"
+    },
+    "崩す␟くずす": {
+      "lemma": "崩す",
+      "reading": "くずす",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "무너뜨리다",
+        "잔돈으로 바꾸다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "拾う␟ひろう": {
+      "lemma": "拾う",
+      "reading": "ひろう",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "줍다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N4"
+    },
+    "沈む␟しずむ": {
+      "lemma": "沈む",
+      "reading": "しずむ",
+      "pos_ko": "5단동사 · 자동사",
+      "meanings_ko": [
+        "가라앉다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N3"
+    },
+    "俯く␟うつむく": {
+      "lemma": "俯く",
+      "reading": "うつむく",
+      "pos_ko": "동사",
+      "meanings_ko": [
+        "머리를 숙이다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "tophap",
+      "jlpt_level": "N1"
+    },
+    "迷う␟まよう": {
+      "lemma": "迷う",
+      "reading": "まよう",
+      "pos_ko": "5단동사 · 자동사",
+      "meanings_ko": [
+        "망설이다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N3"
+    },
+    "取れる␟とれる": {
+      "lemma": "取れる",
+      "reading": "とれる",
+      "pos_ko": "1단동사 · 자동사 · 타동사",
+      "meanings_ko": [
+        "사라지다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "崩れる␟くずれる": {
+      "lemma": "崩れる",
+      "reading": "くずれる",
+      "pos_ko": "1단동사 · 자동사",
+      "meanings_ko": [
+        "무너지다",
+        "흐트러지다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "裏切る␟うらぎる": {
+      "lemma": "裏切る",
+      "reading": "うらぎる",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "배신하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "緩める␟ゆるめる": {
+      "lemma": "緩める",
+      "reading": "ゆるめる",
+      "pos_ko": "1단동사 · 타동사",
+      "meanings_ko": [
+        "느슨하게 하다",
+        "완화하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "決まる␟きまる": {
+      "lemma": "決まる",
+      "reading": "きまる",
+      "pos_ko": "5단동사 · 자동사",
+      "meanings_ko": [
+        "정해지다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N5"
+    },
+    "引きずる␟ひきずる": {
+      "lemma": "引きずる",
+      "reading": "ひきずる",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "질질 끌다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "通る␟とおる": {
+      "lemma": "通る",
+      "reading": "とおる",
+      "pos_ko": "5단동사 · 자동사",
+      "meanings_ko": [
+        "지나다 · 통과하다",
+        "통하다",
+        "받아들여지다 · 통과되다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N4"
+    },
+    "飲む␟のむ": {
+      "lemma": "飲む",
+      "reading": "のむ",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "마시다 · (약을) 먹다 · 삼키다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N5"
+    },
+    "偉い␟えらい": {
+      "lemma": "偉い",
+      "reading": "えらい",
+      "pos_ko": "형용사",
+      "meanings_ko": [
+        "훌륭하다",
+        "지위가 높다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "七␟しち": {
+      "lemma": "七",
+      "reading": "しち",
+      "pos_ko": "명사",
+      "meanings_ko": [
+        "일곱"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "tophap",
+      "jlpt_level": "N5"
+    },
+    "仰ぐ␟あおぐ": {
+      "lemma": "仰ぐ",
+      "reading": "あおぐ",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "우러러보다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "浮く␟うく": {
+      "lemma": "浮く",
+      "reading": "うく",
+      "pos_ko": "5단동사 · 자동사",
+      "meanings_ko": [
+        "들뜨다",
+        "겉돌다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "操る␟あやつる": {
+      "lemma": "操る",
+      "reading": "あやつる",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "구사하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "砕ける␟くだける": {
+      "lemma": "砕ける",
+      "reading": "くだける",
+      "pos_ko": "1단동사 · 자동사",
+      "meanings_ko": [
+        "부서지다",
+        "격식이 없어지다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "ぶつかる␟ぶつかる": {
+      "lemma": "ぶつかる",
+      "reading": "ぶつかる",
+      "pos_ko": "5단동사 · 자동사",
+      "meanings_ko": [
+        "부딪치다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "買う␟かう": {
+      "lemma": "買う",
+      "reading": "かう",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "사다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N5"
+    },
+    "抱え込む␟かかえこむ": {
+      "lemma": "抱え込む",
+      "reading": "かかえこむ",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "떠맡다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "あそこ␟あそこ": {
+      "lemma": "あそこ",
+      "reading": "あそこ",
+      "pos_ko": "명사 · 대명사",
+      "meanings_ko": [
+        "저기"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N5"
+    },
+    "誘う␟さそう": {
+      "lemma": "誘う",
+      "reading": "さそう",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "유혹하다",
+        "불러일으키다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N4"
+    },
+    "前後␟ぜんご": {
+      "lemma": "前後",
+      "reading": "ぜんご",
+      "pos_ko": "명사 · 부사",
+      "meanings_ko": [
+        "앞뒤"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N3"
+    },
+    "散る␟ちる": {
+      "lemma": "散る",
+      "reading": "ちる",
+      "pos_ko": "5단동사 · 자동사",
+      "meanings_ko": [
+        "흩어지다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "差す␟さす": {
+      "lemma": "差す",
+      "reading": "さす",
+      "pos_ko": "5단동사 · 자동사 · 타동사",
+      "meanings_ko": [
+        "빛이 비치다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N3"
+    },
+    "近づく␟ちかづく": {
+      "lemma": "近づく",
+      "reading": "ちかづく",
+      "pos_ko": "동사",
+      "meanings_ko": [
+        "접근하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "tophap",
+      "jlpt_level": "N3"
+    },
+    "注ぐ␟そそぐ": {
+      "lemma": "注ぐ",
+      "reading": "そそぐ",
+      "pos_ko": "5단동사 · 자동사 · 타동사",
+      "meanings_ko": [
+        "붓다",
+        "흘러들다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N3"
+    },
+    "通う␟かよう": {
+      "lemma": "通う",
+      "reading": "かよう",
+      "pos_ko": "5단동사 · 자동사",
+      "meanings_ko": [
+        "다니다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N4"
+    },
+    "引き受ける␟ひきうける": {
+      "lemma": "引き受ける",
+      "reading": "ひきうける",
+      "pos_ko": "1단동사 · 타동사",
+      "meanings_ko": [
+        "인수하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N3"
+    },
+    "鮮やか␟あざやか": {
+      "lemma": "鮮やか",
+      "reading": "あざやか",
+      "pos_ko": "형용동사",
+      "meanings_ko": [
+        "선명하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "片付く␟かたづく": {
+      "lemma": "片付く",
+      "reading": "かたづく",
+      "pos_ko": "동사",
+      "meanings_ko": [
+        "정돈되다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "tophap",
+      "jlpt_level": "N3"
+    },
+    "様␟さま": {
+      "lemma": "様",
+      "reading": "さま",
+      "pos_ko": "명사 대명사 접사",
+      "meanings_ko": [
+        "모양",
+        "임"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "tophap",
+      "jlpt_level": "N4"
+    },
+    "施す␟ほどこす": {
+      "lemma": "施す",
+      "reading": "ほどこす",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "베풀다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "切り出す␟きりだす": {
+      "lemma": "切り出す",
+      "reading": "きりだす",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "잘라 내다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "塞がる␟ふさがる": {
+      "lemma": "塞がる",
+      "reading": "ふさがる",
+      "pos_ko": "5단동사 · 자동사",
+      "meanings_ko": [
+        "막히다",
+        "아물다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "打ち込む␟うちこむ": {
+      "lemma": "打ち込む",
+      "reading": "うちこむ",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "박아 넣다",
+        "몰두하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "フォロー␟ふぉろー": {
+      "lemma": "フォロー",
+      "reading": "ふぉろー",
+      "pos_ko": "명사 · サ변동사 · 타동사",
+      "meanings_ko": [
+        "지원하다",
+        "후속 조치하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "紛れる␟まぎれる": {
+      "lemma": "紛れる",
+      "reading": "まぎれる",
+      "pos_ko": "1단동사 · 자동사",
+      "meanings_ko": [
+        "뒤섞이다",
+        "잊히다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "付く␟つく": {
+      "lemma": "付く",
+      "reading": "つく",
+      "pos_ko": "5단동사 · 자동사",
+      "meanings_ko": [
+        "붙다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N5"
+    },
+    "押し込む␟おしこむ": {
+      "lemma": "押し込む",
+      "reading": "おしこむ",
+      "pos_ko": "동사",
+      "meanings_ko": [
+        "억지로 들어가다",
+        "억지로 밀어 넣다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "tophap",
+      "jlpt_level": "N1"
+    },
+    "繰り出す␟くりだす": {
+      "lemma": "繰り出す",
+      "reading": "くりだす",
+      "pos_ko": "5단동사 · 자동사 · 타동사",
+      "meanings_ko": [
+        "여럿이 몰려 나가다",
+        "잇달아 내보내다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "細かい␟こまかい": {
+      "lemma": "細かい",
+      "reading": "こまかい",
+      "pos_ko": "형용사",
+      "meanings_ko": [
+        "작다 · 세세하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N4"
+    },
+    "下りる␟おりる": {
+      "lemma": "下りる",
+      "reading": "おりる",
+      "pos_ko": "1단동사 · 자동사",
+      "meanings_ko": [
+        "내려가다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N5"
+    },
+    "曲がる␟まがる": {
+      "lemma": "曲がる",
+      "reading": "まがる",
+      "pos_ko": "5단동사 · 자동사",
+      "meanings_ko": [
+        "구부러지다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N5"
+    },
+    "託す␟たくす": {
+      "lemma": "託す",
+      "reading": "たくす",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "맡기다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "練る␟ねる": {
+      "lemma": "練る",
+      "reading": "ねる",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "반죽하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "募る␟つのる": {
+      "lemma": "募る",
+      "reading": "つのる",
+      "pos_ko": "5단동사 · 자동사 · 타동사",
+      "meanings_ko": [
+        "모집하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "引き取る␟ひきとる": {
+      "lemma": "引き取る",
+      "reading": "ひきとる",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "인수하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "効く␟きく": {
+      "lemma": "効く",
+      "reading": "きく",
+      "pos_ko": "5단동사 · 자동사",
+      "meanings_ko": [
+        "잘 작동하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "きつい␟きつい": {
+      "lemma": "きつい",
+      "reading": "きつい",
+      "pos_ko": "형용사",
+      "meanings_ko": [
+        "힘들다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N3"
+    },
+    "荒らす␟あらす": {
+      "lemma": "荒らす",
+      "reading": "あらす",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "황폐하게 하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "顧みる␟かえりみる": {
+      "lemma": "顧みる",
+      "reading": "かえりみる",
+      "pos_ko": "1단동사 · 타동사",
+      "meanings_ko": [
+        "돌이켜보다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "さっぱり␟さっぱり": {
+      "lemma": "さっぱり",
+      "reading": "さっぱり",
+      "pos_ko": "명사 · サ변동사 · 부사",
+      "meanings_ko": [
+        "산뜻하다 · 후련하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "ほどく␟ほどく": {
+      "lemma": "ほどく",
+      "reading": "ほどく",
+      "pos_ko": "동사",
+      "meanings_ko": [
+        "풀다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "tophap",
+      "jlpt_level": "N1"
+    },
+    "溜める␟ためる": {
+      "lemma": "溜める",
+      "reading": "ためる",
+      "pos_ko": "1단동사 · 타동사",
+      "meanings_ko": [
+        "모으다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "にじむ␟にじむ": {
+      "lemma": "にじむ",
+      "reading": "にじむ",
+      "pos_ko": "5단동사 · 자동사",
+      "meanings_ko": [
+        "번지다",
+        "배어 나오다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "天然␟てんねん": {
+      "lemma": "天然",
+      "reading": "てんねん",
+      "pos_ko": "명사",
+      "meanings_ko": [
+        "천연"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "一面␟いちめん": {
+      "lemma": "一面",
+      "reading": "いちめん",
+      "pos_ko": "명사 · 부사",
+      "meanings_ko": [
+        "일면",
+        "온통"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "帯␟おび": {
+      "lemma": "帯",
+      "reading": "おび",
+      "pos_ko": "명사",
+      "meanings_ko": [
+        "띠"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N3"
+    },
+    "取り付ける␟とりつける": {
+      "lemma": "取り付ける",
+      "reading": "とりつける",
+      "pos_ko": "1단동사 · 타동사",
+      "meanings_ko": [
+        "설치하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N3"
+    },
+    "隔てる␟へだてる": {
+      "lemma": "隔てる",
+      "reading": "へだてる",
+      "pos_ko": "1단동사 · 타동사",
+      "meanings_ko": [
+        "사이에 두다",
+        "멀리하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "手入れ␟ていれ": {
+      "lemma": "手入れ",
+      "reading": "ていれ",
+      "pos_ko": "명사 · サ변동사 · 타동사",
+      "meanings_ko": [
+        "손질"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "模様␟もよう": {
+      "lemma": "模様",
+      "reading": "もよう",
+      "pos_ko": "명사",
+      "meanings_ko": [
+        "무늬",
+        "상황 · 모습"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N3"
+    },
+    "くるむ␟くるむ": {
+      "lemma": "くるむ",
+      "reading": "くるむ",
+      "pos_ko": "동사",
+      "meanings_ko": [
+        "휩싸다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "tophap",
+      "jlpt_level": "N2"
+    },
+    "またぐ␟またぐ": {
+      "lemma": "またぐ",
+      "reading": "またぐ",
+      "pos_ko": "동사",
+      "meanings_ko": [
+        "가랑이를 벌리고 서다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "tophap",
+      "jlpt_level": "N2"
+    },
+    "賜る␟たまわる": {
+      "lemma": "賜る",
+      "reading": "たまわる",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "내려 주시다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "ぐらぐら␟ぐらぐら": {
+      "lemma": "ぐらぐら",
+      "reading": "ぐらぐら",
+      "pos_ko": "명사 · サ변동사 · 형용동사 · 부사",
+      "meanings_ko": [
+        "흔들흔들"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N3"
+    },
+    "ずるずる␟ずるずる": {
+      "lemma": "ずるずる",
+      "reading": "ずるずる",
+      "pos_ko": "형용동사 · 부사",
+      "meanings_ko": [
+        "질질 끌다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "くどい␟くどい": {
+      "lemma": "くどい",
+      "reading": "くどい",
+      "pos_ko": "형용사",
+      "meanings_ko": [
+        "장황하다 · 집요하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "仕舞う␟しまう": {
+      "lemma": "仕舞う",
+      "reading": "しまう",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "끝내다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "明ける␟あける": {
+      "lemma": "明ける",
+      "reading": "あける",
+      "pos_ko": "1단동사 · 자동사",
+      "meanings_ko": [
+        "날이 새다 · (새해가) 밝다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N3"
+    },
+    "拍子␟ひょうし": {
+      "lemma": "拍子",
+      "reading": "ひょうし",
+      "pos_ko": "명사",
+      "meanings_ko": [
+        "박자"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "あくどい␟あくどい": {
+      "lemma": "あくどい",
+      "reading": "あくどい",
+      "pos_ko": "형용사",
+      "meanings_ko": [
+        "악랄하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "版␟ばん": {
+      "lemma": "版",
+      "reading": "ばん",
+      "pos_ko": "명사 접사",
+      "meanings_ko": [
+        "판목・인쇄판",
+        "인쇄・출판"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "tophap",
+      "jlpt_level": "N1"
+    },
+    "芳しい␟かんばしい": {
+      "lemma": "芳しい",
+      "reading": "かんばしい",
+      "pos_ko": "형용사",
+      "meanings_ko": [
+        "향기롭다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "初め␟はじめ": {
+      "lemma": "初め",
+      "reading": "はじめ",
+      "pos_ko": "명사 · 부사",
+      "meanings_ko": [
+        "처음"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "勘定␟かんじょう": {
+      "lemma": "勘定",
+      "reading": "かんじょう",
+      "pos_ko": "명사 · サ변동사 · 타동사",
+      "meanings_ko": [
+        "계산"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "書き込む␟かきこむ": {
+      "lemma": "書き込む",
+      "reading": "かきこむ",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "기입하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "染み␟しみ": {
+      "lemma": "染み",
+      "reading": "しみ",
+      "pos_ko": "명사",
+      "meanings_ko": [
+        "얼룩"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N3"
+    },
+    "機構␟きこう": {
+      "lemma": "機構",
+      "reading": "きこう",
+      "pos_ko": "명사",
+      "meanings_ko": [
+        "기구"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "かすれる␟かすれる": {
+      "lemma": "かすれる",
+      "reading": "かすれる",
+      "pos_ko": "1단동사 · 자동사",
+      "meanings_ko": [
+        "희미해지다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "かぶる␟かぶる": {
+      "lemma": "かぶる",
+      "reading": "かぶる",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "뒤집어쓰다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N5"
+    },
+    "衆␟しゅう": {
+      "lemma": "衆",
+      "reading": "しゅう",
+      "pos_ko": "명사 접사",
+      "meanings_ko": [
+        "많은 사람",
+        "사람이 많음"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "tophap",
+      "jlpt_level": "N1"
+    },
+    "賄う␟まかなう": {
+      "lemma": "賄う",
+      "reading": "まかなう",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "조달하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "保存␟ほぞん": {
+      "lemma": "保存",
+      "reading": "ほぞん",
+      "pos_ko": "명사 · サ변동사 · 타동사",
+      "meanings_ko": [
+        "보존하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N3"
+    },
+    "利口␟りこう": {
+      "lemma": "利口",
+      "reading": "りこう",
+      "pos_ko": "명사 · 형용동사",
+      "meanings_ko": [
+        "영리하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "傷つく␟きずつく": {
+      "lemma": "傷つく",
+      "reading": "きずつく",
+      "pos_ko": "동사",
+      "meanings_ko": [
+        "다치다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "tophap",
+      "jlpt_level": "N1"
+    },
+    "写す␟うつす": {
+      "lemma": "写す",
+      "reading": "うつす",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "베끼다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N4"
+    },
+    "たるむ␟たるむ": {
+      "lemma": "たるむ",
+      "reading": "たるむ",
+      "pos_ko": "동사",
+      "meanings_ko": [
+        "느슨해지다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "tophap",
+      "jlpt_level": "N1"
+    },
+    "所␟ところ": {
+      "lemma": "所",
+      "reading": "ところ",
+      "pos_ko": "명사 · 부사",
+      "meanings_ko": [
+        "곳"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N5"
+    },
+    "綻びる␟ほころびる": {
+      "lemma": "綻びる",
+      "reading": "ほころびる",
+      "pos_ko": "1단동사 · 자동사",
+      "meanings_ko": [
+        "미소 짓다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "耳␟みみ": {
+      "lemma": "耳",
+      "reading": "みみ",
+      "pos_ko": "명사",
+      "meanings_ko": [
+        "귀"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N5"
+    },
+    "冷やかす␟ひやかす": {
+      "lemma": "冷やかす",
+      "reading": "ひやかす",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "놀리다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "籠もる␟こもる": {
+      "lemma": "籠もる",
+      "reading": "こもる",
+      "pos_ko": "5단동사 · 자동사",
+      "meanings_ko": [
+        "틀어박히다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N1"
+    },
+    "設定␟せってい": {
+      "lemma": "設定",
+      "reading": "せってい",
+      "pos_ko": "명사 동사",
+      "meanings_ko": [
+        "설정"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "tophap",
+      "jlpt_level": "N1"
+    },
+    "子␟こ": {
+      "lemma": "子",
+      "reading": "こ",
+      "pos_ko": "명사",
+      "meanings_ko": [
+        "아이"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N5"
+    },
+    "代わり␟かわり": {
+      "lemma": "代わり",
+      "reading": "かわり",
+      "pos_ko": "명사",
+      "meanings_ko": [
+        "대신"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N4"
+    },
+    "戻す␟もどす": {
+      "lemma": "戻す",
+      "reading": "もどす",
+      "pos_ko": "5단동사 · 타동사",
+      "meanings_ko": [
+        "되돌리다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "max",
+      "jlpt_level": "N2"
+    },
+    "天下␟てんか": {
+      "lemma": "天下",
+      "reading": "てんか",
+      "pos_ko": "명사",
+      "meanings_ko": [
+        "천하・세상"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "tophap",
+      "jlpt_level": "N1"
+    },
+    "間␟ま": {
+      "lemma": "間",
+      "reading": "ま",
+      "pos_ko": "명사 접사",
+      "meanings_ko": [
+        "사이"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "tophap",
+      "jlpt_level": "N3"
+    }
+  },
+  "occurrence_overrides": {
+    "arc-01-003␟L117␟青く␟青い␟0": {
+      "lemma": "青い",
+      "reading": "あおい",
+      "pos_ko": "형용사",
+      "meanings_ko": [
+        "(얼굴이) 창백하다"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "arc-01-003␟L117␟青く␟青い␟0",
+      "jlpt_level": "N5"
+    },
+    "arc-01-001␟L89␟通り␟通り␟0": {
+      "lemma": "通り",
+      "reading": "とおり",
+      "pos_ko": "명사 · 조수사",
+      "meanings_ko": [
+        "~대로"
+      ],
+      "status": "jlpt",
+      "source": "jlpt-context",
+      "source_id": "arc-01-001␟L89␟通り␟通り␟0",
+      "jlpt_level": "N4"
+    }
+  }
+}

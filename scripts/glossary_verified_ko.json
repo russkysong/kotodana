@@ -1,0 +1,6221 @@
+{
+  "entries": {
+    "あながち␟あながち": {
+      "lemma": "あながち",
+      "meanings_ko": [
+        "반드시; 꼭 (부정과 함께)"
+      ],
+      "pos_ko": "부사",
+      "reading": "あながち",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:あながち",
+      "status": "verified"
+    },
+    "あり得ない␟ありえない": {
+      "lemma": "あり得ない",
+      "meanings_ko": [
+        "있을 수 없다"
+      ],
+      "pos_ko": "표현",
+      "reading": "ありえない",
+      "source": "prologue-reader",
+      "source_id": "L19",
+      "status": "verified"
+    },
+    "あるいは␟あるいは": {
+      "lemma": "あるいは",
+      "meanings_ko": [
+        "또는; 혹은"
+      ],
+      "pos_ko": "접속사",
+      "reading": "あるいは",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:あるいは",
+      "status": "verified"
+    },
+    "あんまり␟あんまり": {
+      "lemma": "あんまり",
+      "meanings_ko": [
+        "그다지; 너무"
+      ],
+      "pos_ko": "부사",
+      "reading": "あんまり",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:あんまり",
+      "status": "verified"
+    },
+    "いかにも␟いかにも": {
+      "lemma": "いかにも",
+      "meanings_ko": [
+        "과연; 정말로; 누가 봐도"
+      ],
+      "pos_ko": "부사",
+      "reading": "いかにも",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:いかにも",
+      "status": "verified"
+    },
+    "いきなり␟いきなり": {
+      "lemma": "いきなり",
+      "meanings_ko": [
+        "갑자기; 다짜고짜"
+      ],
+      "pos_ko": "부사",
+      "reading": "いきなり",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:いきなり",
+      "status": "verified"
+    },
+    "いっそ␟いっそ": {
+      "lemma": "いっそ",
+      "meanings_ko": [
+        "차라리"
+      ],
+      "pos_ko": "부사",
+      "reading": "いっそ",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:いっそ",
+      "status": "verified"
+    },
+    "いったい␟いったい": {
+      "lemma": "いったい",
+      "meanings_ko": [
+        "도대체"
+      ],
+      "pos_ko": "부사",
+      "reading": "いったい",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:いったい",
+      "status": "verified"
+    },
+    "いよいよ␟いよいよ": {
+      "lemma": "いよいよ",
+      "meanings_ko": [
+        "드디어; 마침내; 더욱"
+      ],
+      "pos_ko": "부사",
+      "reading": "いよいよ",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:いよいよ",
+      "status": "verified"
+    },
+    "うつ伏せ␟うつぶせ": {
+      "lemma": "うつ伏せ",
+      "meanings_ko": [
+        "엎드린 자세"
+      ],
+      "pos_ko": "명사",
+      "reading": "うつぶせ",
+      "source": "prologue-reader",
+      "source_id": "L3",
+      "status": "verified"
+    },
+    "おかげ␟おかげ": {
+      "lemma": "おかげ",
+      "meanings_ko": [
+        "덕분"
+      ],
+      "pos_ko": "명사",
+      "reading": "おかげ",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:おかげ",
+      "status": "verified"
+    },
+    "おどける␟おどける": {
+      "lemma": "おどける",
+      "meanings_ko": [
+        "익살을 부리다; 장난스럽게 굴다"
+      ],
+      "pos_ko": "동사",
+      "reading": "おどける",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:おどける",
+      "status": "verified"
+    },
+    "おぼつかない␟おぼつかない": {
+      "lemma": "おぼつかない",
+      "meanings_ko": [
+        "미덥지 않다; 위태롭다"
+      ],
+      "pos_ko": "형용사",
+      "reading": "おぼつかない",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:おぼつかない",
+      "status": "verified"
+    },
+    "お前␟おまえ": {
+      "lemma": "お前",
+      "meanings_ko": [
+        "너"
+      ],
+      "pos_ko": "대명사",
+      "reading": "おまえ",
+      "source": "prologue-reader",
+      "source_id": "L74",
+      "status": "verified"
+    },
+    "かすか␟かすか": {
+      "lemma": "かすか",
+      "meanings_ko": [
+        "희미하다"
+      ],
+      "pos_ko": "형용동사",
+      "reading": "かすか",
+      "source": "prologue-reader",
+      "source_id": "L60",
+      "status": "verified"
+    },
+    "かもしれない␟かもしれない": {
+      "lemma": "かもしれない",
+      "meanings_ko": [
+        "~일지도 모른다"
+      ],
+      "pos_ko": "문형",
+      "reading": "かもしれない",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:かもしれない",
+      "status": "verified"
+    },
+    "ことごとく␟ことごとく": {
+      "lemma": "ことごとく",
+      "meanings_ko": [
+        "모조리; 하나같이"
+      ],
+      "pos_ko": "부사",
+      "reading": "ことごとく",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:ことごとく",
+      "status": "verified"
+    },
+    "ことにする␟ことにする": {
+      "lemma": "ことにする",
+      "meanings_ko": [
+        "~하기로 하다"
+      ],
+      "pos_ko": "문형",
+      "reading": "ことにする",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:ことにする",
+      "status": "verified"
+    },
+    "ことになる␟ことになる": {
+      "lemma": "ことになる",
+      "meanings_ko": [
+        "~하게 되다; ~라는 결론이 나다"
+      ],
+      "pos_ko": "문형",
+      "reading": "ことになる",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:ことになる",
+      "status": "verified"
+    },
+    "こぼす␟こぼす": {
+      "lemma": "こぼす",
+      "meanings_ko": [
+        "흘리다; 푸념하다"
+      ],
+      "pos_ko": "동사",
+      "reading": "こぼす",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:こぼす",
+      "status": "verified"
+    },
+    "こぼれ出る␟こぼれでる": {
+      "lemma": "こぼれ出る",
+      "meanings_ko": [
+        "흘러나오다, 넘쳐 나오다"
+      ],
+      "pos_ko": "동사",
+      "reading": "こぼれでる",
+      "source": "prologue-reader",
+      "source_id": "L11",
+      "status": "verified"
+    },
+    "こみ上げる␟こみあげる": {
+      "lemma": "こみ上げる",
+      "meanings_ko": [
+        "치밀어 오르다"
+      ],
+      "pos_ko": "동사",
+      "reading": "こみあげる",
+      "source": "prologue-reader",
+      "source_id": "L12",
+      "status": "verified"
+    },
+    "さすが␟さすが": {
+      "lemma": "さすが",
+      "meanings_ko": [
+        "역시; 과연"
+      ],
+      "pos_ko": "부사",
+      "reading": "さすが",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:さすが",
+      "status": "verified"
+    },
+    "さながら␟さながら": {
+      "lemma": "さながら",
+      "meanings_ko": [
+        "마치; 흡사"
+      ],
+      "pos_ko": "부사",
+      "reading": "さながら",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:さながら",
+      "status": "verified"
+    },
+    "ざるを得ない␟ざるをえない": {
+      "lemma": "ざるを得ない",
+      "meanings_ko": [
+        "~하지 않을 수 없다"
+      ],
+      "pos_ko": "문형",
+      "reading": "ざるをえない",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:ざるを得ない",
+      "status": "verified"
+    },
+    "しかない␟しかない": {
+      "lemma": "しかない",
+      "meanings_ko": [
+        "~할 수밖에 없다"
+      ],
+      "pos_ko": "문형",
+      "reading": "しかない",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:しかない",
+      "status": "verified"
+    },
+    "しかめる␟しかめる": {
+      "lemma": "しかめる",
+      "meanings_ko": [
+        "찌푸리다"
+      ],
+      "pos_ko": "동사",
+      "reading": "しかめる",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:しかめる",
+      "status": "verified"
+    },
+    "すでに␟すでに": {
+      "lemma": "すでに",
+      "meanings_ko": [
+        "이미; 벌써"
+      ],
+      "pos_ko": "부사",
+      "reading": "すでに",
+      "source": "prologue-reader",
+      "source_id": "L4",
+      "status": "verified"
+    },
+    "すなわち␟すなわち": {
+      "lemma": "すなわち",
+      "meanings_ko": [
+        "즉; 다시 말해"
+      ],
+      "pos_ko": "접속사",
+      "reading": "すなわち",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:すなわち",
+      "status": "verified"
+    },
+    "ずっと␟ずっと": {
+      "lemma": "ずっと",
+      "meanings_ko": [
+        "계속; 훨씬"
+      ],
+      "pos_ko": "부사",
+      "reading": "ずっと",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:ずっと",
+      "status": "verified"
+    },
+    "せき込む␟せきこむ": {
+      "lemma": "せき込む",
+      "meanings_ko": [
+        "기침을 몰아쉬다, 사레들리다"
+      ],
+      "pos_ko": "동사",
+      "reading": "せきこむ",
+      "source": "prologue-reader",
+      "source_id": "L12",
+      "status": "verified"
+    },
+    "せめて␟せめて": {
+      "lemma": "せめて",
+      "meanings_ko": [
+        "적어도; 하다못해"
+      ],
+      "pos_ko": "부사",
+      "reading": "せめて",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:せめて",
+      "status": "verified"
+    },
+    "そういう␟そういう": {
+      "lemma": "そういう",
+      "meanings_ko": [
+        "그러한; 그런 식의"
+      ],
+      "pos_ko": "연체사",
+      "reading": "そういう",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:そういう",
+      "status": "verified"
+    },
+    "そっと␟そっと": {
+      "lemma": "そっと",
+      "meanings_ko": [
+        "살며시; 가만히"
+      ],
+      "pos_ko": "부사",
+      "reading": "そっと",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:そっと",
+      "status": "verified"
+    },
+    "そのまま␟そのまま": {
+      "lemma": "そのまま",
+      "meanings_ko": [
+        "그대로"
+      ],
+      "pos_ko": "부사",
+      "reading": "そのまま",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:そのまま",
+      "status": "verified"
+    },
+    "そもそも␟そもそも": {
+      "lemma": "そもそも",
+      "meanings_ko": [
+        "애초에; 도대체"
+      ],
+      "pos_ko": "부사·접속사",
+      "reading": "そもそも",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:そもそも",
+      "status": "verified"
+    },
+    "たまたま␟たまたま": {
+      "lemma": "たまたま",
+      "meanings_ko": [
+        "우연히; 마침"
+      ],
+      "pos_ko": "부사",
+      "reading": "たまたま",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:たまたま",
+      "status": "verified"
+    },
+    "ちょっとした␟ちょっとした": {
+      "lemma": "ちょっとした",
+      "meanings_ko": [
+        "제법 되는; 사소한"
+      ],
+      "pos_ko": "연체 표현",
+      "reading": "ちょっとした",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:ちょっとした",
+      "status": "verified"
+    },
+    "ついに␟ついに": {
+      "lemma": "ついに",
+      "meanings_ko": [
+        "마침내; 결국"
+      ],
+      "pos_ko": "부사",
+      "reading": "ついに",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:ついに",
+      "status": "verified"
+    },
+    "つむる␟つむる": {
+      "lemma": "つむる",
+      "meanings_ko": [
+        "눈을 감다"
+      ],
+      "pos_ko": "동사",
+      "reading": "つむる",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:つむる",
+      "status": "verified"
+    },
+    "てしまう␟てしまう": {
+      "lemma": "てしまう",
+      "meanings_ko": [
+        "~해 버리다; ~하고 말다"
+      ],
+      "pos_ko": "보조 표현",
+      "reading": "てしまう",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:てしまう",
+      "status": "verified"
+    },
+    "というわけだ␟というわけだ": {
+      "lemma": "というわけだ",
+      "meanings_ko": [
+        "그런 셈이다; 그런 이유다"
+      ],
+      "pos_ko": "문형",
+      "reading": "というわけだ",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:というわけだ",
+      "status": "verified"
+    },
+    "といったところ␟といったところ": {
+      "lemma": "といったところ",
+      "meanings_ko": [
+        "~정도; ~라고 할 만한 수준"
+      ],
+      "pos_ko": "문형",
+      "reading": "といったところ",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:といったところ",
+      "status": "verified"
+    },
+    "とうとう␟とうとう": {
+      "lemma": "とうとう",
+      "meanings_ko": [
+        "마침내; 결국"
+      ],
+      "pos_ko": "부사",
+      "reading": "とうとう",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:とうとう",
+      "status": "verified"
+    },
+    "ともあれ␟ともあれ": {
+      "lemma": "ともあれ",
+      "meanings_ko": [
+        "어쨌든; 아무튼"
+      ],
+      "pos_ko": "접속사",
+      "reading": "ともあれ",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:ともあれ",
+      "status": "verified"
+    },
+    "ともかく␟ともかく": {
+      "lemma": "ともかく",
+      "meanings_ko": [
+        "어쨌든; 여하튼"
+      ],
+      "pos_ko": "부사",
+      "reading": "ともかく",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:ともかく",
+      "status": "verified"
+    },
+    "どういう␟どういう": {
+      "lemma": "どういう",
+      "meanings_ko": [
+        "어떠한; 무슨"
+      ],
+      "pos_ko": "연체사",
+      "reading": "どういう",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:どういう",
+      "status": "verified"
+    },
+    "どうしても␟どうしても": {
+      "lemma": "どうしても",
+      "meanings_ko": [
+        "아무래도; 어떻게 해서든"
+      ],
+      "pos_ko": "부사",
+      "reading": "どうしても",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:どうしても",
+      "status": "verified"
+    },
+    "どうにも␟どうにも": {
+      "lemma": "どうにも",
+      "meanings_ko": [
+        "도무지; 어떻게 해도"
+      ],
+      "pos_ko": "부사",
+      "reading": "どうにも",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:どうにも",
+      "status": "verified"
+    },
+    "どうにもならない␟どうにもならない": {
+      "lemma": "どうにもならない",
+      "meanings_ko": [
+        "어찌할 도리가 없다"
+      ],
+      "pos_ko": "관용 표현",
+      "reading": "どうにもならない",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:どうにもならない",
+      "status": "verified"
+    },
+    "どうやら␟どうやら": {
+      "lemma": "どうやら",
+      "meanings_ko": [
+        "아무래도; 어떻게든"
+      ],
+      "pos_ko": "부사",
+      "reading": "どうやら",
+      "source": "prologue-reader",
+      "source_id": "L27",
+      "status": "verified"
+    },
+    "どころではない␟どころではない": {
+      "lemma": "どころではない",
+      "meanings_ko": [
+        "~할 상황이 아니다"
+      ],
+      "pos_ko": "문형",
+      "reading": "どころではない",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:どころではない",
+      "status": "verified"
+    },
+    "ないことには␟ないことには": {
+      "lemma": "ないことには",
+      "meanings_ko": [
+        "~하지 않고서는"
+      ],
+      "pos_ko": "문형",
+      "reading": "ないことには",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:ないことには",
+      "status": "verified"
+    },
+    "なおさら␟なおさら": {
+      "lemma": "なおさら",
+      "meanings_ko": [
+        "더욱더; 더더욱"
+      ],
+      "pos_ko": "부사",
+      "reading": "なおさら",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:なおさら",
+      "status": "verified"
+    },
+    "なおも␟なおも": {
+      "lemma": "なおも",
+      "meanings_ko": [
+        "그래도 계속; 여전히"
+      ],
+      "pos_ko": "부사",
+      "reading": "なおも",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:なおも",
+      "status": "verified"
+    },
+    "なかなか␟なかなか": {
+      "lemma": "なかなか",
+      "meanings_ko": [
+        "좀처럼; 제법"
+      ],
+      "pos_ko": "부사",
+      "reading": "なかなか",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:なかなか",
+      "status": "verified"
+    },
+    "なんだか␟なんだか": {
+      "lemma": "なんだか",
+      "meanings_ko": [
+        "왠지; 어쩐지"
+      ],
+      "pos_ko": "부사",
+      "reading": "なんだか",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:なんだか",
+      "status": "verified"
+    },
+    "なんとなく␟なんとなく": {
+      "lemma": "なんとなく",
+      "meanings_ko": [
+        "왠지 모르게; 어쩐지"
+      ],
+      "pos_ko": "부사",
+      "reading": "なんとなく",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:なんとなく",
+      "status": "verified"
+    },
+    "にすぎない␟にすぎない": {
+      "lemma": "にすぎない",
+      "meanings_ko": [
+        "~에 지나지 않다"
+      ],
+      "pos_ko": "문형",
+      "reading": "にすぎない",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:にすぎない",
+      "status": "verified"
+    },
+    "にもかかわらず␟にもかかわらず": {
+      "lemma": "にもかかわらず",
+      "meanings_ko": [
+        "~임에도 불구하고"
+      ],
+      "pos_ko": "접속 표현",
+      "reading": "にもかかわらず",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:にもかかわらず",
+      "status": "verified"
+    },
+    "に違いない␟にちがいない": {
+      "lemma": "に違いない",
+      "meanings_ko": [
+        "틀림없이 ~이다"
+      ],
+      "pos_ko": "문형",
+      "reading": "にちがいない",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:に違いない",
+      "status": "verified"
+    },
+    "のたうち回る␟のたうちまわる": {
+      "lemma": "のたうち回る",
+      "meanings_ko": [
+        "몸부림치며 뒹굴다"
+      ],
+      "pos_ko": "동사",
+      "reading": "のたうちまわる",
+      "source": "prologue-reader",
+      "source_id": "L30",
+      "status": "verified"
+    },
+    "はたして␟はたして": {
+      "lemma": "はたして",
+      "meanings_ko": [
+        "과연; 예상대로"
+      ],
+      "pos_ko": "부사",
+      "reading": "はたして",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:はたして",
+      "status": "verified"
+    },
+    "ひきこもる␟ひきこもる": {
+      "lemma": "ひきこもる",
+      "meanings_ko": [
+        "틀어박히다; 은둔하다"
+      ],
+      "pos_ko": "동사",
+      "reading": "ひきこもる",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:ひきこもる",
+      "status": "verified"
+    },
+    "ひたすら␟ひたすら": {
+      "lemma": "ひたすら",
+      "meanings_ko": [
+        "오로지; 한결같이"
+      ],
+      "pos_ko": "부사",
+      "reading": "ひたすら",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:ひたすら",
+      "status": "verified"
+    },
+    "ひとまず␟ひとまず": {
+      "lemma": "ひとまず",
+      "meanings_ko": [
+        "우선; 일단"
+      ],
+      "pos_ko": "부사",
+      "reading": "ひとまず",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:ひとまず",
+      "status": "verified"
+    },
+    "ひねる␟ひねる": {
+      "lemma": "ひねる",
+      "meanings_ko": [
+        "비틀다; 궁리하다"
+      ],
+      "pos_ko": "동사",
+      "reading": "ひねる",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:ひねる",
+      "status": "verified"
+    },
+    "びしっと␟びしっと": {
+      "lemma": "びしっと",
+      "meanings_ko": [
+        "딱; 단호하게; 빈틈없이"
+      ],
+      "pos_ko": "부사",
+      "reading": "びしっと",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:びしっと",
+      "status": "verified"
+    },
+    "ふと␟ふと": {
+      "lemma": "ふと",
+      "meanings_ko": [
+        "문득; 우연히"
+      ],
+      "pos_ko": "부사",
+      "reading": "ふと",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:ふと",
+      "status": "verified"
+    },
+    "ぶつける␟ぶつける": {
+      "lemma": "ぶつける",
+      "meanings_ko": [
+        "부딪치다; 감정을 쏟아붓다"
+      ],
+      "pos_ko": "동사",
+      "reading": "ぶつける",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:ぶつける",
+      "status": "verified"
+    },
+    "まさしく␟まさしく": {
+      "lemma": "まさしく",
+      "meanings_ko": [
+        "바로; 틀림없이"
+      ],
+      "pos_ko": "부사",
+      "reading": "まさしく",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:まさしく",
+      "status": "verified"
+    },
+    "ますます␟ますます": {
+      "lemma": "ますます",
+      "meanings_ko": [
+        "점점 더; 더욱더"
+      ],
+      "pos_ko": "부사",
+      "reading": "ますます",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:ますます",
+      "status": "verified"
+    },
+    "まるで␟まるで": {
+      "lemma": "まるで",
+      "meanings_ko": [
+        "마치; 전혀"
+      ],
+      "pos_ko": "부사",
+      "reading": "まるで",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:まるで",
+      "status": "verified"
+    },
+    "ものではない␟ものではない": {
+      "lemma": "ものではない",
+      "meanings_ko": [
+        "~할 것이 아니다"
+      ],
+      "pos_ko": "문형",
+      "reading": "ものではない",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:ものではない",
+      "status": "verified"
+    },
+    "もはや␟もはや": {
+      "lemma": "もはや",
+      "meanings_ko": [
+        "이제는; 벌써"
+      ],
+      "pos_ko": "부사",
+      "reading": "もはや",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:もはや",
+      "status": "verified"
+    },
+    "やがて␟やがて": {
+      "lemma": "やがて",
+      "meanings_ko": [
+        "이윽고; 머지않아"
+      ],
+      "pos_ko": "부사",
+      "reading": "やがて",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:やがて",
+      "status": "verified"
+    },
+    "やけに␟やけに": {
+      "lemma": "やけに",
+      "meanings_ko": [
+        "유난히; 몹시"
+      ],
+      "pos_ko": "부사",
+      "reading": "やけに",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:やけに",
+      "status": "verified"
+    },
+    "やっぱり␟やっぱり": {
+      "lemma": "やっぱり",
+      "meanings_ko": [
+        "역시; 예상대로"
+      ],
+      "pos_ko": "부사",
+      "reading": "やっぱり",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:やっぱり",
+      "status": "verified"
+    },
+    "ようがない␟ようがない": {
+      "lemma": "ようがない",
+      "meanings_ko": [
+        "~할 방법이 없다"
+      ],
+      "pos_ko": "문형",
+      "reading": "ようがない",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:ようがない",
+      "status": "verified"
+    },
+    "よもや␟よもや": {
+      "lemma": "よもや",
+      "meanings_ko": [
+        "설마"
+      ],
+      "pos_ko": "부사",
+      "reading": "よもや",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:よもや",
+      "status": "verified"
+    },
+    "わけがない␟わけがない": {
+      "lemma": "わけがない",
+      "meanings_ko": [
+        "~일 리가 없다"
+      ],
+      "pos_ko": "문형",
+      "reading": "わけがない",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:わけがない",
+      "status": "verified"
+    },
+    "わけでもない␟わけでもない": {
+      "lemma": "わけでもない",
+      "meanings_ko": [
+        "꼭 ~인 것도 아니다"
+      ],
+      "pos_ko": "문형",
+      "reading": "わけでもない",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:わけでもない",
+      "status": "verified"
+    },
+    "わけにはいかない␟わけにはいかない": {
+      "lemma": "わけにはいかない",
+      "meanings_ko": [
+        "사정상 ~할 수는 없다"
+      ],
+      "pos_ko": "문형",
+      "reading": "わけにはいかない",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:わけにはいかない",
+      "status": "verified"
+    },
+    "わずか␟わずか": {
+      "lemma": "わずか",
+      "meanings_ko": [
+        "겨우; 조금"
+      ],
+      "pos_ko": "부사·형용동사",
+      "reading": "わずか",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:わずか",
+      "status": "verified"
+    },
+    "一日目␟いちにちめ": {
+      "lemma": "一日目",
+      "meanings_ko": [
+        "첫째 날"
+      ],
+      "pos_ko": "명사",
+      "reading": "いちにちめ",
+      "source": "prologue-reader",
+      "source_id": null,
+      "status": "verified"
+    },
+    "三分の一␟さんぶんのいち": {
+      "lemma": "三分の一",
+      "meanings_ko": [
+        "3분의 1"
+      ],
+      "pos_ko": "수량 표현",
+      "reading": "さんぶんのいち",
+      "source": "prologue-reader",
+      "source_id": "L18",
+      "status": "verified"
+    },
+    "上␟うえ": {
+      "lemma": "上",
+      "meanings_ko": [
+        "위"
+      ],
+      "pos_ko": "명사",
+      "reading": "うえ",
+      "source": "prologue-reader",
+      "source_id": "L33",
+      "status": "verified"
+    },
+    "上がる␟あがる": {
+      "lemma": "上がる",
+      "meanings_ko": [
+        "올라서; 터져 나와서"
+      ],
+      "pos_ko": "동사",
+      "reading": "あがる",
+      "source": "prologue-reader",
+      "source_id": "L54",
+      "status": "verified"
+    },
+    "上げる␟あげる": {
+      "lemma": "上げる",
+      "meanings_ko": [
+        "지르다",
+        "올리다"
+      ],
+      "pos_ko": "동사",
+      "reading": "あげる",
+      "source": "prologue-reader",
+      "source_id": "L11",
+      "status": "verified"
+    },
+    "不快␟ふかい": {
+      "lemma": "不快",
+      "meanings_ko": [
+        "불쾌함"
+      ],
+      "pos_ko": "명사·형용동사",
+      "reading": "ふかい",
+      "source": "prologue-reader",
+      "source_id": "L30",
+      "status": "verified"
+    },
+    "不思議␟ふしぎ": {
+      "lemma": "不思議",
+      "meanings_ko": [
+        "이상함; 신기함"
+      ],
+      "pos_ko": "명사·형용동사",
+      "reading": "ふしぎ",
+      "source": "prologue-reader",
+      "source_id": "L38",
+      "status": "verified"
+    },
+    "人生␟じんせい": {
+      "lemma": "人生",
+      "meanings_ko": [
+        "인생"
+      ],
+      "pos_ko": "명사",
+      "reading": "じんせい",
+      "source": "prologue-reader",
+      "source_id": "L27",
+      "status": "verified"
+    },
+    "人間␟にんげん": {
+      "lemma": "人間",
+      "meanings_ko": [
+        "인간; 사람"
+      ],
+      "pos_ko": "명사",
+      "reading": "にんげん",
+      "source": "prologue-reader",
+      "source_id": "L18",
+      "status": "verified"
+    },
+    "付き添い␟つきそい": {
+      "lemma": "付き添い",
+      "meanings_ko": [
+        "곁을 지킴; 동행"
+      ],
+      "pos_ko": "명사",
+      "reading": "つきそい",
+      "source": "prologue-reader",
+      "source_id": "L30",
+      "status": "verified"
+    },
+    "伸びる␟のびる": {
+      "lemma": "伸びる",
+      "meanings_ko": [
+        "뻗다, 늘어나다, 자라다"
+      ],
+      "pos_ko": "동사",
+      "reading": "のびる",
+      "source": "prologue-reader",
+      "source_id": "L55",
+      "status": "verified"
+    },
+    "体␟からだ": {
+      "lemma": "体",
+      "meanings_ko": [
+        "몸"
+      ],
+      "pos_ko": "명사",
+      "reading": "からだ",
+      "source": "prologue-reader",
+      "source_id": "L5",
+      "status": "verified"
+    },
+    "余熱␟よねつ": {
+      "lemma": "余熱",
+      "meanings_ko": [
+        "남은 열기; 여열"
+      ],
+      "pos_ko": "명사",
+      "reading": "よねつ",
+      "source": "prologue-reader",
+      "source_id": null,
+      "status": "verified"
+    },
+    "俺␟おれ": {
+      "lemma": "俺",
+      "meanings_ko": [
+        "나 (남성적 표현)"
+      ],
+      "pos_ko": "대명사",
+      "reading": "おれ",
+      "source": "prologue-reader",
+      "source_id": "L15",
+      "status": "verified"
+    },
+    "倒れる␟たおれる": {
+      "lemma": "倒れる",
+      "meanings_ko": [
+        "쓰러지다"
+      ],
+      "pos_ko": "동사",
+      "reading": "たおれる",
+      "source": "prologue-reader",
+      "source_id": "L18",
+      "status": "verified"
+    },
+    "倒れ込む␟たおれこむ": {
+      "lemma": "倒れ込む",
+      "meanings_ko": [
+        "쓰러지듯 넘어지다, 푹 쓰러지다"
+      ],
+      "pos_ko": "동사",
+      "reading": "たおれこむ",
+      "source": "prologue-reader",
+      "source_id": "L55",
+      "status": "verified"
+    },
+    "偶然␟ぐうぜん": {
+      "lemma": "偶然",
+      "meanings_ko": [
+        "우연"
+      ],
+      "pos_ko": "명사·형용동사",
+      "reading": "ぐうぜん",
+      "source": "prologue-reader",
+      "source_id": "L58",
+      "status": "verified"
+    },
+    "傍ら␟かたわら": {
+      "lemma": "傍ら",
+      "meanings_ko": [
+        "곁; 바로 옆"
+      ],
+      "pos_ko": "명사",
+      "reading": "かたわら",
+      "source": "prologue-reader",
+      "source_id": "L55",
+      "status": "verified"
+    },
+    "傍観␟ぼうかん": {
+      "lemma": "傍観",
+      "meanings_ko": [
+        "방관하다; 방관"
+      ],
+      "pos_ko": "명사",
+      "reading": "ぼうかん",
+      "source": "prologue-reader",
+      "source_id": "L39",
+      "status": "verified"
+    },
+    "働きかけ␟はたらきかけ": {
+      "lemma": "働きかけ",
+      "meanings_ko": [
+        "작용; 영향 주기"
+      ],
+      "pos_ko": "명사",
+      "reading": "はたらきかけ",
+      "source": "prologue-reader",
+      "source_id": "L33",
+      "status": "verified"
+    },
+    "入る␟はいる": {
+      "lemma": "入る",
+      "meanings_ko": [
+        "들어가다"
+      ],
+      "pos_ko": "동사",
+      "reading": "はいる",
+      "source": "prologue-reader",
+      "source_id": "L4",
+      "status": "verified"
+    },
+    "全て␟すべて": {
+      "lemma": "全て",
+      "meanings_ko": [
+        "모두; 전부"
+      ],
+      "pos_ko": "명사·부사",
+      "reading": "すべて",
+      "source": "prologue-reader",
+      "source_id": "L30",
+      "status": "verified"
+    },
+    "全体␟ぜんたい": {
+      "lemma": "全体",
+      "meanings_ko": [
+        "전체"
+      ],
+      "pos_ko": "명사",
+      "reading": "ぜんたい",
+      "source": "prologue-reader",
+      "source_id": "L18",
+      "status": "verified"
+    },
+    "全身␟ぜんしん": {
+      "lemma": "全身",
+      "meanings_ko": [
+        "온몸"
+      ],
+      "pos_ko": "명사",
+      "reading": "ぜんしん",
+      "source": "prologue-reader",
+      "source_id": "L4",
+      "status": "verified"
+    },
+    "全部␟ぜんぶ": {
+      "lemma": "全部",
+      "meanings_ko": [
+        "전부"
+      ],
+      "pos_ko": "명사·부사",
+      "reading": "ぜんぶ",
+      "source": "prologue-reader",
+      "source_id": "L15",
+      "status": "verified"
+    },
+    "内臓␟ないぞう": {
+      "lemma": "内臓",
+      "meanings_ko": [
+        "내장"
+      ],
+      "pos_ko": "명사",
+      "reading": "ないぞう",
+      "source": "prologue-reader",
+      "source_id": "L30",
+      "status": "verified"
+    },
+    "再現␟さいげん": {
+      "lemma": "再現",
+      "meanings_ko": [
+        "재현하다; 재현"
+      ],
+      "pos_ko": "명사",
+      "reading": "さいげん",
+      "source": "prologue-reader",
+      "source_id": "L47",
+      "status": "verified"
+    },
+    "出る␟でる": {
+      "lemma": "出る",
+      "meanings_ko": [
+        "나오다, 나가다, 나서다"
+      ],
+      "pos_ko": "동사",
+      "reading": "でる",
+      "source": "prologue-reader",
+      "source_id": "L18",
+      "status": "verified"
+    },
+    "出血␟しゅっけつ": {
+      "lemma": "出血",
+      "meanings_ko": [
+        "출혈"
+      ],
+      "pos_ko": "명사",
+      "reading": "しゅっけつ",
+      "source": "prologue-reader",
+      "source_id": "L18",
+      "status": "verified"
+    },
+    "力␟ちから": {
+      "lemma": "力",
+      "meanings_ko": [
+        "힘"
+      ],
+      "pos_ko": "명사",
+      "reading": "ちから",
+      "source": "prologue-reader",
+      "source_id": "L4",
+      "status": "verified"
+    },
+    "動かす␟うごかす": {
+      "lemma": "動かす",
+      "meanings_ko": [
+        "움직이다"
+      ],
+      "pos_ko": "동사",
+      "reading": "うごかす",
+      "source": "prologue-reader",
+      "source_id": "L33",
+      "status": "verified"
+    },
+    "動く␟うごく": {
+      "lemma": "動く",
+      "meanings_ko": [
+        "움직이다, 작동하다"
+      ],
+      "pos_ko": "동사",
+      "reading": "うごく",
+      "source": "prologue-reader",
+      "source_id": "L19",
+      "status": "verified"
+    },
+    "原因␟げんいん": {
+      "lemma": "原因",
+      "meanings_ko": [
+        "원인"
+      ],
+      "pos_ko": "명사",
+      "reading": "げんいん",
+      "source": "prologue-reader",
+      "source_id": "L19",
+      "status": "verified"
+    },
+    "参加者␟さんかしゃ": {
+      "lemma": "参加者",
+      "meanings_ko": [
+        "참가자"
+      ],
+      "pos_ko": "명사",
+      "reading": "さんかしゃ",
+      "source": "prologue-reader",
+      "source_id": "L54",
+      "status": "verified"
+    },
+    "口␟くち": {
+      "lemma": "口",
+      "meanings_ko": [
+        "입"
+      ],
+      "pos_ko": "명사",
+      "reading": "くち",
+      "source": "prologue-reader",
+      "source_id": "L11",
+      "status": "verified"
+    },
+    "叫び声␟さけびごえ": {
+      "lemma": "叫び声",
+      "meanings_ko": [
+        "외치는 소리; 고함"
+      ],
+      "pos_ko": "명사",
+      "reading": "さけびごえ",
+      "source": "prologue-reader",
+      "source_id": "L11",
+      "status": "verified"
+    },
+    "可能性␟かのうせい": {
+      "lemma": "可能性",
+      "meanings_ko": [
+        "가능성"
+      ],
+      "pos_ko": "명사",
+      "reading": "かのうせい",
+      "source": "prologue-reader",
+      "source_id": "L46",
+      "status": "verified"
+    },
+    "同行␟どうこう": {
+      "lemma": "同行",
+      "meanings_ko": [
+        "동행"
+      ],
+      "pos_ko": "명사",
+      "reading": "どうこう",
+      "source": "prologue-reader",
+      "source_id": "L32",
+      "status": "verified"
+    },
+    "吐き出す␟はきだす": {
+      "lemma": "吐き出す",
+      "meanings_ko": [
+        "토해 내다"
+      ],
+      "pos_ko": "동사",
+      "reading": "はきだす",
+      "source": "prologue-reader",
+      "source_id": "L12",
+      "status": "verified"
+    },
+    "吐血␟とけつ": {
+      "lemma": "吐血",
+      "meanings_ko": [
+        "피를 토함; 각혈"
+      ],
+      "pos_ko": "명사",
+      "reading": "とけつ",
+      "source": "prologue-reader",
+      "source_id": "L12",
+      "status": "verified"
+    },
+    "向かう␟むかう": {
+      "lemma": "向かう",
+      "meanings_ko": [
+        "향하다"
+      ],
+      "pos_ko": "동사",
+      "reading": "むかう",
+      "source": "prologue-reader",
+      "source_id": "L19",
+      "status": "verified"
+    },
+    "向ける␟むける": {
+      "lemma": "向ける",
+      "meanings_ko": [
+        "향하게 하다, 돌리다"
+      ],
+      "pos_ko": "동사",
+      "reading": "むける",
+      "source": "prologue-reader",
+      "source_id": "L33",
+      "status": "verified"
+    },
+    "味わう␟あじわう": {
+      "lemma": "味わう",
+      "meanings_ko": [
+        "맛보다; 경험하다"
+      ],
+      "pos_ko": "동사",
+      "reading": "あじわう",
+      "source": "prologue-reader",
+      "source_id": "L3",
+      "status": "verified"
+    },
+    "命␟いのち": {
+      "lemma": "命",
+      "meanings_ko": [
+        "목숨; 생명"
+      ],
+      "pos_ko": "명사",
+      "reading": "いのち",
+      "source": "prologue-reader",
+      "source_id": "L12",
+      "status": "verified"
+    },
+    "命を落とす␟いのちをおとす": {
+      "lemma": "命を落とす",
+      "meanings_ko": [
+        "목숨을 잃었다"
+      ],
+      "pos_ko": "관용 표현",
+      "reading": "いのちをおとす",
+      "source": "prologue-reader",
+      "source_id": "L78",
+      "status": "verified"
+    },
+    "喉␟のど": {
+      "lemma": "喉",
+      "meanings_ko": [
+        "목구멍"
+      ],
+      "pos_ko": "명사",
+      "reading": "のど",
+      "source": "prologue-reader",
+      "source_id": "L5",
+      "status": "verified"
+    },
+    "固い␟かたい": {
+      "lemma": "固い",
+      "meanings_ko": [
+        "딱딱하다"
+      ],
+      "pos_ko": "형용사",
+      "reading": "かたい",
+      "source": "prologue-reader",
+      "source_id": "L3",
+      "status": "verified"
+    },
+    "地べた␟じべた": {
+      "lemma": "地べた",
+      "meanings_ko": [
+        "땅바닥"
+      ],
+      "pos_ko": "명사",
+      "reading": "じべた",
+      "source": "prologue-reader",
+      "source_id": "L3",
+      "status": "verified"
+    },
+    "地面␟じめん": {
+      "lemma": "地面",
+      "meanings_ko": [
+        "지면; 땅바닥"
+      ],
+      "pos_ko": "명사",
+      "reading": "じめん",
+      "source": "prologue-reader",
+      "source_id": "L12",
+      "status": "verified"
+    },
+    "声␟こえ": {
+      "lemma": "声",
+      "meanings_ko": [
+        "목소리"
+      ],
+      "pos_ko": "명사",
+      "reading": "こえ",
+      "source": "prologue-reader",
+      "source_id": "L45",
+      "status": "verified"
+    },
+    "始まり␟はじまり": {
+      "lemma": "始まり",
+      "meanings_ko": [
+        "시작"
+      ],
+      "pos_ko": "명사",
+      "reading": "はじまり",
+      "source": "prologue-reader",
+      "source_id": null,
+      "status": "verified"
+    },
+    "少し␟すこし": {
+      "lemma": "少し",
+      "meanings_ko": [
+        "조금"
+      ],
+      "pos_ko": "명사·부사",
+      "reading": "すこし",
+      "source": "prologue-reader",
+      "source_id": "L33",
+      "status": "verified"
+    },
+    "床␟ゆか": {
+      "lemma": "床",
+      "meanings_ko": [
+        "바닥"
+      ],
+      "pos_ko": "명사",
+      "reading": "ゆか",
+      "source": "prologue-reader",
+      "source_id": "L35",
+      "status": "verified"
+    },
+    "引っ掴む␟ひっつかむ": {
+      "lemma": "引っ掴む",
+      "meanings_ko": [
+        "와락 붙잡아"
+      ],
+      "pos_ko": "동사",
+      "reading": "ひっつかむ",
+      "source": "prologue-reader",
+      "source_id": "L64",
+      "status": "verified"
+    },
+    "強要␟きょうよう": {
+      "lemma": "強要",
+      "meanings_ko": [
+        "강요하다; 강요"
+      ],
+      "pos_ko": "명사",
+      "reading": "きょうよう",
+      "source": "prologue-reader",
+      "source_id": "L30",
+      "status": "verified"
+    },
+    "彼␟かれ": {
+      "lemma": "彼",
+      "meanings_ko": [
+        "그; 그 사람"
+      ],
+      "pos_ko": "대명사",
+      "reading": "かれ",
+      "source": "prologue-reader",
+      "source_id": "L3",
+      "status": "verified"
+    },
+    "彼女␟かのじょ": {
+      "lemma": "彼女",
+      "meanings_ko": [
+        "그녀"
+      ],
+      "pos_ko": "대명사",
+      "reading": "かのじょ",
+      "source": "prologue-reader",
+      "source_id": "L41",
+      "status": "verified"
+    },
+    "得る␟うる": {
+      "lemma": "得る",
+      "meanings_ko": [
+        "얻어서"
+      ],
+      "pos_ko": "동사",
+      "reading": "うる",
+      "source": "prologue-reader",
+      "source_id": "L19",
+      "status": "verified"
+    },
+    "心␟こころ": {
+      "lemma": "心",
+      "meanings_ko": [
+        "마음"
+      ],
+      "pos_ko": "명사",
+      "reading": "こころ",
+      "source": "prologue-reader",
+      "source_id": "L39",
+      "status": "verified"
+    },
+    "心地よい␟ここちよい": {
+      "lemma": "心地よい",
+      "meanings_ko": [
+        "기분 좋게; 편안하게"
+      ],
+      "pos_ko": "형용사",
+      "reading": "ここちよい",
+      "source": "prologue-reader",
+      "source_id": "L47",
+      "status": "verified"
+    },
+    "必ず␟かならず": {
+      "lemma": "必ず",
+      "meanings_ko": [
+        "반드시"
+      ],
+      "pos_ko": "부사",
+      "reading": "かならず",
+      "source": "prologue-reader",
+      "source_id": "L71",
+      "status": "verified"
+    },
+    "怒涛␟どとう": {
+      "lemma": "怒涛",
+      "meanings_ko": [
+        "노도; 성난 파도"
+      ],
+      "pos_ko": "명사",
+      "reading": "どとう",
+      "source": "prologue-reader",
+      "source_id": null,
+      "status": "verified"
+    },
+    "思う␟おもう": {
+      "lemma": "思う",
+      "meanings_ko": [
+        "생각하다"
+      ],
+      "pos_ko": "동사",
+      "reading": "おもう",
+      "source": "prologue-reader",
+      "source_id": "L12",
+      "status": "verified"
+    },
+    "急速␟きゅうそく": {
+      "lemma": "急速",
+      "meanings_ko": [
+        "급속히; 급속"
+      ],
+      "pos_ko": "명사·형용동사",
+      "reading": "きゅうそく",
+      "source": "prologue-reader",
+      "source_id": "L29",
+      "status": "verified"
+    },
+    "悲鳴␟ひめい": {
+      "lemma": "悲鳴",
+      "meanings_ko": [
+        "비명"
+      ],
+      "pos_ko": "명사",
+      "reading": "ひめい",
+      "source": "prologue-reader",
+      "source_id": "L54",
+      "status": "verified"
+    },
+    "意識␟いしき": {
+      "lemma": "意識",
+      "meanings_ko": [
+        "의식"
+      ],
+      "pos_ko": "명사",
+      "reading": "いしき",
+      "source": "prologue-reader",
+      "source_id": "L29",
+      "status": "verified"
+    },
+    "感じる␟かんじる": {
+      "lemma": "感じる",
+      "meanings_ko": [
+        "느끼다"
+      ],
+      "pos_ko": "동사",
+      "reading": "かんじる",
+      "source": "prologue-reader",
+      "source_id": "L25",
+      "status": "verified"
+    },
+    "感情␟かんじょう": {
+      "lemma": "感情",
+      "meanings_ko": [
+        "감정"
+      ],
+      "pos_ko": "명사",
+      "reading": "かんじょう",
+      "source": "prologue-reader",
+      "source_id": "L47",
+      "status": "verified"
+    },
+    "感覚␟かんかく": {
+      "lemma": "感覚",
+      "meanings_ko": [
+        "감각"
+      ],
+      "pos_ko": "명사",
+      "reading": "かんかく",
+      "source": "prologue-reader",
+      "source_id": "L4",
+      "status": "verified"
+    },
+    "感触␟かんしょく": {
+      "lemma": "感触",
+      "meanings_ko": [
+        "감촉"
+      ],
+      "pos_ko": "명사",
+      "reading": "かんしょく",
+      "source": "prologue-reader",
+      "source_id": "L3",
+      "status": "verified"
+    },
+    "手␟て": {
+      "lemma": "手",
+      "meanings_ko": [
+        "손"
+      ],
+      "pos_ko": "명사",
+      "reading": "て",
+      "source": "prologue-reader",
+      "source_id": "L19",
+      "status": "verified"
+    },
+    "手先␟てさき": {
+      "lemma": "手先",
+      "meanings_ko": [
+        "손끝"
+      ],
+      "pos_ko": "명사",
+      "reading": "てさき",
+      "source": "prologue-reader",
+      "source_id": "L4",
+      "status": "verified"
+    },
+    "打ち止め␟うちどめ": {
+      "lemma": "打ち止め",
+      "meanings_ko": [
+        "끝; 중지"
+      ],
+      "pos_ko": "명사",
+      "reading": "うちどめ",
+      "source": "prologue-reader",
+      "source_id": "L19",
+      "status": "verified"
+    },
+    "払う␟はらう": {
+      "lemma": "払う",
+      "meanings_ko": [
+        "기울이다; 지불하다"
+      ],
+      "pos_ko": "동사",
+      "reading": "はらう",
+      "source": "prologue-reader",
+      "source_id": "L39",
+      "status": "verified"
+    },
+    "拒否␟きょひ": {
+      "lemma": "拒否",
+      "meanings_ko": [
+        "거부하다; 거부"
+      ],
+      "pos_ko": "명사",
+      "reading": "きょひ",
+      "source": "prologue-reader",
+      "source_id": "L32",
+      "status": "verified"
+    },
+    "拝む␟おがむ": {
+      "lemma": "拝む",
+      "meanings_ko": [
+        "우러러보다; 얼굴을 보다"
+      ],
+      "pos_ko": "동사",
+      "reading": "おがむ",
+      "source": "prologue-reader",
+      "source_id": "L38",
+      "status": "verified"
+    },
+    "指先␟ゆびさき": {
+      "lemma": "指先",
+      "meanings_ko": [
+        "손끝; 손가락 끝"
+      ],
+      "pos_ko": "명사",
+      "reading": "ゆびさき",
+      "source": "prologue-reader",
+      "source_id": "L60",
+      "status": "verified"
+    },
+    "振り向かせる␟ふりむかせる": {
+      "lemma": "振り向かせる",
+      "meanings_ko": [
+        "억지로 돌아보게 해서"
+      ],
+      "pos_ko": "동사",
+      "reading": "ふりむかせる",
+      "source": "prologue-reader",
+      "source_id": "L64",
+      "status": "verified"
+    },
+    "握り返す␟にぎりかえす": {
+      "lemma": "握り返す",
+      "meanings_ko": [
+        "마주 잡다, 맞잡다"
+      ],
+      "pos_ko": "동사",
+      "reading": "にぎりかえす",
+      "source": "prologue-reader",
+      "source_id": "L60",
+      "status": "verified"
+    },
+    "揺さぶる␟ゆさぶる": {
+      "lemma": "揺さぶる",
+      "meanings_ko": [
+        "뒤흔들다"
+      ],
+      "pos_ko": "동사",
+      "reading": "ゆさぶる",
+      "source": "prologue-reader",
+      "source_id": "L47",
+      "status": "verified"
+    },
+    "支配␟しはい": {
+      "lemma": "支配",
+      "meanings_ko": [
+        "지배하다; 지배"
+      ],
+      "pos_ko": "명사",
+      "reading": "しはい",
+      "source": "prologue-reader",
+      "source_id": "L5",
+      "status": "verified"
+    },
+    "救う␟すくう": {
+      "lemma": "救う",
+      "meanings_ko": [
+        "구해서"
+      ],
+      "pos_ko": "동사",
+      "reading": "すくう",
+      "source": "prologue-reader",
+      "source_id": "L74",
+      "status": "verified"
+    },
+    "敷き詰める␟しきつめる": {
+      "lemma": "敷き詰める",
+      "meanings_ko": [
+        "빈틈없이 깔았다"
+      ],
+      "pos_ko": "동사",
+      "reading": "しきつめる",
+      "source": "prologue-reader",
+      "source_id": "L35",
+      "status": "verified"
+    },
+    "新た␟あらた": {
+      "lemma": "新た",
+      "meanings_ko": [
+        "새로운"
+      ],
+      "pos_ko": "형용동사",
+      "reading": "あらた",
+      "source": "prologue-reader",
+      "source_id": "L54",
+      "status": "verified"
+    },
+    "方␟ほう": {
+      "lemma": "方",
+      "meanings_ko": [
+        "쪽; 편"
+      ],
+      "pos_ko": "명사",
+      "reading": "ほう",
+      "source": "prologue-reader",
+      "source_id": "L46",
+      "status": "verified"
+    },
+    "日和見主義␟ひよりみしゅぎ": {
+      "lemma": "日和見主義",
+      "meanings_ko": [
+        "기회주의; 형세 관망주의"
+      ],
+      "pos_ko": "명사",
+      "reading": "ひよりみしゅぎ",
+      "source": "prologue-reader",
+      "source_id": "L39",
+      "status": "verified"
+    },
+    "時間␟じかん": {
+      "lemma": "時間",
+      "meanings_ko": [
+        "시간"
+      ],
+      "pos_ko": "명사",
+      "reading": "じかん",
+      "source": "prologue-reader",
+      "source_id": "L64",
+      "status": "verified"
+    },
+    "最後␟さいご": {
+      "lemma": "最後",
+      "meanings_ko": [
+        "마지막"
+      ],
+      "pos_ko": "명사",
+      "reading": "さいご",
+      "source": "prologue-reader",
+      "source_id": "L33",
+      "status": "verified"
+    },
+    "本気␟ほんき": {
+      "lemma": "本気",
+      "meanings_ko": [
+        "진심; 진짜"
+      ],
+      "pos_ko": "명사·형용동사",
+      "reading": "ほんき",
+      "source": "prologue-reader",
+      "source_id": "L1",
+      "status": "verified"
+    },
+    "染まる␟そまる": {
+      "lemma": "染まる",
+      "meanings_ko": [
+        "물들었다"
+      ],
+      "pos_ko": "동사",
+      "reading": "そまる",
+      "source": "prologue-reader",
+      "source_id": "L12",
+      "status": "verified"
+    },
+    "欠片␟かけら": {
+      "lemma": "欠片",
+      "meanings_ko": [
+        "조각; 조금도"
+      ],
+      "pos_ko": "명사",
+      "reading": "かけら",
+      "source": "prologue-reader",
+      "source_id": "L39",
+      "status": "verified"
+    },
+    "次␟つぎ": {
+      "lemma": "次",
+      "meanings_ko": [
+        "다음"
+      ],
+      "pos_ko": "명사",
+      "reading": "つぎ",
+      "source": "prologue-reader",
+      "source_id": "L78",
+      "status": "verified"
+    },
+    "歓迎␟かんげい": {
+      "lemma": "歓迎",
+      "meanings_ko": [
+        "환영하다; 환영"
+      ],
+      "pos_ko": "명사",
+      "reading": "かんげい",
+      "source": "prologue-reader",
+      "source_id": "L54",
+      "status": "verified"
+    },
+    "殺す␟ころす": {
+      "lemma": "殺す",
+      "meanings_ko": [
+        "죽이다"
+      ],
+      "pos_ko": "동사",
+      "reading": "ころす",
+      "source": "prologue-reader",
+      "source_id": "L39",
+      "status": "verified"
+    },
+    "気␟き": {
+      "lemma": "気",
+      "meanings_ko": [
+        "마음; 기분; 기운"
+      ],
+      "pos_ko": "명사",
+      "reading": "き",
+      "source": "prologue-reader",
+      "source_id": "L38",
+      "status": "verified"
+    },
+    "気付く␟きづく": {
+      "lemma": "気付く",
+      "meanings_ko": [
+        "깨달았다; 알아차렸다"
+      ],
+      "pos_ko": "동사",
+      "reading": "きづく",
+      "source": "prologue-reader",
+      "source_id": "L3",
+      "status": "verified"
+    },
+    "決め込む␟きめこむ": {
+      "lemma": "決め込む",
+      "meanings_ko": [
+        "작정하고 그렇게 행동하다"
+      ],
+      "pos_ko": "동사",
+      "reading": "きめこむ",
+      "source": "prologue-reader",
+      "source_id": "L39",
+      "status": "verified"
+    },
+    "波紋␟はもん": {
+      "lemma": "波紋",
+      "meanings_ko": [
+        "파문; 물결무늬"
+      ],
+      "pos_ko": "명사",
+      "reading": "はもん",
+      "source": "prologue-reader",
+      "source_id": "L35",
+      "status": "verified"
+    },
+    "活動中␟かつどうちゅう": {
+      "lemma": "活動中",
+      "meanings_ko": [
+        "활동 중"
+      ],
+      "pos_ko": "명사",
+      "reading": "かつどうちゅう",
+      "source": "prologue-reader",
+      "source_id": "L19",
+      "status": "verified"
+    },
+    "流れ出す␟ながれだす": {
+      "lemma": "流れ出す",
+      "meanings_ko": [
+        "흘러나오다"
+      ],
+      "pos_ko": "동사",
+      "reading": "ながれだす",
+      "source": "prologue-reader",
+      "source_id": "L18",
+      "status": "verified"
+    },
+    "浮かぶ␟うかぶ": {
+      "lemma": "浮かぶ",
+      "meanings_ko": [
+        "뜨다; 떠오르다"
+      ],
+      "pos_ko": "동사",
+      "reading": "うかぶ",
+      "source": "prologue-reader",
+      "source_id": "L12",
+      "status": "verified"
+    },
+    "浸る␟ひたる": {
+      "lemma": "浸る",
+      "meanings_ko": [
+        "잠기다"
+      ],
+      "pos_ko": "동사",
+      "reading": "ひたる",
+      "source": "prologue-reader",
+      "source_id": "L18",
+      "status": "verified"
+    },
+    "消える␟きえる": {
+      "lemma": "消える",
+      "meanings_ko": [
+        "사라지다"
+      ],
+      "pos_ko": "동사",
+      "reading": "きえる",
+      "source": "prologue-reader",
+      "source_id": "L33",
+      "status": "verified"
+    },
+    "消え去る␟きえさる": {
+      "lemma": "消え去る",
+      "meanings_ko": [
+        "완전히 사라지다"
+      ],
+      "pos_ko": "동사",
+      "reading": "きえさる",
+      "source": "prologue-reader",
+      "source_id": "L30",
+      "status": "verified"
+    },
+    "源␟みなもと": {
+      "lemma": "源",
+      "meanings_ko": [
+        "근원; 원천"
+      ],
+      "pos_ko": "명사",
+      "reading": "みなもと",
+      "source": "prologue-reader",
+      "source_id": "L12",
+      "status": "verified"
+    },
+    "無事␟ぶじ": {
+      "lemma": "無事",
+      "meanings_ko": [
+        "무사함; 무사히"
+      ],
+      "pos_ko": "명사·형용동사",
+      "reading": "ぶじ",
+      "source": "prologue-reader",
+      "source_id": "L41",
+      "status": "verified"
+    },
+    "無理␟むり": {
+      "lemma": "無理",
+      "meanings_ko": [
+        "무리; 억지"
+      ],
+      "pos_ko": "명사·형용동사",
+      "reading": "むり",
+      "source": "prologue-reader",
+      "source_id": "L64",
+      "status": "verified"
+    },
+    "無駄␟むだ": {
+      "lemma": "無駄",
+      "meanings_ko": [
+        "헛됨; 소용없음"
+      ],
+      "pos_ko": "명사·형용동사",
+      "reading": "むだ",
+      "source": "prologue-reader",
+      "source_id": "L65",
+      "status": "verified"
+    },
+    "焼き尽くす␟やきつくす": {
+      "lemma": "焼き尽くす",
+      "meanings_ko": [
+        "완전히 태워 버리다"
+      ],
+      "pos_ko": "동사",
+      "reading": "やきつくす",
+      "source": "prologue-reader",
+      "source_id": "L19",
+      "status": "verified"
+    },
+    "熱␟ねつ": {
+      "lemma": "熱",
+      "meanings_ko": [
+        "열; 뜨거움"
+      ],
+      "pos_ko": "명사",
+      "reading": "ねつ",
+      "source": "prologue-reader",
+      "source_id": "L5",
+      "status": "verified"
+    },
+    "熱い␟あつい": {
+      "lemma": "熱い",
+      "meanings_ko": [
+        "뜨겁다"
+      ],
+      "pos_ko": "형용사",
+      "reading": "あつい",
+      "source": "prologue-reader",
+      "source_id": "L8",
+      "status": "verified"
+    },
+    "状態␟じょうたい": {
+      "lemma": "状態",
+      "meanings_ko": [
+        "상태"
+      ],
+      "pos_ko": "명사",
+      "reading": "じょうたい",
+      "source": "prologue-reader",
+      "source_id": "L26",
+      "status": "verified"
+    },
+    "理解␟りかい": {
+      "lemma": "理解",
+      "meanings_ko": [
+        "이해하다; 이해"
+      ],
+      "pos_ko": "명사",
+      "reading": "りかい",
+      "source": "prologue-reader",
+      "source_id": "L29",
+      "status": "verified"
+    },
+    "生む␟うむ": {
+      "lemma": "生む",
+      "meanings_ko": [
+        "만들어 내면서"
+      ],
+      "pos_ko": "동사",
+      "reading": "うむ",
+      "source": "prologue-reader",
+      "source_id": "L35",
+      "status": "verified"
+    },
+    "痛み␟いたみ": {
+      "lemma": "痛み",
+      "meanings_ko": [
+        "통증; 아픔"
+      ],
+      "pos_ko": "명사",
+      "reading": "いたみ",
+      "source": "prologue-reader",
+      "source_id": "L25",
+      "status": "verified"
+    },
+    "白い␟しろい": {
+      "lemma": "白い",
+      "meanings_ko": [
+        "희다"
+      ],
+      "pos_ko": "형용사",
+      "reading": "しろい",
+      "source": "prologue-reader",
+      "source_id": "L56",
+      "status": "verified"
+    },
+    "皮一枚␟かわいちまい": {
+      "lemma": "皮一枚",
+      "meanings_ko": [
+        "가죽 한 겹"
+      ],
+      "pos_ko": "명사구",
+      "reading": "かわいちまい",
+      "source": "prologue-reader",
+      "source_id": "L26",
+      "status": "verified"
+    },
+    "直面␟ちょくめん": {
+      "lemma": "直面",
+      "meanings_ko": [
+        "직면하다"
+      ],
+      "pos_ko": "명사",
+      "reading": "ちょくめん",
+      "source": "prologue-reader",
+      "source_id": "L27",
+      "status": "verified"
+    },
+    "相手␟あいて": {
+      "lemma": "相手",
+      "meanings_ko": [
+        "상대"
+      ],
+      "pos_ko": "명사",
+      "reading": "あいて",
+      "source": "prologue-reader",
+      "source_id": "L38",
+      "status": "verified"
+    },
+    "真っ二つ␟まっぷたつ": {
+      "lemma": "真っ二つ",
+      "meanings_ko": [
+        "정확히 두 동강"
+      ],
+      "pos_ko": "명사·부사",
+      "reading": "まっぷたつ",
+      "source": "prologue-reader",
+      "source_id": "L26",
+      "status": "verified"
+    },
+    "真っ赤␟まっか": {
+      "lemma": "真っ赤",
+      "meanings_ko": [
+        "새빨갛다"
+      ],
+      "pos_ko": "형용동사",
+      "reading": "まっか",
+      "source": "prologue-reader",
+      "source_id": "L12",
+      "status": "verified"
+    },
+    "真ん中␟まんなか": {
+      "lemma": "真ん中",
+      "meanings_ko": [
+        "한가운데"
+      ],
+      "pos_ko": "명사",
+      "reading": "まんなか",
+      "source": "prologue-reader",
+      "source_id": "L5",
+      "status": "verified"
+    },
+    "眼前␟がんぜん": {
+      "lemma": "眼前",
+      "meanings_ko": [
+        "눈앞"
+      ],
+      "pos_ko": "명사",
+      "reading": "がんぜん",
+      "source": "prologue-reader",
+      "source_id": "L35",
+      "status": "verified"
+    },
+    "瞬間␟しゅんかん": {
+      "lemma": "瞬間",
+      "meanings_ko": [
+        "순간"
+      ],
+      "pos_ko": "명사",
+      "reading": "しゅんかん",
+      "source": "prologue-reader",
+      "source_id": "L11",
+      "status": "verified"
+    },
+    "短い␟みじかい": {
+      "lemma": "短い",
+      "meanings_ko": [
+        "짧다"
+      ],
+      "pos_ko": "형용사",
+      "reading": "みじかい",
+      "source": "prologue-reader",
+      "source_id": "L54",
+      "status": "verified"
+    },
+    "破ける␟やぶける": {
+      "lemma": "破ける",
+      "meanings_ko": [
+        "찢어지다, 터지다"
+      ],
+      "pos_ko": "동사",
+      "reading": "やぶける",
+      "source": "prologue-reader",
+      "source_id": "L22",
+      "status": "verified"
+    },
+    "稼ぐ␟かせぐ": {
+      "lemma": "稼ぐ",
+      "meanings_ko": [
+        "벌다; 시간을 벌다"
+      ],
+      "pos_ko": "동사",
+      "reading": "かせぐ",
+      "source": "prologue-reader",
+      "source_id": "L64",
+      "status": "verified"
+    },
+    "空耳␟そらみみ": {
+      "lemma": "空耳",
+      "meanings_ko": [
+        "잘못 들음; 환청"
+      ],
+      "pos_ko": "명사",
+      "reading": "そらみみ",
+      "source": "prologue-reader",
+      "source_id": "L46",
+      "status": "verified"
+    },
+    "端␟はし": {
+      "lemma": "端",
+      "meanings_ko": [
+        "끝; 가장자리"
+      ],
+      "pos_ko": "명사",
+      "reading": "はし",
+      "source": "prologue-reader",
+      "source_id": "L12",
+      "status": "verified"
+    },
+    "第一章␟だいいっしょう": {
+      "lemma": "第一章",
+      "meanings_ko": [
+        "제1장"
+      ],
+      "pos_ko": "명사",
+      "reading": "だいいっしょう",
+      "source": "prologue-reader",
+      "source_id": "1415320",
+      "status": "verified"
+    },
+    "約␟やく": {
+      "lemma": "約",
+      "meanings_ko": [
+        "약; 대략"
+      ],
+      "pos_ko": "부사",
+      "reading": "やく",
+      "source": "prologue-reader",
+      "source_id": "L18",
+      "status": "verified"
+    },
+    "納得␟なっとく": {
+      "lemma": "納得",
+      "meanings_ko": [
+        "납득하다; 이해가 가다"
+      ],
+      "pos_ko": "명사",
+      "reading": "なっとく",
+      "source": "prologue-reader",
+      "source_id": "L19",
+      "status": "verified"
+    },
+    "素姓␟すじょう": {
+      "lemma": "素姓",
+      "meanings_ko": [
+        "신원; 내력"
+      ],
+      "pos_ko": "명사",
+      "reading": "すじょう",
+      "source": "prologue-reader",
+      "source_id": "L39",
+      "status": "verified"
+    },
+    "絡む␟からむ": {
+      "lemma": "絡む",
+      "meanings_ko": [
+        "얽히다"
+      ],
+      "pos_ko": "동사",
+      "reading": "からむ",
+      "source": "prologue-reader",
+      "source_id": "L56",
+      "status": "verified"
+    },
+    "絨毯␟じゅうたん": {
+      "lemma": "絨毯",
+      "meanings_ko": [
+        "융단; 카펫"
+      ],
+      "pos_ko": "명사",
+      "reading": "じゅうたん",
+      "source": "prologue-reader",
+      "source_id": "L35",
+      "status": "verified"
+    },
+    "絶叫␟ぜっきょう": {
+      "lemma": "絶叫",
+      "meanings_ko": [
+        "절규"
+      ],
+      "pos_ko": "명사",
+      "reading": "ぜっきょう",
+      "source": "prologue-reader",
+      "source_id": "L11",
+      "status": "verified"
+    },
+    "繋がる␟つながる": {
+      "lemma": "繋がる",
+      "meanings_ko": [
+        "이어져 있다"
+      ],
+      "pos_ko": "동사",
+      "reading": "つながる",
+      "source": "prologue-reader",
+      "source_id": "L26",
+      "status": "verified"
+    },
+    "置いてけぼり␟おいてけぼり": {
+      "lemma": "置いてけぼり",
+      "meanings_ko": [
+        "뒤에 홀로 남겨짐"
+      ],
+      "pos_ko": "명사",
+      "reading": "おいてけぼり",
+      "source": "prologue-reader",
+      "source_id": "L32",
+      "status": "verified"
+    },
+    "耳␟みみ": {
+      "lemma": "耳",
+      "meanings_ko": [
+        "귀"
+      ],
+      "pos_ko": "명사",
+      "reading": "みみ",
+      "source": "prologue-reader",
+      "source_id": "L46",
+      "status": "verified"
+    },
+    "聞こえる␟きこえる": {
+      "lemma": "聞こえる",
+      "meanings_ko": [
+        "들렸다"
+      ],
+      "pos_ko": "동사",
+      "reading": "きこえる",
+      "source": "prologue-reader",
+      "source_id": "L45",
+      "status": "verified"
+    },
+    "肉体␟にくたい": {
+      "lemma": "肉体",
+      "meanings_ko": [
+        "육체"
+      ],
+      "pos_ko": "명사",
+      "reading": "にくたい",
+      "source": "prologue-reader",
+      "source_id": "L32",
+      "status": "verified"
+    },
+    "胴体␟どうたい": {
+      "lemma": "胴体",
+      "meanings_ko": [
+        "몸통"
+      ],
+      "pos_ko": "명사",
+      "reading": "どうたい",
+      "source": "prologue-reader",
+      "source_id": "L26",
+      "status": "verified"
+    },
+    "腕␟うで": {
+      "lemma": "腕",
+      "meanings_ko": [
+        "팔"
+      ],
+      "pos_ko": "명사",
+      "reading": "うで",
+      "source": "prologue-reader",
+      "source_id": "L55",
+      "status": "verified"
+    },
+    "腰␟こし": {
+      "lemma": "腰",
+      "meanings_ko": [
+        "허리"
+      ],
+      "pos_ko": "명사",
+      "reading": "こし",
+      "source": "prologue-reader",
+      "source_id": "L26",
+      "status": "verified"
+    },
+    "腹␟はら": {
+      "lemma": "腹",
+      "meanings_ko": [
+        "배"
+      ],
+      "pos_ko": "명사",
+      "reading": "はら",
+      "source": "prologue-reader",
+      "source_id": "L22",
+      "status": "verified"
+    },
+    "腹部␟ふくぶ": {
+      "lemma": "腹部",
+      "meanings_ko": [
+        "복부"
+      ],
+      "pos_ko": "명사",
+      "reading": "ふくぶ",
+      "source": "prologue-reader",
+      "source_id": "L19",
+      "status": "verified"
+    },
+    "自分␟じぶん": {
+      "lemma": "自分",
+      "meanings_ko": [
+        "자기; 자신"
+      ],
+      "pos_ko": "명사·대명사",
+      "reading": "じぶん",
+      "source": "prologue-reader",
+      "source_id": "L3",
+      "status": "verified"
+    },
+    "興味␟きょうみ": {
+      "lemma": "興味",
+      "meanings_ko": [
+        "흥미; 관심"
+      ],
+      "pos_ko": "명사",
+      "reading": "きょうみ",
+      "source": "prologue-reader",
+      "source_id": "L39",
+      "status": "verified"
+    },
+    "落ちる␟おちる": {
+      "lemma": "落ちる",
+      "meanings_ko": [
+        "떨어진"
+      ],
+      "pos_ko": "동사",
+      "reading": "おちる",
+      "source": "prologue-reader",
+      "source_id": "L56",
+      "status": "verified"
+    },
+    "血␟ち": {
+      "lemma": "血",
+      "meanings_ko": [
+        "피"
+      ],
+      "pos_ko": "명사",
+      "reading": "ち",
+      "source": "prologue-reader",
+      "source_id": "L15",
+      "status": "verified"
+    },
+    "血まみれ␟ちまみれ": {
+      "lemma": "血まみれ",
+      "meanings_ko": [
+        "피투성이"
+      ],
+      "pos_ko": "명사·형용동사",
+      "reading": "ちまみれ",
+      "source": "prologue-reader",
+      "source_id": "L56",
+      "status": "verified"
+    },
+    "血塊␟けっかい": {
+      "lemma": "血塊",
+      "meanings_ko": [
+        "피덩어리"
+      ],
+      "pos_ko": "명사",
+      "reading": "けっかい",
+      "source": "prologue-reader",
+      "source_id": "L11",
+      "status": "verified"
+    },
+    "血泡␟けっぽう": {
+      "lemma": "血泡",
+      "meanings_ko": [
+        "피거품"
+      ],
+      "pos_ko": "명사",
+      "reading": "けっぽう",
+      "source": "prologue-reader",
+      "source_id": "L12",
+      "status": "verified"
+    },
+    "裂傷␟れっしょう": {
+      "lemma": "裂傷",
+      "meanings_ko": [
+        "열상; 찢어진 상처"
+      ],
+      "pos_ko": "명사",
+      "reading": "れっしょう",
+      "source": "prologue-reader",
+      "source_id": "L26",
+      "status": "verified"
+    },
+    "見える␟みえる": {
+      "lemma": "見える",
+      "meanings_ko": [
+        "보이다"
+      ],
+      "pos_ko": "동사",
+      "reading": "みえる",
+      "source": "prologue-reader",
+      "source_id": "L12",
+      "status": "verified"
+    },
+    "視界␟しかい": {
+      "lemma": "視界",
+      "meanings_ko": [
+        "시야"
+      ],
+      "pos_ko": "명사",
+      "reading": "しかい",
+      "source": "prologue-reader",
+      "source_id": "L12",
+      "status": "verified"
+    },
+    "触れる␟ふれる": {
+      "lemma": "触れる",
+      "meanings_ko": [
+        "닿다; 만지다"
+      ],
+      "pos_ko": "동사",
+      "reading": "ふれる",
+      "source": "prologue-reader",
+      "source_id": "L30",
+      "status": "verified"
+    },
+    "記憶␟きおく": {
+      "lemma": "記憶",
+      "meanings_ko": [
+        "기억"
+      ],
+      "pos_ko": "명사",
+      "reading": "きおく",
+      "source": "prologue-reader",
+      "source_id": "L39",
+      "status": "verified"
+    },
+    "詰み␟つみ": {
+      "lemma": "詰み",
+      "meanings_ko": [
+        "막다른 수; 끝장난 상태"
+      ],
+      "pos_ko": "명사",
+      "reading": "つみ",
+      "source": "prologue-reader",
+      "source_id": "L27",
+      "status": "verified"
+    },
+    "話␟はなし": {
+      "lemma": "話",
+      "meanings_ko": [
+        "이야기; 말"
+      ],
+      "pos_ko": "명사",
+      "reading": "はなし",
+      "source": "prologue-reader",
+      "source_id": "L18",
+      "status": "verified"
+    },
+    "誰␟だれ": {
+      "lemma": "誰",
+      "meanings_ko": [
+        "누구"
+      ],
+      "pos_ko": "대명사",
+      "reading": "だれ",
+      "source": "prologue-reader",
+      "source_id": "L36",
+      "status": "verified"
+    },
+    "負け犬␟まけいぬ": {
+      "lemma": "負け犬",
+      "meanings_ko": [
+        "패배자; 진 개"
+      ],
+      "pos_ko": "명사",
+      "reading": "まけいぬ",
+      "source": "prologue-reader",
+      "source_id": "L65",
+      "status": "verified"
+    },
+    "足掻き␟あがき": {
+      "lemma": "足掻き",
+      "meanings_ko": [
+        "발버둥; 몸부림"
+      ],
+      "pos_ko": "명사",
+      "reading": "あがき",
+      "source": "prologue-reader",
+      "source_id": "L65",
+      "status": "verified"
+    },
+    "踏みつける␟ふみつける": {
+      "lemma": "踏みつける",
+      "meanings_ko": [
+        "짓밟다"
+      ],
+      "pos_ko": "동사",
+      "reading": "ふみつける",
+      "source": "prologue-reader",
+      "source_id": "L35",
+      "status": "verified"
+    },
+    "通り抜ける␟とおりぬける": {
+      "lemma": "通り抜ける",
+      "meanings_ko": [
+        "꿰뚫고 지나가서"
+      ],
+      "pos_ko": "동사",
+      "reading": "とおりぬける",
+      "source": "prologue-reader",
+      "source_id": "L26",
+      "status": "verified"
+    },
+    "連れていく␟つれていく": {
+      "lemma": "連れていく",
+      "meanings_ko": [
+        "데리고 가다"
+      ],
+      "pos_ko": "동사",
+      "reading": "つれていく",
+      "source": "prologue-reader",
+      "source_id": "L30",
+      "status": "verified"
+    },
+    "遠い␟とおい": {
+      "lemma": "遠い",
+      "meanings_ko": [
+        "멀다"
+      ],
+      "pos_ko": "형용사",
+      "reading": "とおい",
+      "source": "prologue-reader",
+      "source_id": "L65",
+      "status": "verified"
+    },
+    "遠ざかる␟とおざかる": {
+      "lemma": "遠ざかる",
+      "meanings_ko": [
+        "멀어지다"
+      ],
+      "pos_ko": "동사",
+      "reading": "とおざかる",
+      "source": "prologue-reader",
+      "source_id": "L30",
+      "status": "verified"
+    },
+    "遠のく␟とおのく": {
+      "lemma": "遠のく",
+      "meanings_ko": [
+        "멀어져 가서"
+      ],
+      "pos_ko": "동사",
+      "reading": "とおのく",
+      "source": "prologue-reader",
+      "source_id": "L29",
+      "status": "verified"
+    },
+    "遠吠え␟とおぼえ": {
+      "lemma": "遠吠え",
+      "meanings_ko": [
+        "멀리서 짖음; 패자의 허세"
+      ],
+      "pos_ko": "명사",
+      "reading": "とおぼえ",
+      "source": "prologue-reader",
+      "source_id": "L65",
+      "status": "verified"
+    },
+    "量␟りょう": {
+      "lemma": "量",
+      "meanings_ko": [
+        "양"
+      ],
+      "pos_ko": "명사",
+      "reading": "りょう",
+      "source": "prologue-reader",
+      "source_id": "L18",
+      "status": "verified"
+    },
+    "鈴␟すず": {
+      "lemma": "鈴",
+      "meanings_ko": [
+        "방울"
+      ],
+      "pos_ko": "명사",
+      "reading": "すず",
+      "source": "prologue-reader",
+      "source_id": "L45",
+      "status": "verified"
+    },
+    "鋭い␟するどい": {
+      "lemma": "鋭い",
+      "meanings_ko": [
+        "날카롭다"
+      ],
+      "pos_ko": "형용사",
+      "reading": "するどい",
+      "source": "prologue-reader",
+      "source_id": "L26",
+      "status": "verified"
+    },
+    "錯覚␟さっかく": {
+      "lemma": "錯覚",
+      "meanings_ko": [
+        "착각하다; 착각"
+      ],
+      "pos_ko": "명사",
+      "reading": "さっかく",
+      "source": "prologue-reader",
+      "source_id": "L25",
+      "status": "verified"
+    },
+    "開く␟ひらく": {
+      "lemma": "開く",
+      "meanings_ko": [
+        "열었다"
+      ],
+      "pos_ko": "동사",
+      "reading": "ひらく",
+      "source": "prologue-reader",
+      "source_id": "L11",
+      "status": "verified"
+    },
+    "関わる␟かかわる": {
+      "lemma": "関わる",
+      "meanings_ko": [
+        "관계되다; 영향을 주다"
+      ],
+      "pos_ko": "동사",
+      "reading": "かかわる",
+      "source": "prologue-reader",
+      "source_id": "L18",
+      "status": "verified"
+    },
+    "靴␟くつ": {
+      "lemma": "靴",
+      "meanings_ko": [
+        "신발"
+      ],
+      "pos_ko": "명사",
+      "reading": "くつ",
+      "source": "prologue-reader",
+      "source_id": "L35",
+      "status": "verified"
+    },
+    "音␟おと": {
+      "lemma": "音",
+      "meanings_ko": [
+        "소리"
+      ],
+      "pos_ko": "명사",
+      "reading": "おと",
+      "source": "prologue-reader",
+      "source_id": "L45",
+      "status": "verified"
+    },
+    "頼り␟たより": {
+      "lemma": "頼り",
+      "meanings_ko": [
+        "의지; 단서"
+      ],
+      "pos_ko": "명사",
+      "reading": "たより",
+      "source": "prologue-reader",
+      "source_id": "L47",
+      "status": "verified"
+    },
+    "顔␟かお": {
+      "lemma": "顔",
+      "meanings_ko": [
+        "얼굴"
+      ],
+      "pos_ko": "명사",
+      "reading": "かお",
+      "source": "prologue-reader",
+      "source_id": "L38",
+      "status": "verified"
+    },
+    "顔面␟がんめん": {
+      "lemma": "顔面",
+      "meanings_ko": [
+        "안면; 얼굴"
+      ],
+      "pos_ko": "명사",
+      "reading": "がんめん",
+      "source": "prologue-reader",
+      "source_id": "L3",
+      "status": "verified"
+    },
+    "願う␟ねがう": {
+      "lemma": "願う",
+      "meanings_ko": [
+        "바랐다"
+      ],
+      "pos_ko": "동사",
+      "reading": "ねがう",
+      "source": "prologue-reader",
+      "source_id": "L41",
+      "status": "verified"
+    },
+    "首␟くび": {
+      "lemma": "首",
+      "meanings_ko": [
+        "목"
+      ],
+      "pos_ko": "명사",
+      "reading": "くび",
+      "source": "prologue-reader",
+      "source_id": "L33",
+      "status": "verified"
+    },
+    "首根っこ␟くびねっこ": {
+      "lemma": "首根っこ",
+      "meanings_ko": [
+        "목덜미"
+      ],
+      "pos_ko": "명사",
+      "reading": "くびねっこ",
+      "source": "prologue-reader",
+      "source_id": "L64",
+      "status": "verified"
+    },
+    "高い␟たかい": {
+      "lemma": "高い",
+      "meanings_ko": [
+        "높다"
+      ],
+      "pos_ko": "형용사",
+      "reading": "たかい",
+      "source": "prologue-reader",
+      "source_id": "L46",
+      "status": "verified"
+    },
+    "魂␟たましい": {
+      "lemma": "魂",
+      "meanings_ko": [
+        "영혼"
+      ],
+      "pos_ko": "명사",
+      "reading": "たましい",
+      "source": "prologue-reader",
+      "source_id": "L32",
+      "status": "verified"
+    },
+    "鮮血␟せんけつ": {
+      "lemma": "鮮血",
+      "meanings_ko": [
+        "선혈; 새빨간 피"
+      ],
+      "pos_ko": "명사",
+      "reading": "せんけつ",
+      "source": "prologue-reader",
+      "source_id": "L35",
+      "status": "verified"
+    },
+    "黒い␟くろい": {
+      "lemma": "黒い",
+      "meanings_ko": [
+        "검다"
+      ],
+      "pos_ko": "형용사",
+      "reading": "くろい",
+      "source": "prologue-reader",
+      "source_id": "L35",
+      "status": "verified"
+    },
+    "鼻␟はな": {
+      "lemma": "鼻",
+      "meanings_ko": [
+        "코"
+      ],
+      "pos_ko": "명사",
+      "reading": "はな",
+      "source": "prologue-reader",
+      "source_id": "L46",
+      "status": "verified"
+    },
+    "ラム␟らむ": {
+      "lemma": "ラム",
+      "meanings_ko": [
+        "람 (인명)"
+      ],
+      "pos_ko": "고유명사",
+      "reading": "らむ",
+      "source": "context-review",
+      "source_id": "arc-06-027;arc-06-034;arc-06-043 (69/69 contexts reviewed)",
+      "status": "verified"
+    },
+    "リューズ␟りゅーず": {
+      "lemma": "リューズ",
+      "meanings_ko": [
+        "류즈 (인명)"
+      ],
+      "pos_ko": "고유명사",
+      "reading": "りゅーず",
+      "source": "context-review",
+      "source_id": "arc-04-101 (51/51 contexts reviewed)",
+      "status": "verified"
+    },
+    "エミリア␟えみりあ": {
+      "lemma": "エミリア",
+      "meanings_ko": [
+        "에밀리아 (인명)"
+      ],
+      "pos_ko": "고유명사",
+      "reading": "えみりあ",
+      "source": "context-review",
+      "source_id": "arc-06-027;arc-06-034;arc-06-043 (114/114 contexts reviewed)",
+      "status": "verified"
+    },
+    "ベアトリス␟べあとりす": {
+      "lemma": "ベアトリス",
+      "meanings_ko": [
+        "베아트리스 (인명)"
+      ],
+      "pos_ko": "고유명사",
+      "reading": "べあとりす",
+      "source": "context-review",
+      "source_id": "arc-04-101;arc-06-027;arc-06-034;arc-06-043 (91/91 contexts reviewed)",
+      "status": "verified"
+    },
+    "ユリウス␟ゆりうす": {
+      "lemma": "ユリウス",
+      "meanings_ko": [
+        "율리우스 (인명)"
+      ],
+      "pos_ko": "고유명사",
+      "reading": "ゆりうす",
+      "source": "context-review",
+      "source_id": "arc-06-027;arc-06-034;arc-06-043 (67/67 contexts reviewed)",
+      "status": "verified"
+    },
+    "第二章␟だいにしょう": {
+      "lemma": "第二章",
+      "meanings_ko": [
+        "제2장"
+      ],
+      "pos_ko": "명사",
+      "reading": "だいにしょう",
+      "source": "composed-ordinal",
+      "source_id": "dai-ordinal",
+      "status": "verified"
+    },
+    "第三章␟だいさんしょう": {
+      "lemma": "第三章",
+      "meanings_ko": [
+        "제3장"
+      ],
+      "pos_ko": "명사",
+      "reading": "だいさんしょう",
+      "source": "composed-ordinal",
+      "source_id": "dai-ordinal",
+      "status": "verified"
+    },
+    "第四章␟だいよんしょう": {
+      "lemma": "第四章",
+      "meanings_ko": [
+        "제4장"
+      ],
+      "pos_ko": "명사",
+      "reading": "だいよんしょう",
+      "source": "composed-ordinal",
+      "source_id": "dai-ordinal",
+      "status": "verified"
+    },
+    "第五章␟だいごしょう": {
+      "lemma": "第五章",
+      "meanings_ko": [
+        "제5장"
+      ],
+      "pos_ko": "명사",
+      "reading": "だいごしょう",
+      "source": "composed-ordinal",
+      "source_id": "dai-ordinal",
+      "status": "verified"
+    },
+    "第六章␟だいろくしょう": {
+      "lemma": "第六章",
+      "meanings_ko": [
+        "제6장"
+      ],
+      "pos_ko": "명사",
+      "reading": "だいろくしょう",
+      "source": "composed-ordinal",
+      "source_id": "dai-ordinal",
+      "status": "verified"
+    },
+    "第七章␟だいななしょう": {
+      "lemma": "第七章",
+      "meanings_ko": [
+        "제7장"
+      ],
+      "pos_ko": "명사",
+      "reading": "だいななしょう",
+      "source": "composed-ordinal",
+      "source_id": "dai-ordinal",
+      "status": "verified"
+    },
+    "第八章␟だいはっしょう": {
+      "lemma": "第八章",
+      "meanings_ko": [
+        "제8장"
+      ],
+      "pos_ko": "명사",
+      "reading": "だいはっしょう",
+      "source": "composed-ordinal",
+      "source_id": "dai-ordinal",
+      "status": "verified"
+    },
+    "第九章␟だいくしょう": {
+      "lemma": "第九章",
+      "meanings_ko": [
+        "제9장"
+      ],
+      "pos_ko": "명사",
+      "reading": "だいくしょう",
+      "source": "composed-ordinal",
+      "source_id": "dai-ordinal",
+      "status": "verified"
+    },
+    "第十章␟だいじゅっしょう": {
+      "lemma": "第十章",
+      "meanings_ko": [
+        "제10장"
+      ],
+      "pos_ko": "명사",
+      "reading": "だいじゅっしょう",
+      "source": "composed-ordinal",
+      "source_id": "dai-ordinal",
+      "status": "verified"
+    },
+    "エルフ␟えるふ": {
+      "lemma": "エルフ",
+      "reading": "えるふ",
+      "pos_ko": "명사",
+      "meanings_ko": [
+        "엘프"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "エルフ"
+    },
+    "ケンタウロス␟けんたうろす": {
+      "lemma": "ケンタウロス",
+      "reading": "けんたうろす",
+      "pos_ko": "명사",
+      "meanings_ko": [
+        "켄타우로스"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "ケンタウロス"
+    },
+    "シノビ␟しのび": {
+      "lemma": "シノビ",
+      "reading": "しのび",
+      "pos_ko": "명사",
+      "meanings_ko": [
+        "시노비"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "シノビ"
+    },
+    "タイホ␟たいほ": {
+      "lemma": "タイホ",
+      "reading": "たいほ",
+      "pos_ko": "명사",
+      "meanings_ko": [
+        "체포"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "タイホ"
+    },
+    "ムジュン␟むじゅん": {
+      "lemma": "ムジュン",
+      "reading": "むじゅん",
+      "pos_ko": "명사",
+      "meanings_ko": [
+        "모순"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "ムジュン"
+    },
+    "モノリス␟ものりす": {
+      "lemma": "モノリス",
+      "reading": "ものりす",
+      "pos_ko": "명사",
+      "meanings_ko": [
+        "모노리스"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "モノリス"
+    },
+    "ライガー␟らいがー": {
+      "lemma": "ライガー",
+      "reading": "らいがー",
+      "pos_ko": "명사",
+      "meanings_ko": [
+        "라이거"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "ライガー"
+    },
+    "国際警察␟こくさいけいさつ": {
+      "lemma": "国際警察",
+      "reading": "こくさいけいさつ",
+      "pos_ko": "명사",
+      "meanings_ko": [
+        "국제경찰"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "国際警察"
+    },
+    "地方裁判所␟ちほうさいばんしょ": {
+      "lemma": "地方裁判所",
+      "reading": "ちほうさいばんしょ",
+      "pos_ko": "명사",
+      "meanings_ko": [
+        "지방재판소"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "地方裁判所"
+    },
+    "暴食␟ぼうしょく": {
+      "lemma": "暴食",
+      "reading": "ぼうしょく",
+      "pos_ko": "명사",
+      "meanings_ko": [
+        "폭식"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "暴食"
+    },
+    "検事局␟けんじきょく": {
+      "lemma": "検事局",
+      "reading": "けんじきょく",
+      "pos_ko": "명사",
+      "meanings_ko": [
+        "검찰국"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "検事局"
+    },
+    "近衛騎士␟このえきし": {
+      "lemma": "近衛騎士",
+      "reading": "このえきし",
+      "pos_ko": "명사",
+      "meanings_ko": [
+        "근위 기사"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "近衛騎士"
+    },
+    "近衛騎士団␟このえきしだん": {
+      "lemma": "近衛騎士団",
+      "reading": "このえきしだん",
+      "pos_ko": "명사",
+      "meanings_ko": [
+        "근위 기사단"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "近衛騎士団"
+    },
+    "刑事␟けいじ": {
+      "lemma": "刑事",
+      "reading": "けいじ",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "형사"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "大使␟たいし": {
+      "lemma": "大使",
+      "reading": "たいし",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "대사"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "大使館␟たいしかん": {
+      "lemma": "大使館",
+      "reading": "たいしかん",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "대사관"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "法廷␟ほうてい": {
+      "lemma": "法廷",
+      "reading": "ほうてい",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "법정"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "密輸␟みつゆ": {
+      "lemma": "密輸",
+      "reading": "みつゆ",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "밀수"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "控え室␟ひかえしつ": {
+      "lemma": "控え室",
+      "reading": "ひかえしつ",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "대기실"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "手帳␟てちょう": {
+      "lemma": "手帳",
+      "reading": "てちょう",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "수첩"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "推理␟すいり": {
+      "lemma": "推理",
+      "reading": "すいり",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "추리"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "拳銃␟けんじゅう": {
+      "lemma": "拳銃",
+      "reading": "けんじゅう",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "권총"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "銃声␟じゅうせい": {
+      "lemma": "銃声",
+      "reading": "じゅうせい",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "총성"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "指紋␟しもん": {
+      "lemma": "指紋",
+      "reading": "しもん",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "지문"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "捜査官␟そうさかん": {
+      "lemma": "捜査官",
+      "reading": "そうさかん",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "수사관"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "機内␟きない": {
+      "lemma": "機内",
+      "reading": "きない",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "기내"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "着ぐるみ␟きぐるみ": {
+      "lemma": "着ぐるみ",
+      "reading": "きぐるみ",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "인형 탈",
+        "동물 등의 전신 의상"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "暖炉␟だんろ": {
+      "lemma": "暖炉",
+      "reading": "だんろ",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "벽난로"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "火事␟かじ": {
+      "lemma": "火事",
+      "reading": "かじ",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "화재"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "捜査␟そうさ": {
+      "lemma": "捜査",
+      "reading": "そうさ",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "수사"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "飛行機␟ひこうき": {
+      "lemma": "飛行機",
+      "reading": "ひこうき",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "비행기"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "巡査␟じゅんさ": {
+      "lemma": "巡査",
+      "reading": "じゅんさ",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "순경"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "貨物␟かもつ": {
+      "lemma": "貨物",
+      "reading": "かもつ",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "화물"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "血痕␟けっこん": {
+      "lemma": "血痕",
+      "reading": "けっこん",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "혈흔"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "同日␟どうじつ": {
+      "lemma": "同日",
+      "reading": "どうじつ",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "같은 날"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "午前␟ごぜん": {
+      "lemma": "午前",
+      "reading": "ごぜん",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "오전"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "殺人事件␟さつじんじけん": {
+      "lemma": "殺人事件",
+      "reading": "さつじんじけん",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "살인 사건"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "本官␟ほんかん": {
+      "lemma": "本官",
+      "reading": "ほんかん",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "본관",
+        "관직에 있는 사람이 자신을 가리키는 말"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "銃␟じゅう": {
+      "lemma": "銃",
+      "reading": "じゅう",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "총"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "撃つ␟うつ": {
+      "lemma": "撃つ",
+      "reading": "うつ",
+      "pos_ko": "동사",
+      "meanings_ko": [
+        "쏘다"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "中庭␟なかにわ": {
+      "lemma": "中庭",
+      "reading": "なかにわ",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "안뜰"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "黒幕␟くろまく": {
+      "lemma": "黒幕",
+      "reading": "くろまく",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "막후 인물",
+        "배후 조종자"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "処刑台␟しょけいだい": {
+      "lemma": "処刑台",
+      "reading": "しょけいだい",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "처형대"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "医務␟いむ": {
+      "lemma": "医務",
+      "reading": "いむ",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "의무",
+        "의료에 관한 업무"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "焼却炉␟しょうきゃくろ": {
+      "lemma": "焼却炉",
+      "reading": "しょうきゃくろ",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "소각로"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "塗料␟とりょう": {
+      "lemma": "塗料",
+      "reading": "とりょう",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "도료",
+        "페인트"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "睡眠薬␟すいみんやく": {
+      "lemma": "睡眠薬",
+      "reading": "すいみんやく",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "수면제"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "投票␟とうひょう": {
+      "lemma": "投票",
+      "reading": "とうひょう",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "투표"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "裁判所␟さいばんしょ": {
+      "lemma": "裁判所",
+      "reading": "さいばんしょ",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "재판소",
+        "법원"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "冷凍室␟れいとうしつ": {
+      "lemma": "冷凍室",
+      "reading": "れいとうしつ",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "냉동실"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "監房␟かんぼう": {
+      "lemma": "監房",
+      "reading": "かんぼう",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "감방"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "鉄柵␟てっさく": {
+      "lemma": "鉄柵",
+      "reading": "てっさく",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "쇠 울타리",
+        "철책"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "密室␟みっしつ": {
+      "lemma": "密室",
+      "reading": "みっしつ",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "밀실"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "スマホ␟すまほ": {
+      "lemma": "スマホ",
+      "reading": "すまほ",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "스마트폰"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "エレベーター␟えれべーたー": {
+      "lemma": "エレベーター",
+      "reading": "えれべーたー",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "엘리베이터"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "エレベータ␟えれべーた": {
+      "lemma": "エレベータ",
+      "reading": "えれべーた",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "엘리베이터"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "シャワー␟しゃわー": {
+      "lemma": "シャワー",
+      "reading": "しゃわー",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "샤워"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "アリバイ␟ありばい": {
+      "lemma": "アリバイ",
+      "reading": "ありばい",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "알리바이"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "ラウンジ␟らうんじ": {
+      "lemma": "ラウンジ",
+      "reading": "らうんじ",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "라운지",
+        "휴게실"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "ルーム␟るーむ": {
+      "lemma": "ルーム",
+      "reading": "るーむ",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "방",
+        "룸"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "ゲストハウス␟げすとはうす": {
+      "lemma": "ゲストハウス",
+      "reading": "げすとはうす",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "게스트하우스",
+        "숙박 시설"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "アトリエ␟あとりえ": {
+      "lemma": "アトリエ",
+      "reading": "あとりえ",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "작업실",
+        "아틀리에"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "メッセージ␟めっせーじ": {
+      "lemma": "メッセージ",
+      "reading": "めっせーじ",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "메시지"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "ベランダ␟べらんだ": {
+      "lemma": "ベランダ",
+      "reading": "べらんだ",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "베란다"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "ダストシュート␟だすとしゅーと": {
+      "lemma": "ダストシュート",
+      "reading": "だすとしゅーと",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "쓰레기 투입구"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "トリック␟とりっく": {
+      "lemma": "トリック",
+      "reading": "とりっく",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "속임수",
+        "트릭"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "ガラス␟がらす": {
+      "lemma": "ガラス",
+      "reading": "がらす",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "유리"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "ボウガン␟ぼうがん": {
+      "lemma": "ボウガン",
+      "reading": "ぼうがん",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "석궁"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "リボン␟りぼん": {
+      "lemma": "リボン",
+      "reading": "りぼん",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "리본"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "データ␟でーた": {
+      "lemma": "データ",
+      "reading": "でーた",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "데이터",
+        "자료"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "ロープ␟ろーぷ": {
+      "lemma": "ロープ",
+      "reading": "ろーぷ",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "밧줄"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "スーツケース␟すーつけーす": {
+      "lemma": "スーツケース",
+      "reading": "すーつけーす",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "여행 가방"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "ステージ␟すてーじ": {
+      "lemma": "ステージ",
+      "reading": "すてーじ",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "무대",
+        "단계"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "ショー␟しょー": {
+      "lemma": "ショー",
+      "reading": "しょー",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "쇼",
+        "공연"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "エリア␟えりあ": {
+      "lemma": "エリア",
+      "reading": "えりあ",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "구역",
+        "지역"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "ショップ␟しょっぷ": {
+      "lemma": "ショップ",
+      "reading": "しょっぷ",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "가게",
+        "상점"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "ドア␟どあ": {
+      "lemma": "ドア",
+      "reading": "どあ",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "문"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "ジュース␟じゅーす": {
+      "lemma": "ジュース",
+      "reading": "じゅーす",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "주스"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "テーブル␟てーぶる": {
+      "lemma": "テーブル",
+      "reading": "てーぶる",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "테이블",
+        "탁자"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "メートル␟めーとる": {
+      "lemma": "メートル",
+      "reading": "めーとる",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "미터"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "ループ␟るーぷ": {
+      "lemma": "ループ",
+      "reading": "るーぷ",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "반복",
+        "고리"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "ゾンビ␟ぞんび": {
+      "lemma": "ゾンビ",
+      "reading": "ぞんび",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "좀비"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "切れる␟きれる": {
+      "lemma": "切れる",
+      "reading": "きれる",
+      "pos_ko": "동사",
+      "meanings_ko": [
+        "끊어지다",
+        "잘리다",
+        "다 떨어지다"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "王␟おう": {
+      "lemma": "王",
+      "reading": "おう",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "왕"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "俺様␟おれさま": {
+      "lemma": "俺様",
+      "reading": "おれさま",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "이 몸",
+        "거만하게 자신을 가리키는 말"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "それ以上␟それいじょう": {
+      "lemma": "それ以上",
+      "reading": "それいじょう",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "그 이상"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "これ以上␟これいじょう": {
+      "lemma": "これ以上",
+      "reading": "これいじょう",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "이 이상"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "間違いない␟まちがいない": {
+      "lemma": "間違いない",
+      "reading": "まちがいない",
+      "pos_ko": "형용사",
+      "meanings_ko": [
+        "틀림없다"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "何より␟なにより": {
+      "lemma": "何より",
+      "reading": "なにより",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "무엇보다"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "言う通り␟いうとおり": {
+      "lemma": "言う通り",
+      "reading": "いうとおり",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "말하는 대로"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "幾度␟いくど": {
+      "lemma": "幾度",
+      "reading": "いくど",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "몇 번",
+        "여러 번"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "文字通り␟もじどおり": {
+      "lemma": "文字通り",
+      "reading": "もじどおり",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "말 그대로"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "帝国兵␟ていこくへい": {
+      "lemma": "帝国兵",
+      "reading": "ていこくへい",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "제국 병사"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "容赦なく␟ようしゃなく": {
+      "lemma": "容赦なく",
+      "reading": "ようしゃなく",
+      "pos_ko": "부사",
+      "meanings_ko": [
+        "가차 없이"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "間違いなく␟まちがいなく": {
+      "lemma": "間違いなく",
+      "reading": "まちがいなく",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "틀림없이"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "妻␟つま": {
+      "lemma": "妻",
+      "reading": "つま",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "아내"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "監視塔␟かんしとう": {
+      "lemma": "監視塔",
+      "reading": "かんしとう",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "감시탑"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "魔法使い␟まほうつかい": {
+      "lemma": "魔法使い",
+      "reading": "まほうつかい",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "마법사"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "黒瞳␟くろひとみ": {
+      "lemma": "黒瞳",
+      "reading": "くろひとみ",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "검은 눈동자"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "裁判長␟さいばんちょう": {
+      "lemma": "裁判長",
+      "reading": "さいばんちょう",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "재판장"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "看守␟かんしゅ": {
+      "lemma": "看守",
+      "reading": "かんしゅ",
+      "pos_ko": "명사·표현",
+      "meanings_ko": [
+        "교도관"
+      ],
+      "status": "verified",
+      "source": "vocabulary-review",
+      "source_id": "corpus-audit-2026-09-11"
+    },
+    "妾␟わらわ": {
+      "lemma": "妾",
+      "meanings_ko": [
+        "나 (고풍)"
+      ],
+      "pos_ko": "대명사",
+      "reading": "わらわ",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-18",
+      "status": "verified"
+    },
+    "てめェ␟てめえ": {
+      "lemma": "てめえ",
+      "meanings_ko": [
+        "너 (속된 말)"
+      ],
+      "pos_ko": "대명사",
+      "reading": "てめえ",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-18",
+      "status": "verified"
+    },
+    "手前␟てめえ": {
+      "lemma": "手前",
+      "meanings_ko": [
+        "너 (속된 말)"
+      ],
+      "pos_ko": "대명사",
+      "reading": "てめえ",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-18",
+      "status": "verified"
+    },
+    "一回␟いっかい": {
+      "lemma": "一回",
+      "meanings_ko": [
+        "한 번"
+      ],
+      "pos_ko": "명사",
+      "reading": "いっかい",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-18",
+      "status": "verified"
+    },
+    "茨␟いばら": {
+      "lemma": "茨",
+      "meanings_ko": [
+        "가시나무"
+      ],
+      "pos_ko": "명사",
+      "reading": "いばら",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-18",
+      "status": "verified"
+    },
+    "箱␟はこ": {
+      "lemma": "箱",
+      "meanings_ko": [
+        "상자"
+      ],
+      "pos_ko": "명사",
+      "reading": "はこ",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-18",
+      "status": "verified"
+    },
+    "卿␟きょう": {
+      "lemma": "卿",
+      "meanings_ko": [
+        "경"
+      ],
+      "pos_ko": "접미사",
+      "reading": "きょう",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-18",
+      "status": "verified"
+    },
+    "わっち␟わっち": {
+      "lemma": "わっち",
+      "meanings_ko": [
+        "나 (방언)"
+      ],
+      "pos_ko": "대명사",
+      "reading": "わっち",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-18",
+      "status": "verified"
+    },
+    "ちなみに␟ちなみに": {
+      "lemma": "ちなみに",
+      "meanings_ko": [
+        "참고로"
+      ],
+      "pos_ko": "접속사",
+      "reading": "ちなみに",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-18",
+      "status": "verified"
+    },
+    "就く␟つく": {
+      "lemma": "就く",
+      "meanings_ko": [
+        "취하다",
+        "임하다"
+      ],
+      "pos_ko": "동사",
+      "reading": "つく",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-18",
+      "status": "verified"
+    },
+    "取らす␟とらす": {
+      "lemma": "取らす",
+      "meanings_ko": [
+        "차지하게 하다"
+      ],
+      "pos_ko": "동사",
+      "reading": "とらす",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-18",
+      "status": "verified"
+    },
+    "これから␟これから": {
+      "lemma": "これから",
+      "meanings_ko": [
+        "지금부터"
+      ],
+      "pos_ko": "부사",
+      "reading": "これから",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-18",
+      "status": "verified"
+    },
+    "いける␟いける": {
+      "lemma": "いける",
+      "meanings_ko": [
+        "잘되다"
+      ],
+      "pos_ko": "동사",
+      "reading": "いける",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-18",
+      "status": "verified"
+    },
+    "御者台␟ぎょしゃだい": {
+      "lemma": "御者台",
+      "meanings_ko": [
+        "마부석"
+      ],
+      "pos_ko": "명사",
+      "reading": "ぎょしゃだい",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-18",
+      "status": "verified"
+    },
+    "城郭都市␟じょうかくとし": {
+      "lemma": "城郭都市",
+      "meanings_ko": [
+        "성곽 도시"
+      ],
+      "pos_ko": "명사",
+      "reading": "じょうかくとし",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-18",
+      "status": "verified"
+    },
+    "懲罰房␟ちょうばつぼう": {
+      "lemma": "懲罰房",
+      "meanings_ko": [
+        "징벌방"
+      ],
+      "pos_ko": "명사",
+      "reading": "ちょうばつぼう",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-18",
+      "status": "verified"
+    },
+    "一秒␟いちびょう": {
+      "lemma": "一秒",
+      "meanings_ko": [
+        "1초"
+      ],
+      "pos_ko": "명사",
+      "reading": "いちびょう",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-18",
+      "status": "verified"
+    },
+    "代わりに␟かわりに": {
+      "lemma": "代わりに",
+      "meanings_ko": [
+        "대신"
+      ],
+      "pos_ko": "접속사",
+      "reading": "かわりに",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-18",
+      "status": "verified"
+    },
+    "天下␟てんか": {
+      "lemma": "天下",
+      "meanings_ko": [
+        "천하"
+      ],
+      "pos_ko": "명사",
+      "reading": "てんか",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-18",
+      "status": "verified"
+    },
+    "百␟ひゃく": {
+      "lemma": "百",
+      "meanings_ko": [
+        "백"
+      ],
+      "pos_ko": "명사",
+      "reading": "ひゃく",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "ちょうど␟ちょうど": {
+      "lemma": "ちょうど",
+      "meanings_ko": [
+        "마침, 꼭, 정확히"
+      ],
+      "pos_ko": "부사",
+      "reading": "ちょうど",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "そなた␟そなた": {
+      "lemma": "そなた",
+      "meanings_ko": [
+        "그대, 너"
+      ],
+      "pos_ko": "대명사",
+      "reading": "そなた",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "カオス␟かおす": {
+      "lemma": "カオス",
+      "meanings_ko": [
+        "혼돈, 무질서"
+      ],
+      "pos_ko": "명사",
+      "reading": "かおす",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "何とも␟なんとも": {
+      "lemma": "何とも",
+      "meanings_ko": [
+        "뭐라고도, 어떻게도",
+        "별로, 전혀"
+      ],
+      "pos_ko": "부사",
+      "reading": "なんとも",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "フレーム␟ふれーむ": {
+      "lemma": "フレーム",
+      "meanings_ko": [
+        "프레임, 틀"
+      ],
+      "pos_ko": "명사",
+      "reading": "ふれーむ",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "ガキ␟がき": {
+      "lemma": "ガキ",
+      "meanings_ko": [
+        "녀석, 애송이"
+      ],
+      "pos_ko": "명사",
+      "reading": "がき",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "マヨネーズ␟まよねーず": {
+      "lemma": "マヨネーズ",
+      "meanings_ko": [
+        "마요네즈"
+      ],
+      "pos_ko": "명사",
+      "reading": "まよねーず",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "今すぐ␟いますぐ": {
+      "lemma": "今すぐ",
+      "meanings_ko": [
+        "지금 당장"
+      ],
+      "pos_ko": "부사",
+      "reading": "いますぐ",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "ある種␟あるしゅ": {
+      "lemma": "ある種",
+      "meanings_ko": [
+        "어떤 종류"
+      ],
+      "pos_ko": "명사",
+      "reading": "あるしゅ",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "オイ␟おい": {
+      "lemma": "オイ",
+      "meanings_ko": [
+        "이봐, 어이"
+      ],
+      "pos_ko": "감탄사",
+      "reading": "おい",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "ルール␟るーる": {
+      "lemma": "ルール",
+      "meanings_ko": [
+        "규칙"
+      ],
+      "pos_ko": "명사",
+      "reading": "るーる",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "言い出し␟いいだし": {
+      "lemma": "言い出し",
+      "meanings_ko": [
+        "먼저 말을 꺼냄"
+      ],
+      "pos_ko": "명사",
+      "reading": "いいだし",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "自分自身␟じぶんじしん": {
+      "lemma": "自分自身",
+      "meanings_ko": [
+        "자기 자신"
+      ],
+      "pos_ko": "명사",
+      "reading": "じぶんじしん",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "痛い痛い␟いたいいたい": {
+      "lemma": "痛い痛い",
+      "meanings_ko": [
+        "아야 아야"
+      ],
+      "pos_ko": "감탄사",
+      "reading": "いたいいたい",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "それ故␟それゆえ": {
+      "lemma": "それ故",
+      "meanings_ko": [
+        "그러므로, 그래서"
+      ],
+      "pos_ko": "접속사",
+      "reading": "それゆえ",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "鏡␟かがみ": {
+      "lemma": "鏡",
+      "meanings_ko": [
+        "거울"
+      ],
+      "pos_ko": "명사",
+      "reading": "かがみ",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "犬␟いぬ": {
+      "lemma": "犬",
+      "meanings_ko": [
+        "개"
+      ],
+      "pos_ko": "명사",
+      "reading": "いぬ",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "立ち位置␟たちいち": {
+      "lemma": "立ち位置",
+      "meanings_ko": [
+        "서 있는 위치, 입장"
+      ],
+      "pos_ko": "명사",
+      "reading": "たちいち",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "悪ぃ␟わりぃ": {
+      "lemma": "悪ぃ",
+      "meanings_ko": [
+        "미안"
+      ],
+      "pos_ko": "형용사",
+      "reading": "わりぃ",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "関係ない␟かんけいない": {
+      "lemma": "関係ない",
+      "meanings_ko": [
+        "상관없다"
+      ],
+      "pos_ko": "형용사",
+      "reading": "かんけいない",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "選べる␟えらべる": {
+      "lemma": "選べる",
+      "meanings_ko": [
+        "고를 수 있다"
+      ],
+      "pos_ko": "동사",
+      "reading": "えらべる",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "せいぜい␟せいぜい": {
+      "lemma": "せいぜい",
+      "meanings_ko": [
+        "기껏해야, 고작"
+      ],
+      "pos_ko": "부사",
+      "reading": "せいぜい",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "ギリギリ␟ぎりぎり": {
+      "lemma": "ギリギリ",
+      "meanings_ko": [
+        "아슬아슬하게, 간신히"
+      ],
+      "pos_ko": "부사",
+      "reading": "ぎりぎり",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "一生懸命␟いっしょうけんめい": {
+      "lemma": "一生懸命",
+      "meanings_ko": [
+        "열심히, 온 힘을 다해"
+      ],
+      "pos_ko": "형용동사",
+      "reading": "いっしょうけんめい",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "数秒␟すうびょう": {
+      "lemma": "数秒",
+      "meanings_ko": [
+        "몇 초"
+      ],
+      "pos_ko": "명사",
+      "reading": "すうびょう",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "ある意味␟あるいみ": {
+      "lemma": "ある意味",
+      "meanings_ko": [
+        "어떤 의미에서는"
+      ],
+      "pos_ko": "명사",
+      "reading": "あるいみ",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "遠目␟とおめ": {
+      "lemma": "遠目",
+      "meanings_ko": [
+        "멀리서 봄"
+      ],
+      "pos_ko": "명사",
+      "reading": "とおめ",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "剣闘␟けんとう": {
+      "lemma": "剣闘",
+      "meanings_ko": [
+        "검투"
+      ],
+      "pos_ko": "명사",
+      "reading": "けんとう",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "双剣␟そうけん": {
+      "lemma": "双剣",
+      "meanings_ko": [
+        "쌍검"
+      ],
+      "pos_ko": "명사",
+      "reading": "そうけん",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "二回␟にかい": {
+      "lemma": "二回",
+      "meanings_ko": [
+        "두 번"
+      ],
+      "pos_ko": "명사",
+      "reading": "にかい",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "同意見␟どういけん": {
+      "lemma": "同意見",
+      "meanings_ko": [
+        "같은 의견"
+      ],
+      "pos_ko": "명사",
+      "reading": "どういけん",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "ツギハギ␟つぎはぎ": {
+      "lemma": "ツギハギ",
+      "meanings_ko": [
+        "기워 붙임, 짜깁기"
+      ],
+      "pos_ko": "명사",
+      "reading": "つぎはぎ",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "十年␟じゅうねん": {
+      "lemma": "十年",
+      "meanings_ko": [
+        "십 년"
+      ],
+      "pos_ko": "명사",
+      "reading": "じゅうねん",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "一拍␟いっぱく": {
+      "lemma": "一拍",
+      "meanings_ko": [
+        "한 박자",
+        "잠깐의 틈"
+      ],
+      "pos_ko": "명사",
+      "reading": "いっぱく",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "次なる␟つぎなる": {
+      "lemma": "次なる",
+      "meanings_ko": [
+        "다음의"
+      ],
+      "pos_ko": "관형사",
+      "reading": "つぎなる",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "言い出す␟いいだす": {
+      "lemma": "言い出す",
+      "meanings_ko": [
+        "말을 꺼내다"
+      ],
+      "pos_ko": "동사",
+      "reading": "いいだす",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "二人とも␟ふたりとも": {
+      "lemma": "二人とも",
+      "meanings_ko": [
+        "둘 다"
+      ],
+      "pos_ko": "명사",
+      "reading": "ふたりとも",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "もう少し␟もうすこし": {
+      "lemma": "もう少し",
+      "meanings_ko": [
+        "조금만 더"
+      ],
+      "pos_ko": "부사",
+      "reading": "もうすこし",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "第二␟だいに": {
+      "lemma": "第二",
+      "meanings_ko": [
+        "둘째, 두 번째"
+      ],
+      "pos_ko": "명사",
+      "reading": "だいに",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "体中␟からだじゅう": {
+      "lemma": "体中",
+      "meanings_ko": [
+        "온몸"
+      ],
+      "pos_ko": "명사",
+      "reading": "からだじゅう",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "身近␟みぢか": {
+      "lemma": "身近",
+      "meanings_ko": [
+        "가까이, 신변",
+        "친숙한"
+      ],
+      "pos_ko": "형용동사",
+      "reading": "みぢか",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "戦い方␟たたかいかた": {
+      "lemma": "戦い方",
+      "meanings_ko": [
+        "싸우는 방식"
+      ],
+      "pos_ko": "명사",
+      "reading": "たたかいかた",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "とっく␟とっく": {
+      "lemma": "とっく",
+      "meanings_ko": [
+        "진작에, 훨씬 전에"
+      ],
+      "pos_ko": "부사",
+      "reading": "とっく",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "発す␟はっす": {
+      "lemma": "発す",
+      "meanings_ko": [
+        "내다, 발하다"
+      ],
+      "pos_ko": "동사",
+      "reading": "はっす",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "相対する␟そうたいする": {
+      "lemma": "相対する",
+      "meanings_ko": [
+        "서로 마주 대하다"
+      ],
+      "pos_ko": "동사",
+      "reading": "そうたいする",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "とっさ␟とっさ": {
+      "lemma": "とっさ",
+      "meanings_ko": [
+        "순간"
+      ],
+      "pos_ko": "명사",
+      "reading": "とっさ",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-30",
+      "status": "verified"
+    },
+    "青髪␟あおがみ": {
+      "lemma": "青髪",
+      "meanings_ko": [
+        "푸른 머리칼"
+      ],
+      "pos_ko": "명사",
+      "reading": "あおがみ",
+      "source": "sakana-verify",
+      "source_id": "fugu-2026-09-30",
+      "status": "verified"
+    },
+    "数百年␟すうひゃくねん": {
+      "lemma": "数百年",
+      "meanings_ko": [
+        "수백 년"
+      ],
+      "pos_ko": "명사",
+      "reading": "すうひゃくねん",
+      "source": "sakana-verify",
+      "source_id": "fugu-2026-09-30",
+      "status": "verified"
+    },
+    "為す術なく␟なすすべなく": {
+      "lemma": "為す術なく",
+      "meanings_ko": [
+        "어찌할 도리 없이"
+      ],
+      "pos_ko": "표현",
+      "reading": "なすすべなく",
+      "source": "sakana-verify",
+      "source_id": "fugu-2026-09-30",
+      "status": "verified"
+    },
+    "為す術のない␟なすすべのない": {
+      "lemma": "為す術のない",
+      "meanings_ko": [
+        "어찌할 도리 없는"
+      ],
+      "pos_ko": "표현",
+      "reading": "なすすべのない",
+      "source": "sakana-verify",
+      "source_id": "fugu-2026-09-30",
+      "status": "verified"
+    },
+    "為す術もない␟なすすべもない": {
+      "lemma": "為す術もない",
+      "meanings_ko": [
+        "어찌할 도리도 없는"
+      ],
+      "pos_ko": "표현",
+      "reading": "なすすべもない",
+      "source": "sakana-verify",
+      "source_id": "fugu-2026-09-30",
+      "status": "verified"
+    },
+    "為す術もなく␟なすすべもなく": {
+      "lemma": "為す術もなく",
+      "meanings_ko": [
+        "어찌할 도리도 없이"
+      ],
+      "pos_ko": "표현",
+      "reading": "なすすべもなく",
+      "source": "sakana-verify",
+      "source_id": "fugu-2026-09-30",
+      "status": "verified"
+    },
+    "陽剣␟ようけん": {
+      "lemma": "陽剣",
+      "meanings_ko": [
+        "양검"
+      ],
+      "pos_ko": "명사",
+      "reading": "ようけん",
+      "source": "sakana-verify",
+      "source_id": "fugu-2026-09-30",
+      "status": "verified"
+    },
+    "今一度␟いまいちど": {
+      "lemma": "今一度",
+      "meanings_ko": [
+        "다시 한 번"
+      ],
+      "pos_ko": "부사",
+      "reading": "いまいちど",
+      "source": "sakana-verify",
+      "source_id": "fugu-2026-09-30",
+      "status": "verified"
+    }
+  },
+  "phrase_entries": {
+    "あながち": {
+      "lemma": "あながち",
+      "lemma_reading": "あながち",
+      "pos": [
+        "句"
+      ],
+      "reading": "あながち"
+    },
+    "あるいは": {
+      "lemma": "あるいは",
+      "lemma_reading": "あるいは",
+      "pos": [
+        "句"
+      ],
+      "reading": "あるいは"
+    },
+    "あんまり": {
+      "lemma": "あんまり",
+      "lemma_reading": "あんまり",
+      "pos": [
+        "句"
+      ],
+      "reading": "あんまり"
+    },
+    "いかにも": {
+      "lemma": "いかにも",
+      "lemma_reading": "いかにも",
+      "pos": [
+        "句"
+      ],
+      "reading": "いかにも"
+    },
+    "いきなり": {
+      "lemma": "いきなり",
+      "lemma_reading": "いきなり",
+      "pos": [
+        "句"
+      ],
+      "reading": "いきなり"
+    },
+    "いっそ": {
+      "lemma": "いっそ",
+      "lemma_reading": "いっそ",
+      "pos": [
+        "句"
+      ],
+      "reading": "いっそ"
+    },
+    "いったい": {
+      "lemma": "いったい",
+      "lemma_reading": "いったい",
+      "pos": [
+        "句"
+      ],
+      "reading": "いったい"
+    },
+    "いよいよ": {
+      "lemma": "いよいよ",
+      "lemma_reading": "いよいよ",
+      "pos": [
+        "句"
+      ],
+      "reading": "いよいよ"
+    },
+    "おかげ": {
+      "lemma": "おかげ",
+      "lemma_reading": "おかげ",
+      "pos": [
+        "句"
+      ],
+      "reading": "おかげ"
+    },
+    "おどける": {
+      "lemma": "おどける",
+      "lemma_reading": "おどける",
+      "pos": [
+        "句"
+      ],
+      "reading": "おどける"
+    },
+    "おぼつかない": {
+      "lemma": "おぼつかない",
+      "lemma_reading": "おぼつかない",
+      "pos": [
+        "句"
+      ],
+      "reading": "おぼつかない"
+    },
+    "かすかに": {
+      "lemma": "かすか",
+      "lemma_reading": "かすかに",
+      "pos": [
+        "句"
+      ],
+      "reading": "かすかに"
+    },
+    "かもしれない": {
+      "lemma": "かもしれない",
+      "lemma_reading": "かもしれない",
+      "pos": [
+        "句"
+      ],
+      "reading": "かもしれない"
+    },
+    "ことごとく": {
+      "lemma": "ことごとく",
+      "lemma_reading": "ことごとく",
+      "pos": [
+        "句"
+      ],
+      "reading": "ことごとく"
+    },
+    "ことにする": {
+      "lemma": "ことにする",
+      "lemma_reading": "ことにする",
+      "pos": [
+        "句"
+      ],
+      "reading": "ことにする"
+    },
+    "ことになる": {
+      "lemma": "ことになる",
+      "lemma_reading": "ことになる",
+      "pos": [
+        "句"
+      ],
+      "reading": "ことになる"
+    },
+    "こぼす": {
+      "lemma": "こぼす",
+      "lemma_reading": "こぼす",
+      "pos": [
+        "句"
+      ],
+      "reading": "こぼす"
+    },
+    "さすが": {
+      "lemma": "さすが",
+      "lemma_reading": "さすが",
+      "pos": [
+        "句"
+      ],
+      "reading": "さすが"
+    },
+    "さながら": {
+      "lemma": "さながら",
+      "lemma_reading": "さながら",
+      "pos": [
+        "句"
+      ],
+      "reading": "さながら"
+    },
+    "ざるを得ない": {
+      "lemma": "ざるを得ない",
+      "lemma_reading": "ざるをえない",
+      "pos": [
+        "句"
+      ],
+      "reading": "ざるをえない"
+    },
+    "しかない": {
+      "lemma": "しかない",
+      "lemma_reading": "しかない",
+      "pos": [
+        "句"
+      ],
+      "reading": "しかない"
+    },
+    "しかめる": {
+      "lemma": "しかめる",
+      "lemma_reading": "しかめる",
+      "pos": [
+        "句"
+      ],
+      "reading": "しかめる"
+    },
+    "すでに": {
+      "lemma": "すでに",
+      "lemma_reading": "すでに",
+      "pos": [
+        "句"
+      ],
+      "reading": "すでに"
+    },
+    "すなわち": {
+      "lemma": "すなわち",
+      "lemma_reading": "すなわち",
+      "pos": [
+        "句"
+      ],
+      "reading": "すなわち"
+    },
+    "ずっと": {
+      "lemma": "ずっと",
+      "lemma_reading": "ずっと",
+      "pos": [
+        "句"
+      ],
+      "reading": "ずっと"
+    },
+    "せい": {
+      "lemma": "せい",
+      "lemma_reading": "せい",
+      "pos": [
+        "句"
+      ],
+      "reading": "せい"
+    },
+    "せめて": {
+      "lemma": "せめて",
+      "lemma_reading": "せめて",
+      "pos": [
+        "句"
+      ],
+      "reading": "せめて"
+    },
+    "そういう": {
+      "lemma": "そういう",
+      "lemma_reading": "そういう",
+      "pos": [
+        "句"
+      ],
+      "reading": "そういう"
+    },
+    "そっと": {
+      "lemma": "そっと",
+      "lemma_reading": "そっと",
+      "pos": [
+        "句"
+      ],
+      "reading": "そっと"
+    },
+    "そのまま": {
+      "lemma": "そのまま",
+      "lemma_reading": "そのまま",
+      "pos": [
+        "句"
+      ],
+      "reading": "そのまま"
+    },
+    "そもそも": {
+      "lemma": "そもそも",
+      "lemma_reading": "そもそも",
+      "pos": [
+        "句"
+      ],
+      "reading": "そもそも"
+    },
+    "たまたま": {
+      "lemma": "たまたま",
+      "lemma_reading": "たまたま",
+      "pos": [
+        "句"
+      ],
+      "reading": "たまたま"
+    },
+    "ちょっとした": {
+      "lemma": "ちょっとした",
+      "lemma_reading": "ちょっとした",
+      "pos": [
+        "句"
+      ],
+      "reading": "ちょっとした"
+    },
+    "ついに": {
+      "lemma": "ついに",
+      "lemma_reading": "ついに",
+      "pos": [
+        "句"
+      ],
+      "reading": "ついに"
+    },
+    "つむる": {
+      "lemma": "つむる",
+      "lemma_reading": "つむる",
+      "pos": [
+        "句"
+      ],
+      "reading": "つむる"
+    },
+    "つもり": {
+      "lemma": "つもり",
+      "lemma_reading": "つもり",
+      "pos": [
+        "句"
+      ],
+      "reading": "つもり"
+    },
+    "てしまう": {
+      "lemma": "てしまう",
+      "lemma_reading": "てしまう",
+      "pos": [
+        "句"
+      ],
+      "reading": "てしまう"
+    },
+    "というわけだ": {
+      "lemma": "というわけだ",
+      "lemma_reading": "というわけだ",
+      "pos": [
+        "句"
+      ],
+      "reading": "というわけだ"
+    },
+    "といったところ": {
+      "lemma": "といったところ",
+      "lemma_reading": "といったところ",
+      "pos": [
+        "句"
+      ],
+      "reading": "といったところ"
+    },
+    "とうとう": {
+      "lemma": "とうとう",
+      "lemma_reading": "とうとう",
+      "pos": [
+        "句"
+      ],
+      "reading": "とうとう"
+    },
+    "とっさに": {
+      "lemma": "とっさ",
+      "lemma_reading": "とっさに",
+      "pos": [
+        "句"
+      ],
+      "reading": "とっさに"
+    },
+    "ともあれ": {
+      "lemma": "ともあれ",
+      "lemma_reading": "ともあれ",
+      "pos": [
+        "句"
+      ],
+      "reading": "ともあれ"
+    },
+    "ともかく": {
+      "lemma": "ともかく",
+      "lemma_reading": "ともかく",
+      "pos": [
+        "句"
+      ],
+      "reading": "ともかく"
+    },
+    "どういう": {
+      "lemma": "どういう",
+      "lemma_reading": "どういう",
+      "pos": [
+        "句"
+      ],
+      "reading": "どういう"
+    },
+    "どうしても": {
+      "lemma": "どうしても",
+      "lemma_reading": "どうしても",
+      "pos": [
+        "句"
+      ],
+      "reading": "どうしても"
+    },
+    "どうにも": {
+      "lemma": "どうにも",
+      "lemma_reading": "どうにも",
+      "pos": [
+        "句"
+      ],
+      "reading": "どうにも"
+    },
+    "どうにもならない": {
+      "lemma": "どうにもならない",
+      "lemma_reading": "どうにもならない",
+      "pos": [
+        "句"
+      ],
+      "reading": "どうにもならない"
+    },
+    "どうやら": {
+      "lemma": "どうやら",
+      "lemma_reading": "どうやら",
+      "pos": [
+        "句"
+      ],
+      "reading": "どうやら"
+    },
+    "どころではない": {
+      "lemma": "どころではない",
+      "lemma_reading": "どころではない",
+      "pos": [
+        "句"
+      ],
+      "reading": "どころではない"
+    },
+    "ないことには": {
+      "lemma": "ないことには",
+      "lemma_reading": "ないことには",
+      "pos": [
+        "句"
+      ],
+      "reading": "ないことには"
+    },
+    "なおさら": {
+      "lemma": "なおさら",
+      "lemma_reading": "なおさら",
+      "pos": [
+        "句"
+      ],
+      "reading": "なおさら"
+    },
+    "なおも": {
+      "lemma": "なおも",
+      "lemma_reading": "なおも",
+      "pos": [
+        "句"
+      ],
+      "reading": "なおも"
+    },
+    "なかなか": {
+      "lemma": "なかなか",
+      "lemma_reading": "なかなか",
+      "pos": [
+        "句"
+      ],
+      "reading": "なかなか"
+    },
+    "なんだか": {
+      "lemma": "なんだか",
+      "lemma_reading": "なんだか",
+      "pos": [
+        "句"
+      ],
+      "reading": "なんだか"
+    },
+    "なんとなく": {
+      "lemma": "なんとなく",
+      "lemma_reading": "なんとなく",
+      "pos": [
+        "句"
+      ],
+      "reading": "なんとなく"
+    },
+    "にすぎない": {
+      "lemma": "にすぎない",
+      "lemma_reading": "にすぎない",
+      "pos": [
+        "句"
+      ],
+      "reading": "にすぎない"
+    },
+    "にもかかわらず": {
+      "lemma": "にもかかわらず",
+      "lemma_reading": "にもかかわらず",
+      "pos": [
+        "句"
+      ],
+      "reading": "にもかかわらず"
+    },
+    "に違いない": {
+      "lemma": "に違いない",
+      "lemma_reading": "にちがいない",
+      "pos": [
+        "句"
+      ],
+      "reading": "にちがいない"
+    },
+    "はず": {
+      "lemma": "はず",
+      "lemma_reading": "はず",
+      "pos": [
+        "句"
+      ],
+      "reading": "はず"
+    },
+    "はたして": {
+      "lemma": "はたして",
+      "lemma_reading": "はたして",
+      "pos": [
+        "句"
+      ],
+      "reading": "はたして"
+    },
+    "ひきこもる": {
+      "lemma": "ひきこもる",
+      "lemma_reading": "ひきこもる",
+      "pos": [
+        "句"
+      ],
+      "reading": "ひきこもる"
+    },
+    "ひたすら": {
+      "lemma": "ひたすら",
+      "lemma_reading": "ひたすら",
+      "pos": [
+        "句"
+      ],
+      "reading": "ひたすら"
+    },
+    "ひとまず": {
+      "lemma": "ひとまず",
+      "lemma_reading": "ひとまず",
+      "pos": [
+        "句"
+      ],
+      "reading": "ひとまず"
+    },
+    "ひねる": {
+      "lemma": "ひねる",
+      "lemma_reading": "ひねる",
+      "pos": [
+        "句"
+      ],
+      "reading": "ひねる"
+    },
+    "びしっと": {
+      "lemma": "びしっと",
+      "lemma_reading": "びしっと",
+      "pos": [
+        "句"
+      ],
+      "reading": "びしっと"
+    },
+    "ふと": {
+      "lemma": "ふと",
+      "lemma_reading": "ふと",
+      "pos": [
+        "句"
+      ],
+      "reading": "ふと"
+    },
+    "ぶつける": {
+      "lemma": "ぶつける",
+      "lemma_reading": "ぶつける",
+      "pos": [
+        "句"
+      ],
+      "reading": "ぶつける"
+    },
+    "まさしく": {
+      "lemma": "まさしく",
+      "lemma_reading": "まさしく",
+      "pos": [
+        "句"
+      ],
+      "reading": "まさしく"
+    },
+    "ますます": {
+      "lemma": "ますます",
+      "lemma_reading": "ますます",
+      "pos": [
+        "句"
+      ],
+      "reading": "ますます"
+    },
+    "まるで": {
+      "lemma": "まるで",
+      "lemma_reading": "まるで",
+      "pos": [
+        "句"
+      ],
+      "reading": "まるで"
+    },
+    "ものではない": {
+      "lemma": "ものではない",
+      "lemma_reading": "ものではない",
+      "pos": [
+        "句"
+      ],
+      "reading": "ものではない"
+    },
+    "もはや": {
+      "lemma": "もはや",
+      "lemma_reading": "もはや",
+      "pos": [
+        "句"
+      ],
+      "reading": "もはや"
+    },
+    "やがて": {
+      "lemma": "やがて",
+      "lemma_reading": "やがて",
+      "pos": [
+        "句"
+      ],
+      "reading": "やがて"
+    },
+    "やけに": {
+      "lemma": "やけに",
+      "lemma_reading": "やけに",
+      "pos": [
+        "句"
+      ],
+      "reading": "やけに"
+    },
+    "やっぱり": {
+      "lemma": "やっぱり",
+      "lemma_reading": "やっぱり",
+      "pos": [
+        "句"
+      ],
+      "reading": "やっぱり"
+    },
+    "ようがない": {
+      "lemma": "ようがない",
+      "lemma_reading": "ようがない",
+      "pos": [
+        "句"
+      ],
+      "reading": "ようがない"
+    },
+    "よもや": {
+      "lemma": "よもや",
+      "lemma_reading": "よもや",
+      "pos": [
+        "句"
+      ],
+      "reading": "よもや"
+    },
+    "ろくに": {
+      "lemma": "ろくに",
+      "lemma_reading": "ろくに",
+      "pos": [
+        "句"
+      ],
+      "reading": "ろくに"
+    },
+    "わけ": {
+      "lemma": "わけ",
+      "lemma_reading": "わけ",
+      "pos": [
+        "句"
+      ],
+      "reading": "わけ"
+    },
+    "わけがない": {
+      "lemma": "わけがない",
+      "lemma_reading": "わけがない",
+      "pos": [
+        "句"
+      ],
+      "reading": "わけがない"
+    },
+    "わけでもない": {
+      "lemma": "わけでもない",
+      "lemma_reading": "わけでもない",
+      "pos": [
+        "句"
+      ],
+      "reading": "わけでもない"
+    },
+    "わけにはいかない": {
+      "lemma": "わけにはいかない",
+      "lemma_reading": "わけにはいかない",
+      "pos": [
+        "句"
+      ],
+      "reading": "わけにはいかない"
+    },
+    "わずか": {
+      "lemma": "わずか",
+      "lemma_reading": "わずか",
+      "pos": [
+        "句"
+      ],
+      "reading": "わずか"
+    },
+    "余熱": {
+      "lemma": "余熱",
+      "lemma_reading": "よねつ",
+      "pos": [
+        "句"
+      ],
+      "reading": "よねつ"
+    },
+    "竜車": {
+      "lemma": "竜車",
+      "lemma_reading": "りゅうしゃ",
+      "pos": [
+        "句"
+      ],
+      "reading": "りゅうしゃ"
+    },
+    "タイホ": {
+      "lemma": "タイホ",
+      "lemma_reading": "たいほ",
+      "pos": [
+        "句"
+      ],
+      "reading": "たいほ"
+    },
+    "ムジュン": {
+      "lemma": "ムジュン",
+      "lemma_reading": "むじゅん",
+      "pos": [
+        "句"
+      ],
+      "reading": "むじゅん"
+    },
+    "国際警察": {
+      "lemma": "国際警察",
+      "lemma_reading": "こくさいけいさつ",
+      "pos": [
+        "句"
+      ],
+      "reading": "こくさいけいさつ"
+    },
+    "地方裁判所": {
+      "lemma": "地方裁判所",
+      "lemma_reading": "ちほうさいばんしょ",
+      "pos": [
+        "句"
+      ],
+      "reading": "ちほうさいばんしょ"
+    },
+    "検事局": {
+      "lemma": "検事局",
+      "lemma_reading": "けんじきょく",
+      "pos": [
+        "句"
+      ],
+      "reading": "けんじきょく"
+    },
+    "近衛騎士": {
+      "lemma": "近衛騎士",
+      "lemma_reading": "このえきし",
+      "pos": [
+        "句"
+      ],
+      "reading": "このえきし"
+    },
+    "近衛騎士団": {
+      "lemma": "近衛騎士団",
+      "lemma_reading": "このえきしだん",
+      "pos": [
+        "句"
+      ],
+      "reading": "このえきしだん"
+    },
+    "ダストシュート": {
+      "lemma": "ダストシュート",
+      "reading": "だすとしゅーと",
+      "pos": [
+        "名詞",
+        "普通名詞"
+      ]
+    },
+    "黒瞳": {
+      "lemma": "黒瞳",
+      "reading": "くろひとみ",
+      "pos": [
+        "名詞",
+        "普通名詞"
+      ]
+    },
+    "首根っこ": {
+      "lemma": "首根っこ",
+      "reading": "くびねっこ",
+      "pos": [
+        "名詞",
+        "普通名詞"
+      ]
+    },
+    "妾": {
+      "lemma": "妾",
+      "lemma_reading": "わらわ",
+      "pos": [
+        "句"
+      ],
+      "reading": "わらわ"
+    },
+    "てめェ": {
+      "lemma": "てめえ",
+      "lemma_reading": "てめえ",
+      "pos": [
+        "句"
+      ],
+      "reading": "てめえ"
+    },
+    "テメエ": {
+      "lemma": "てめえ",
+      "lemma_reading": "てめえ",
+      "pos": [
+        "句"
+      ],
+      "reading": "てめえ"
+    },
+    "一回": {
+      "lemma": "一回",
+      "lemma_reading": "いっかい",
+      "pos": [
+        "句"
+      ],
+      "reading": "いっかい"
+    },
+    "茨": {
+      "lemma": "茨",
+      "lemma_reading": "いばら",
+      "pos": [
+        "句"
+      ],
+      "reading": "いばら"
+    },
+    "箱": {
+      "lemma": "箱",
+      "lemma_reading": "はこ",
+      "pos": [
+        "句"
+      ],
+      "reading": "はこ"
+    },
+    "これから": {
+      "lemma": "これから",
+      "lemma_reading": "これから",
+      "pos": [
+        "句"
+      ],
+      "reading": "これから"
+    },
+    "ちなみに": {
+      "lemma": "ちなみに",
+      "lemma_reading": "ちなみに",
+      "pos": [
+        "句"
+      ],
+      "reading": "ちなみに"
+    },
+    "御者台": {
+      "lemma": "御者台",
+      "lemma_reading": "ぎょしゃだい",
+      "pos": [
+        "句"
+      ],
+      "reading": "ぎょしゃだい"
+    },
+    "城郭都市": {
+      "lemma": "城郭都市",
+      "lemma_reading": "じょうかくとし",
+      "pos": [
+        "句"
+      ],
+      "reading": "じょうかくとし"
+    },
+    "懲罰房": {
+      "lemma": "懲罰房",
+      "lemma_reading": "ちょうばつぼう",
+      "pos": [
+        "句"
+      ],
+      "reading": "ちょうばつぼう"
+    },
+    "一秒": {
+      "lemma": "一秒",
+      "lemma_reading": "いちびょう",
+      "pos": [
+        "句"
+      ],
+      "reading": "いちびょう"
+    },
+    "代わりに": {
+      "lemma": "代わりに",
+      "lemma_reading": "かわりに",
+      "pos": [
+        "句"
+      ],
+      "reading": "かわりに"
+    },
+    "相対する": {
+      "lemma": "相対する",
+      "lemma_reading": "そうたいする",
+      "pos": [
+        "句"
+      ],
+      "reading": "そうたいする"
+    },
+    "身近": {
+      "lemma": "身近",
+      "lemma_reading": "みぢか",
+      "pos": [
+        "句"
+      ],
+      "reading": "みぢか"
+    },
+    "搭": {
+      "lemma": "搭",
+      "lemma_reading": "とう",
+      "pos": [
+        "句"
+      ],
+      "reading": "とう"
+    },
+    "青髪": {
+      "lemma": "青髪",
+      "lemma_reading": "あおがみ",
+      "pos": [
+        "句"
+      ],
+      "reading": "あおがみ"
+    },
+    "数百年": {
+      "lemma": "数百年",
+      "lemma_reading": "すうひゃくねん",
+      "pos": [
+        "句"
+      ],
+      "reading": "すうひゃくねん"
+    },
+    "為す術なく": {
+      "lemma": "為す術なく",
+      "lemma_reading": "なすすべなく",
+      "pos": [
+        "句"
+      ],
+      "reading": "なすすべなく"
+    },
+    "為す術のない": {
+      "lemma": "為す術のない",
+      "lemma_reading": "なすすべのない",
+      "pos": [
+        "句"
+      ],
+      "reading": "なすすべのない"
+    },
+    "為す術もない": {
+      "lemma": "為す術もない",
+      "lemma_reading": "なすすべもない",
+      "pos": [
+        "句"
+      ],
+      "reading": "なすすべもない"
+    },
+    "為す術もなく": {
+      "lemma": "為す術もなく",
+      "lemma_reading": "なすすべもなく",
+      "pos": [
+        "句"
+      ],
+      "reading": "なすすべもなく"
+    },
+    "陽剣": {
+      "lemma": "陽剣",
+      "lemma_reading": "ようけん",
+      "pos": [
+        "句"
+      ],
+      "reading": "ようけん"
+    },
+    "今一度": {
+      "lemma": "今一度",
+      "lemma_reading": "いまいちど",
+      "pos": [
+        "句"
+      ],
+      "reading": "いまいちど"
+    },
+    "一振り": {
+      "lemma": "一振り",
+      "lemma_reading": "ひとふり",
+      "pos": [
+        "句"
+      ],
+      "reading": "ひとふり"
+    }
+  },
+  "surface_overrides": {
+    "かすかに": {
+      "lemma": "かすか",
+      "meanings_ko": [
+        "희미하게; 어렴풋이"
+      ],
+      "pos_ko": "부사",
+      "reading": "かすかに",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:かすかに",
+      "status": "verified"
+    },
+    "とっさに": {
+      "lemma": "とっさ",
+      "meanings_ko": [
+        "순간적으로; 얼떨결에"
+      ],
+      "pos_ko": "부사",
+      "reading": "とっさに",
+      "source": "legacy-phrase-glossary",
+      "source_id": "glossary_ko.json:とっさに",
+      "status": "verified"
+    },
+    "妾": {
+      "lemma": "妾",
+      "meanings_ko": [
+        "나 (고풍)"
+      ],
+      "pos_ko": "대명사",
+      "reading": "わらわ",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-18",
+      "status": "verified"
+    },
+    "てめェ": {
+      "lemma": "てめえ",
+      "meanings_ko": [
+        "너 (속된 말)"
+      ],
+      "pos_ko": "대명사",
+      "reading": "てめえ",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-18",
+      "status": "verified"
+    },
+    "テメエ": {
+      "lemma": "てめえ",
+      "meanings_ko": [
+        "너 (속된 말)"
+      ],
+      "pos_ko": "대명사",
+      "reading": "てめえ",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-18",
+      "status": "verified"
+    },
+    "一回": {
+      "lemma": "一回",
+      "meanings_ko": [
+        "한 번"
+      ],
+      "pos_ko": "명사",
+      "reading": "いっかい",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-18",
+      "status": "verified"
+    },
+    "茨": {
+      "lemma": "茨",
+      "meanings_ko": [
+        "가시나무"
+      ],
+      "pos_ko": "명사",
+      "reading": "いばら",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-18",
+      "status": "verified"
+    },
+    "箱": {
+      "lemma": "箱",
+      "meanings_ko": [
+        "상자"
+      ],
+      "pos_ko": "명사",
+      "reading": "はこ",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-18",
+      "status": "verified"
+    },
+    "御者台": {
+      "lemma": "御者台",
+      "meanings_ko": [
+        "마부석"
+      ],
+      "pos_ko": "명사",
+      "reading": "ぎょしゃだい",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-18",
+      "status": "verified"
+    },
+    "城郭都市": {
+      "lemma": "城郭都市",
+      "meanings_ko": [
+        "성곽 도시"
+      ],
+      "pos_ko": "명사",
+      "reading": "じょうかくとし",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-18",
+      "status": "verified"
+    },
+    "懲罰房": {
+      "lemma": "懲罰房",
+      "meanings_ko": [
+        "징벌방"
+      ],
+      "pos_ko": "명사",
+      "reading": "ちょうばつぼう",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-18",
+      "status": "verified"
+    },
+    "一秒": {
+      "lemma": "一秒",
+      "meanings_ko": [
+        "1초"
+      ],
+      "pos_ko": "명사",
+      "reading": "いちびょう",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-18",
+      "status": "verified"
+    },
+    "代わりに": {
+      "lemma": "代わりに",
+      "meanings_ko": [
+        "대신"
+      ],
+      "pos_ko": "접속사",
+      "reading": "かわりに",
+      "source": "sakana-verify",
+      "source_id": "sakana-2026-09-18",
+      "status": "verified"
+    }
+  }
+}
