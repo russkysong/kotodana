@@ -50,7 +50,8 @@ python scripts/build_reader.py sources/my-chapter.html
 python scripts/build_reader.py sources/my-chapter.html --out output/chapter-1.html
 ```
 
-The page layout comes from `examples/reader-template.html`. Use
+The page layout comes from `examples/reader-template.html` (or from
+`rezero-prologue-reader.html` at the repo root, if you add one). Use
 `--template your-template.html` to try a different one.
 
 ### 4. Open it
