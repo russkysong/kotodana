@@ -1,0 +1,1671 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学習リーダー</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #f5f1e8;
+      --surface: #fffdf8;
+      --ink: #24211d;
+      --muted: #746e64;
+      --line: #ddd4c5;
+      --accent: #9a4938;
+      --shadow: rgb(58 43 25 / 14%);
+      --reading-scale: 1;
+      --reading-line-height: 2.05;
+      --ruby-slot: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    button, a { font: inherit; }
+    button { color: inherit; }
+    .reader-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 4rem;
+      padding: .7rem clamp(1rem, 4vw, 2.5rem);
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--paper) 92%, transparent);
+      backdrop-filter: blur(12px);
+      transition: transform .22s ease;
+    }
+    body:not(:has(article.wagahai)) .reader-header.is-hidden {
+      transform: translateY(-100%);
+    }
+    .brand { display: grid; gap: .12rem; }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      min-width: 0;
+    }
+    .brand strong { font-family: "Yu Mincho", "Hiragino Mincho ProN", serif; font-weight: 600; }
+    .brand span { color: var(--muted); font-size: .75rem; letter-spacing: .08em; }
+    .header-actions { display: flex; align-items: center; gap: .55rem; }
+    .font-controls,
+    .tts-rate-controls { display: inline-flex; align-items: center; gap: .22rem; }
+    .font-controls button,
+    .tts-rate-controls button { min-width: 2.4rem; padding-inline: .55rem; }
+    #font-scale { min-width: 3.1rem; color: var(--muted); font-size: .75rem; text-align: center; }
+    /* tts */
+    .tts-controls { display: inline-flex; align-items: center; gap: .22rem; }
+    .tts-controls[hidden] { display: none; }
+    .tts-controls button { min-width: 2.4rem; padding-inline: .55rem; }
+    .reader-settings { position: relative; }
+    .settings-panel {
+      position: absolute;
+      z-index: 25;
+      top: calc(100% + .4rem);
+      right: 0;
+      display: grid;
+      gap: .7rem;
+      min-width: 15.5rem;
+      padding: .8rem .9rem;
+      border: 1px solid var(--line);
+      border-radius: .85rem;
+      background: var(--surface);
+      box-shadow: 0 1rem 2.4rem var(--shadow);
+    }
+    .settings-panel[hidden] { display: none; }
+    .settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .55rem;
+    }
+    .settings-label { color: var(--muted); font-size: .75rem; }
+    .tts-settings[hidden] { display: none; }
+    #tts-rate { min-width: 3.1rem; color: var(--muted); font-size: .75rem; text-align: center; }
+    #tts-engine { min-width: 3.4rem; color: var(--muted); font-size: .72rem; text-align: center; }
+    .reader-settings.is-neural #tts-engine { color: var(--accent); }
+    #novel-body > p.is-tts-current,
+    #novel-body > figure.vn-line.is-tts-current,
+    #novel-body .tts-sentence.is-tts-current {
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      border-radius: .25em;
+    }
+    #novel-body .tts-sentence.is-tts-current {
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    /* /tts */
+    .toc-link, .source-link, .header-actions button, .glossary-actions button, .glossary-actions a,
+    .notebook-actions button, .icon-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.4rem;
+      padding: .48rem .8rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: var(--surface);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    main { padding: clamp(2.6rem, 7vw, 6rem) 1.25rem 8rem; }
+    .novel { max-width: 42rem; margin: 0 auto; }
+    @media (min-width: 900px) {
+      .novel:not(.wagahai) { max-width: 56rem; }
+    }
+    .eyebrow { margin: 0 0 .7rem; color: var(--accent); font-size: .8rem; letter-spacing: .14em; }
+    .afterword-mark {
+      margin: 2.4rem 0 .7rem;
+      color: var(--accent);
+      font-family: inherit;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+    }
+    h1 {
+      margin: 0 0 clamp(3rem, 8vw, 5rem);
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+      font-size: clamp(1.55rem, 4vw, 2.2rem);
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    #novel-body {
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+      font-size: calc(clamp(1.35rem, 2.2vw, 1.8rem) * var(--reading-scale));
+      line-height: var(--reading-line-height);
+      letter-spacing: .025em;
+    }
+    #novel-body p {
+      margin: 0;
+      min-height: calc(1em * var(--reading-line-height));
+      line-height: var(--reading-line-height);
+    }
+    #novel-body > p {
+      padding-top: var(--ruby-slot);
+    }
+    #novel-body p.blank { min-height: calc(1em * var(--reading-line-height)); padding-top: 0; }
+    #novel-body p.blank br { display: none; }
+    .novel.wagahai {
+      width: 100%;
+      max-width: none;
+      height: 100%;
+      margin: 0;
+      padding-inline: 2.2rem;
+      writing-mode: vertical-rl;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+    body:has(article.wagahai) {
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    body:has(article.wagahai) > main {
+      flex: 1;
+      min-height: 0;
+      padding: 1.1rem 0;
+      overflow: hidden;
+    }
+    body:has(article.wagahai) #dictionary-credit { display: none; }
+    .novel.wagahai .eyebrow {
+      margin: 0 1rem 0 0;
+    }
+    .novel.wagahai h1 {
+      margin: 0 1.6rem 0 0;
+      font-size: clamp(1.45rem, 3vw, 1.8rem);
+    }
+    .novel.wagahai #novel-body {
+      font-size: calc(clamp(1.18rem, 1.7vw, 1.42rem) * var(--reading-scale));
+      line-height: 2.15;
+      letter-spacing: .08em;
+      height: 100%;
+    }
+    .novel.wagahai #novel-body > p {
+      margin: 0;
+      margin-block-end: 1.55em;
+      padding-top: 0;
+      text-indent: 1em;
+      min-height: 0;
+    }
+    .novel.wagahai .study-word {
+      border-bottom: 0;
+      text-decoration: underline dotted color-mix(in srgb, var(--accent) 56%, transparent);
+      text-underline-offset: .18em;
+    }
+    .novel.wagahai ruby {
+      ruby-position: over;
+    }
+    .novel.wagahai .study-word rt,
+    .novel.wagahai .reference-word rt,
+    .novel.wagahai .character-name rt {
+      position: static;
+      left: auto;
+      bottom: auto;
+      transform: none;
+      width: auto;
+    }
+    .chapter-nav {
+      margin-top: 2.4rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--line);
+    }
+    .chapter-next {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.6rem;
+      padding: .55rem 1.05rem;
+      border: 1px solid var(--line);
+      border-radius: .7rem;
+      color: inherit;
+      background: color-mix(in srgb, var(--surface) 88%, var(--accent));
+      font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .novel.wagahai .chapter-nav {
+      writing-mode: horizontal-tb;
+      display: flex;
+      align-items: center;
+      height: 100%;
+      min-width: 9rem;
+      margin: 0 2.2rem 0 0;
+      padding: 1rem;
+      border-top: 0;
+      border-right: 1px solid var(--line);
+    }
+    ruby { position: relative; }
+    .reference-word {
+      position: relative;
+      cursor: help;
+      outline-offset: .18em;
+    }
+    .reference-word rt { opacity: 0; color: var(--accent); font-size: .46em; }
+    .reference-word.is-reading-visible rt,
+    .reference-word:focus-visible rt { opacity: 1; }
+    #reference-list { max-height: 60vh; overflow: auto; padding: 0; list-style: none; }
+    #glossary-card [hidden] { display: none; }
+    .study-word {
+      position: relative;
+      display: inline;
+      border-bottom: 1px dotted color-mix(in srgb, var(--accent) 56%, transparent);
+      border-radius: .1em;
+      cursor: help;
+      outline-offset: .18em;
+    }
+    .study-word rt {
+      opacity: 0;
+      color: var(--accent);
+      font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+      font-size: .46em;
+      letter-spacing: .04em;
+      transition: opacity 120ms ease;
+      user-select: none;
+    }
+    .study-word.is-reading-visible rt,
+    .study-word:focus-visible rt { opacity: 1; }
+    .study-word.is-known {
+      border-bottom-color: transparent;
+      text-decoration: none;
+      cursor: text;
+    }
+    .study-word.is-known rt { opacity: 0 !important; }
+    .speaker-name,
+    .character-name { position: relative; }
+    .speaker-name {
+      font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+      font-size: .72em;
+      font-weight: 600;
+      letter-spacing: .06em;
+      color: color-mix(in srgb, var(--ink) 72%, var(--muted));
+    }
+    .character-name {
+      font-weight: 600;
+      color: color-mix(in srgb, var(--ink) 82%, var(--accent));
+    }
+    .speaker-name rt,
+    .character-name rt {
+      opacity: 0;
+      color: var(--accent);
+      font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+      font-size: .46em;
+      letter-spacing: .04em;
+      transition: opacity 120ms ease;
+      user-select: none;
+    }
+    .study-word rt,
+    .reference-word rt,
+    .speaker-name rt,
+    .character-name rt {
+      position: absolute;
+      left: 50%;
+      bottom: 100%;
+      transform: translateX(-50%);
+      width: max-content;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .speaker-name:hover rt,
+    .speaker-name:focus-visible rt,
+    .character-name:hover rt,
+    .character-name:focus-visible rt { opacity: 1; }
+    .glossary-card {
+      position: fixed;
+      z-index: 40;
+      width: min(22rem, calc(100vw - 2rem));
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      color: var(--ink);
+      background: var(--surface);
+      box-shadow: 0 1.25rem 3rem var(--shadow);
+    }
+    .glossary-card[hidden] { display: none; }
+    .glossary-head { display: flex; justify-content: space-between; gap: .75rem; }
+    .glossary-word { margin: 0; font-family: "Yu Mincho", serif; font-size: 1.45rem; }
+    .glossary-reading { margin: .18rem 0 0; color: var(--accent); }
+    .glossary-meta { margin: .35rem 0 0; color: var(--muted); font-size: .78rem; }
+    .glossary-pos { margin-top: .85rem; }
+    .glossary-meaning { margin: .35rem 0 0; padding-left: 1.4rem; font-size: 1.05rem; }
+    .glossary-actions, .notebook-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1rem; }
+    .glossary-actions .save-word { border-color: var(--accent); color: var(--accent); }
+    .glossary-actions .mark-known { color: var(--muted); }
+    .glossary-actions button:disabled {
+      cursor: default;
+      color: var(--muted);
+      background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+      border-color: transparent;
+    }
+    .icon-button { min-width: 2.35rem; padding: .35rem; border: 0; background: transparent; }
+    dialog {
+      width: min(42rem, calc(100vw - 2rem));
+      max-height: min(80vh, 48rem);
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 1.25rem;
+      color: var(--ink);
+      background: var(--surface);
+      box-shadow: 0 2rem 5rem rgb(0 0 0 / 28%);
+    }
+    dialog::backdrop { background: rgb(20 18 15 / 58%); backdrop-filter: blur(3px); }
+    .notebook-header { display: flex; align-items: center; justify-content: space-between; padding: 1.15rem 1.25rem; border-bottom: 1px solid var(--line); }
+    .notebook-header h2 { margin: 0; font-size: 1.15rem; }
+    #notebook-list { max-height: 55vh; margin: 0; padding: 0; overflow: auto; list-style: none; }
+    .notebook-entry { display: grid; grid-template-columns: 1fr auto; gap: .5rem 1rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); }
+    .notebook-entry strong { font-family: "Yu Mincho", serif; font-size: 1.1rem; }
+    .notebook-entry .reading { margin-left: .5rem; color: var(--accent); }
+    .notebook-entry .meta, .notebook-entry .sentence { color: var(--muted); font-size: .86rem; }
+    .notebook-entry .sentence { grid-column: 1 / -1; margin: 0; font-family: "Yu Mincho", serif; }
+    .remove-word { align-self: start; border: 0; color: var(--muted); background: transparent; cursor: pointer; }
+    .empty-state { padding: 3rem 1.25rem; color: var(--muted); text-align: center; }
+    .known-words-section { border-top: 1px solid var(--line); }
+    .known-words-heading { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.25rem .55rem; }
+    .known-words-heading h3 { margin: 0; font-size: 1rem; }
+    #known-words-list { max-height: 12rem; margin: 0; padding: 0; overflow: auto; list-style: none; }
+    #known-words-list .empty-state { padding: 1rem 1.25rem 1.35rem; text-align: left; }
+    .known-word-entry { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 1.25rem; border-top: 1px solid var(--line); }
+    .known-word-entry strong { font-family: "Yu Mincho", serif; }
+    .known-word-entry .reading { margin-left: .5rem; color: var(--muted); font-size: .86rem; }
+    .restore-word { color: var(--accent); }
+    .notebook-actions { padding: 1rem 1.25rem; margin: 0; border-top: 1px solid var(--line); }
+    #storage-warning { margin: 0; padding: .65rem 1.25rem; color: #8a351f; background: #fff0e8; font-size: .85rem; }
+    #storage-warning[hidden] { display: none; }
+    .dictionary-credit {
+      max-width: 46rem;
+      margin: 0 auto 2.5rem;
+      padding: 0 1.5rem;
+      color: var(--muted);
+      font-size: .72rem;
+      line-height: 1.5;
+    }
+    .dictionary-credit a { color: inherit; }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #171714;
+        --surface: #24231f;
+        --ink: #f1ede3;
+        --muted: #aaa397;
+        --line: #454139;
+        --accent: #ea9982;
+        --shadow: rgb(0 0 0 / 40%);
+      }
+      #storage-warning { color: #ffc7b5; background: #4b271f; }
+    }
+    @media (max-width: 700px) {
+      .reader-header { align-items: flex-start; }
+      .brand span, .source-link { display: none; }
+      main { padding-inline: 1rem; }
+      #novel-body { font-size: calc(1.32rem * var(--reading-scale)); }
+      .novel.wagahai #novel-body { font-size: calc(1.12rem * var(--reading-scale)); }
+      .glossary-card { inset: auto 1rem 1rem 1rem !important; width: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="reader-header">
+    <div class="brand-row">
+      <a class="toc-link" href="rezero-reader.html" target="_parent">目次</a>
+      <div class="brand">
+        <strong>学習リーダー</strong>
+        <span>JAPANESE READING MODE</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <!-- reader-toolbar -->
+      <div class="tts-controls" aria-label="読み上げ">
+        <button id="tts-play" type="button" aria-label="読み上げ開始">▶</button>
+        <button id="tts-stop" type="button" aria-label="読み上げ停止">■</button>
+      </div>
+      <div class="reader-settings">
+        <button id="open-settings" type="button" aria-expanded="false" aria-controls="reader-settings-panel">設定</button>
+        <div id="reader-settings-panel" class="settings-panel" hidden>
+          <div class="settings-row">
+            <span class="settings-label">文字サイズ</span>
+            <div class="font-controls" aria-label="文字サイズ">
+              <button id="font-smaller" type="button" aria-label="文字サイズを小さく">A−</button>
+              <span id="font-scale" aria-live="polite">100%</span>
+              <button id="font-larger" type="button" aria-label="文字サイズを大きく">A＋</button>
+            </div>
+          </div>
+          <div class="settings-row tts-settings">
+            <span class="settings-label">読み上げ</span>
+            <div class="tts-rate-controls" aria-label="読み上げ速度">
+              <button id="tts-slower" type="button" aria-label="読み上げを遅く">遅</button>
+              <span id="tts-rate" aria-live="polite">100%</span>
+              <button id="tts-faster" type="button" aria-label="読み上げを速く">速</button>
+              <span id="tts-engine" aria-live="polite">標準</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- /reader-toolbar -->
+      <a class="source-link" href="#" target="_blank" rel="noreferrer">原文</a>
+      <button id="open-references" type="button" aria-controls="references">고유명사 · 세계관</button>
+      <button id="open-notebook" type="button" aria-controls="notebook">単語帳 <span id="word-count">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <article id="reading-area" class="novel" aria-labelledby="chapter-title">
+  <h1 id="chapter-title">タイトル</h1>
+  <div id="novel-body"></div>
+</article>
+  </main>
+
+  <p id="dictionary-credit" class="dictionary-credit">
+    This reader uses the
+    <a href="https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project" target="_blank" rel="noreferrer">JMdict</a>
+    dictionary files. These files are the property of the
+    <a href="https://www.edrdg.org/edrdg/licence.html" target="_blank" rel="noreferrer">Electronic Dictionary Research and Development Group (EDRDG)</a>
+    and are used under the
+    <a href="data/JMDICT-LICENSE.txt">Group licence</a>.
+  </p>
+
+  <aside id="glossary-card" class="glossary-card" role="dialog" aria-label="単語の意味" hidden>
+    <div class="glossary-head">
+      <div>
+        <h2 id="glossary-word" class="glossary-word"></h2>
+        <p id="glossary-reading" class="glossary-reading"></p>
+        <p id="glossary-lemma" class="glossary-meta"></p>
+      </div>
+      <button id="close-glossary" class="icon-button" type="button" aria-label="単語の意味を閉じる">×</button>
+    </div>
+    <p id="glossary-status" class="glossary-meta"></p>
+    <p id="glossary-source" class="glossary-meta"></p>
+    <p id="glossary-pos" class="glossary-meta glossary-pos"></p>
+    <ol id="glossary-meaning" class="glossary-meaning" lang="ko"></ol>
+    <div class="glossary-actions">
+      <button id="save-word" class="save-word" type="button">＋ 단어장에 추가</button>
+      <button id="mark-known" class="mark-known" type="button">✓ 이미 알아요</button>
+      <a id="dictionary-link" href="https://ja.dict.naver.com/" target="_blank" rel="noreferrer">사전에서 더 보기 ↗</a>
+    </div>
+  </aside>
+
+  <dialog id="references" aria-labelledby="references-title">
+    <div class="notebook-header">
+      <h2 id="references-title">고유명사 · 세계관</h2>
+      <button id="close-references" class="icon-button" type="button" aria-label="고유명사 목록 닫기">×</button>
+    </div>
+    <p style="padding: 0 1.25rem">이 장에 나온 이름과 작품 용어입니다. 학습 단어장과 별도로 표시합니다.</p>
+    <ul id="reference-list"></ul>
+  </dialog>
+  <dialog id="notebook">
+    <div class="notebook-header">
+      <h2>잊는 단어장</h2>
+      <button id="close-notebook" class="icon-button" type="button" aria-label="단어장 닫기">×</button>
+    </div>
+    <p id="storage-warning" hidden>브라우저 저장소를 사용할 수 없어 이번 창에서만 단어가 유지됩니다.</p>
+    <ul id="notebook-list"></ul>
+    <section class="known-words-section" aria-labelledby="known-words-heading">
+      <div class="known-words-heading">
+        <h3 id="known-words-heading">아는 단어</h3>
+        <span id="known-count">0</span>
+      </div>
+      <ul id="known-words-list"></ul>
+    </section>
+    <div class="notebook-actions">
+      <button id="export-notebook" type="button">JSON으로 내보내기</button>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'rezero-forgetful-words-v1';
+      const KNOWN_STORAGE_KEY = 'study-known-words-v1';
+      const LEGACY_KNOWN_STORAGE_KEY = 'rezero-known-words-v1';
+      const HIDDEN_NOTEBOOK_SURFACES = [];
+      const HIDDEN_REFERENCE_KEYS = [];
+      const SCALE_KEY = 'rezero-reading-scale-v1';
+      const TTS_RATE_KEY = 'rezero-tts-rate-v1';
+      const TTS_RATES = [0.7, 0.85, 1];
+      const TTS_ENGINE_URLS = ['http://127.0.0.1:50021', 'http://127.0.0.1:10101', 'http://localhost:50021', 'http://localhost:10101'];
+      const TTS_SPEAKER_MALE = 13;
+      const TTS_SPEAKER_FEMALE = 8;
+      const TTS_SPEAKER_YOUNG_MALE = 11;
+      const TTS_ENABLED = true;
+      const TTS_SINGLE_SPEAKER = false;
+      const TTS_CAST = {"narration":"narrator","fallbacks":{},"characters":{}};
+      const TTS_CLIP_VERSION = 'cast-v2';
+      const TTS_PREFETCH_AHEAD = 3;
+      const STATUS_LABELS = {
+        'verified': '검증됨',
+        'auto': '자동 뜻풀이',
+        'jlpt': 'JLPT',
+        'lookup': '사전 확인'
+      };
+      const readingArea = document.getElementById('reading-area');
+      const glossary = document.getElementById('glossary-card');
+      const saveWordButton = document.getElementById('save-word');
+      const markKnownButton = document.getElementById('mark-known');
+      const notebook = document.getElementById('notebook');
+      const notebookList = document.getElementById('notebook-list');
+      const knownWordsList = document.getElementById('known-words-list');
+      const storageWarning = document.getElementById('storage-warning');
+      let activeWord = null;
+      let memoryWords = {};
+      let memoryKnownWords = {};
+      let storageAvailable = true;
+
+      const readWords = () => {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        } catch (error) {
+          storageAvailable = false;
+          storageWarning.hidden = false;
+          return memoryWords;
+        }
+      };
+
+      const writeWords = (words) => {
+        memoryWords = words;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(words));
+        } catch (error) {
+          storageAvailable = false;
+          storageWarning.hidden = false;
+        }
+      };
+
+      const readKnownWords = () => {
+        try {
+          return JSON.parse(localStorage.getItem(KNOWN_STORAGE_KEY) || '{}');
+        } catch (error) {
+          storageAvailable = false;
+          storageWarning.hidden = false;
+          return memoryKnownWords;
+        }
+      };
+
+      const writeKnownWords = (words) => {
+        memoryKnownWords = words;
+        try {
+          localStorage.setItem(KNOWN_STORAGE_KEY, JSON.stringify(words));
+        } catch (error) {
+          storageAvailable = false;
+          storageWarning.hidden = false;
+        }
+      };
+
+      const currentSentence = (word) => {
+        const paragraph = word.closest('p, h1');
+        if (!paragraph) return '';
+        const copy = paragraph.cloneNode(true);
+        copy.querySelectorAll('rt').forEach((reading) => reading.remove());
+        return copy.textContent || '';
+      };
+      const knownWordKey = word => (
+        word.dataset.key
+        || `${word.dataset.lemma || word.dataset.word || ''}␟${word.dataset.reading || ''}`
+      );
+      const meaningsFor = word => JSON.parse(word.dataset.meaningsKo || '[]');
+
+      const migrateSharedKnownWords = () => {
+        try {
+          const shared = JSON.parse(localStorage.getItem(KNOWN_STORAGE_KEY) || '{}');
+          const legacy = JSON.parse(localStorage.getItem(LEGACY_KNOWN_STORAGE_KEY) || '{}');
+          const merged = { ...legacy, ...shared };
+          if (JSON.stringify(merged) !== JSON.stringify(shared)) {
+            localStorage.setItem(KNOWN_STORAGE_KEY, JSON.stringify(merged));
+          }
+        } catch (error) {
+          storageAvailable = false;
+          storageWarning.hidden = false;
+        }
+      };
+
+      const migrateLegacyKeys = (readStoredWords, writeStoredWords) => {
+        const words = readStoredWords();
+        let changed = false;
+        Object.keys(words).forEach((legacyKey) => {
+          if (legacyKey.includes('␟')) return;
+          const matchingWords = [...readingArea.querySelectorAll('.study-word')].filter((word) => (
+            legacyKey === word.dataset.lemma
+            || legacyKey === `${word.dataset.lemma}|${word.dataset.reading}`
+          ));
+          matchingWords.forEach((word) => {
+            const key = knownWordKey(word);
+            if (!words[key]) words[key] = { ...words[legacyKey], key };
+          });
+          if (matchingWords.length) {
+            delete words[legacyKey];
+            changed = true;
+          }
+        });
+        if (changed) writeStoredWords(words);
+      };
+
+      const positionGlossary = (word) => {
+        const rect = word.getBoundingClientRect();
+        const cardRect = glossary.getBoundingClientRect();
+        const left = Math.min(window.innerWidth - cardRect.width - 16, Math.max(16, rect.left + rect.width / 2 - cardRect.width / 2));
+        const below = rect.bottom + 12;
+        const top = below + cardRect.height < window.innerHeight ? below : Math.max(16, rect.top - cardRect.height - 12);
+        glossary.style.left = `${left}px`;
+        glossary.style.top = `${top}px`;
+      };
+
+      const revealFurigana = word => {
+        if (!word.classList.contains('is-known')) word.classList.add('is-reading-visible');
+      };
+
+      const hideFurigana = word => {
+        if (
+          word !== activeWord
+          && !word.matches(':hover')
+          && document.activeElement !== word
+        ) {
+          word.classList.remove('is-reading-visible');
+        }
+      };
+
+      const openGlossary = (word) => {
+        if (word.classList.contains('is-known')) return;
+        if (activeWord && activeWord !== word) {
+          activeWord.classList.remove('is-reading-visible');
+        }
+        activeWord = word;
+        revealFurigana(word);
+        const meanings = meaningsFor(word);
+        document.getElementById('glossary-word').textContent = word.dataset.word;
+        document.getElementById('glossary-reading').textContent = word.dataset.reading;
+        document.getElementById('glossary-lemma').textContent = word.dataset.lemma;
+        document.getElementById('glossary-status').textContent = word.dataset.jlpt
+          ? `${STATUS_LABELS[word.dataset.status]} · ${word.dataset.jlpt}`
+          : STATUS_LABELS[word.dataset.status];
+        document.getElementById('glossary-source').textContent = word.dataset.sourceId
+          ? `${word.dataset.source} · ${word.dataset.sourceId}`
+          : word.dataset.source;
+        const isReference = word.dataset.category && word.dataset.category !== 'study';
+        saveWordButton.hidden = Boolean(isReference);
+        markKnownButton.hidden = Boolean(isReference);
+        document.getElementById('dictionary-link').hidden = Boolean(isReference);
+        document.getElementById('glossary-pos').textContent = isReference
+          ? (word.dataset.category === 'name' ? '고유명사' : '세계관 용어')
+          : word.dataset.pos;
+        const meaningList = document.getElementById('glossary-meaning');
+        meaningList.replaceChildren();
+        if (!meanings.length) {
+          const item = document.createElement('li');
+          item.textContent = isReference ? '작품에 등장하는 고유명사입니다.' : '한국어 뜻이 없습니다. 사전에서 확인하세요.';
+          meaningList.append(item);
+        } else {
+          meanings.forEach((meaning) => {
+            const item = document.createElement('li');
+            item.textContent = meaning;
+            meaningList.append(item);
+          });
+        }
+        document.getElementById('dictionary-link').href = `https://ja.dict.naver.com/#/search?query=${encodeURIComponent(word.dataset.lemma)}`;
+        glossary.hidden = false;
+        syncGlossaryActions(word);
+        requestAnimationFrame(() => positionGlossary(word));
+      };
+
+      const closeGlossary = () => {
+        const closingWord = activeWord;
+        glossary.hidden = true;
+        activeWord = null;
+        if (closingWord) hideFurigana(closingWord);
+      };
+
+      const recordFor = (word) => ({
+        key: knownWordKey(word),
+        word: word.dataset.word,
+        lemma: word.dataset.lemma,
+        reading: word.dataset.reading,
+        meaningsKo: meaningsFor(word),
+        pos: word.dataset.pos,
+        status: word.dataset.status,
+        category: word.dataset.category || 'study',
+        source: word.dataset.source,
+        sourceId: word.dataset.sourceId,
+        sentence: currentSentence(word),
+        savedAt: new Date().toISOString()
+      });
+
+      const isHiddenNotebookSurface = (entry) => (
+        (entry.category && entry.category !== 'study')
+        || entry.source === 'worldview'
+        || entry.source === 'character-name'
+        || HIDDEN_REFERENCE_KEYS.includes(entry.key)
+        || HIDDEN_REFERENCE_KEYS.includes(`${entry.lemma}␟${entry.reading}`)
+        || HIDDEN_NOTEBOOK_SURFACES.includes(entry.lemma)
+        || HIDDEN_NOTEBOOK_SURFACES.includes(entry.word)
+      );
+
+      const references = document.getElementById('references');
+      const renderReferences = () => {
+        const entries = new Map();
+        readingArea.querySelectorAll('.reference-word').forEach(word => {
+          entries.set(knownWordKey(word), recordFor(word));
+        });
+        Object.values(readWords()).filter(isHiddenNotebookSurface).forEach(entry => {
+          const key = entry.key || `${entry.lemma}␟${entry.reading}`;
+          if (!entries.has(key)) entries.set(key, entry);
+        });
+        const list = document.getElementById('reference-list');
+        list.replaceChildren();
+        if (!entries.size) {
+          const empty = document.createElement('li');
+          empty.className = 'empty';
+          empty.textContent = '이 장에는 별도로 표시할 고유명사가 없습니다.';
+          list.append(empty);
+        }
+        [...entries.values()].sort((a, b) => a.lemma.localeCompare(b.lemma, 'ja')).forEach(entry => {
+          const item = document.createElement('li');
+          item.className = 'notebook-entry';
+          const label = document.createElement('div');
+          const word = document.createElement('strong');
+          word.textContent = entry.lemma;
+          const reading = document.createElement('span');
+          reading.className = 'reading';
+          reading.textContent = entry.reading;
+          const meaning = document.createElement('p');
+          meaning.className = 'sentence';
+          meaning.textContent = (entry.meaningsKo || []).join('; ') || '고유명사';
+          label.append(word, reading);
+          item.append(label, meaning);
+          list.append(item);
+        });
+      };
+      document.getElementById('open-references').addEventListener('click', () => {
+        closeGlossary();
+        renderReferences();
+        references.showModal();
+      });
+      document.getElementById('close-references').addEventListener('click', () => references.close());
+
+      const renderNotebook = () => {
+        const words = Object.values(readWords())
+          .filter((entry) => !isHiddenNotebookSurface(entry))
+          .sort((a, b) => b.savedAt.localeCompare(a.savedAt));
+        notebookList.replaceChildren();
+        document.getElementById('word-count').textContent = String(words.length);
+        if (!words.length) {
+          const empty = document.createElement('li');
+          empty.className = 'empty-state';
+          empty.textContent = '아직 저장한 단어가 없습니다.';
+          notebookList.append(empty);
+          return;
+        }
+        words.forEach((entry) => {
+          const item = document.createElement('li');
+          item.className = 'notebook-entry';
+          const main = document.createElement('div');
+          const title = document.createElement('div');
+          const word = document.createElement('strong');
+          word.textContent = entry.lemma;
+          const reading = document.createElement('span');
+          reading.className = 'reading';
+          reading.textContent = entry.reading;
+          const meaning = document.createElement('div');
+          meaning.textContent = (entry.meaningsKo || (entry.meaning ? [entry.meaning] : [])).join(' · ') || '한국어 뜻 없음';
+          const meta = document.createElement('div');
+          meta.className = 'meta';
+          meta.textContent = entry.pos;
+          title.append(word, reading);
+          main.append(title, meaning, meta);
+          const remove = document.createElement('button');
+          remove.className = 'remove-word';
+          remove.type = 'button';
+          remove.dataset.key = entry.key;
+          remove.setAttribute('aria-label', `${entry.lemma} 삭제`);
+          remove.textContent = '삭제';
+          const sentence = document.createElement('p');
+          sentence.className = 'sentence';
+          sentence.textContent = entry.sentence;
+          item.append(main, remove, sentence);
+          notebookList.append(item);
+        });
+      };
+
+      const applyKnownWords = () => {
+        const words = readKnownWords();
+        readingArea.querySelectorAll('.study-word').forEach((word) => {
+          const isKnown = Boolean(words[knownWordKey(word)]);
+          word.classList.toggle('is-known', isKnown);
+          if (isKnown) word.classList.remove('is-reading-visible');
+          word.tabIndex = isKnown ? -1 : 0;
+        });
+      };
+
+      const renderKnownWords = () => {
+        const words = Object.values(readKnownWords())
+          .filter((entry) => !isHiddenNotebookSurface(entry))
+          .sort((a, b) => a.lemma.localeCompare(b.lemma, 'ja'));
+        knownWordsList.replaceChildren();
+        document.getElementById('known-count').textContent = String(words.length);
+        if (!words.length) {
+          const empty = document.createElement('li');
+          empty.className = 'empty-state';
+          empty.textContent = '숨긴 단어가 없습니다.';
+          knownWordsList.append(empty);
+          return;
+        }
+        words.forEach((entry) => {
+          const item = document.createElement('li');
+          item.className = 'known-word-entry';
+          const label = document.createElement('div');
+          const word = document.createElement('strong');
+          word.textContent = entry.lemma;
+          const reading = document.createElement('span');
+          reading.className = 'reading';
+          reading.textContent = entry.reading;
+          label.append(word, reading);
+          const restore = document.createElement('button');
+          restore.className = 'restore-word';
+          restore.type = 'button';
+          restore.dataset.key = entry.key;
+          restore.textContent = '다시 표시';
+          restore.setAttribute('aria-label', `${entry.lemma} 학습 도움말 다시 표시`);
+          item.append(label, restore);
+          knownWordsList.append(item);
+        });
+      };
+
+      const SAVE_IDLE = '＋ 단어장에 추가';
+      const SAVE_DONE = '추가됨';
+      const KNOWN_IDLE = '✓ 이미 알아요';
+      const KNOWN_DONE = '숨김';
+
+      const setGlossaryAction = (button, done, idleLabel, doneLabel) => {
+        button.textContent = done ? doneLabel : idleLabel;
+        button.disabled = done;
+      };
+
+      const syncGlossaryActions = (word) => {
+        const key = knownWordKey(word);
+        setGlossaryAction(saveWordButton, Boolean(readWords()[key]), SAVE_IDLE, SAVE_DONE);
+        setGlossaryAction(markKnownButton, Boolean(readKnownWords()[key]), KNOWN_IDLE, KNOWN_DONE);
+      };
+
+      const markKnown = (word) => {
+        const words = readKnownWords();
+        const entry = recordFor(word);
+        words[entry.key] = {
+          key: entry.key,
+          lemma: entry.lemma,
+          reading: entry.reading,
+          knownAt: new Date().toISOString()
+        };
+        writeKnownWords(words);
+        applyKnownWords();
+        renderKnownWords();
+        syncGlossaryActions(word);
+      };
+
+      const restoreKnown = (key) => {
+        const words = readKnownWords();
+        delete words[key];
+        writeKnownWords(words);
+        applyKnownWords();
+        renderKnownWords();
+      };
+
+      const saveWord = (wordData) => {
+        const words = readWords();
+        words[wordData.key] = wordData;
+        writeWords(words);
+        renderNotebook();
+        if (activeWord) syncGlossaryActions(activeWord);
+      };
+
+      const removeWord = (key) => {
+        const words = readWords();
+        delete words[key];
+        writeWords(words);
+        renderNotebook();
+      };
+
+      const exportNotebook = () => {
+        const blob = new Blob([JSON.stringify(Object.values(readWords()).filter(entry => !isHiddenNotebookSurface(entry)), null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'rezero-word-notebook.json';
+        link.click();
+        URL.revokeObjectURL(url);
+      };
+
+      const setReadingScale = (nextScale) => {
+        const scale = Math.min(1.3, Math.max(.85, Math.round(nextScale * 20) / 20));
+        document.documentElement.style.setProperty('--reading-scale', String(scale));
+        document.getElementById('font-scale').textContent = `${Math.round(scale * 100)}%`;
+        try { localStorage.setItem(SCALE_KEY, String(scale)); } catch (error) { storageAvailable = false; }
+        return scale;
+      };
+
+      let readingScale = 1;
+      try { readingScale = Number(localStorage.getItem(SCALE_KEY)) || 1; } catch (error) { storageAvailable = false; }
+      readingScale = setReadingScale(readingScale);
+
+      const ttsControls = document.querySelector('.tts-controls');
+      const ttsPlayButton = document.getElementById('tts-play');
+      const ttsStopButton = document.getElementById('tts-stop');
+      const ttsRateLabel = document.getElementById('tts-rate');
+      const ttsEngineLabel = document.getElementById('tts-engine');
+      const settingsButton = document.getElementById('open-settings');
+      const settingsPanel = document.getElementById('reader-settings-panel');
+      const setSettingsOpen = (open) => {
+        if (!settingsButton || !settingsPanel) return;
+        settingsPanel.hidden = !open;
+        settingsButton.setAttribute('aria-expanded', String(open));
+        if (open) document.querySelector('.reader-header')?.classList.remove('is-hidden');
+      };
+      const ttsSupported = 'speechSynthesis' in window;
+      const ttsClipEncoder = new TextEncoder();
+      let ttsEngine = null;
+      let ttsAudio = null;
+      let ttsPrefetch = new Map();
+      let ttsWordTick = 0;
+      let ttsSpeakerIds = {
+        male: TTS_SPEAKER_MALE,
+        female: TTS_SPEAKER_FEMALE,
+        youngMale: TTS_SPEAKER_YOUNG_MALE
+      };
+      let ttsCastStyleIds = {};
+      const speakableRoot = (block) => (
+        block.matches('figure') ? (block.querySelector('p') || block) : block
+      );
+      const speakableBlocks = () => {
+        const sentences = [...document.querySelectorAll('#novel-body .tts-sentence')];
+        if (sentences.length) return sentences;
+        return [...document.querySelectorAll('#novel-body > p:not(.blank), #novel-body > figure.vn-line')];
+      };
+      const speakableText = (block) => {
+        const copy = speakableRoot(block).cloneNode(true);
+        copy.querySelectorAll('rt, rp').forEach((reading) => reading.remove());
+        return copy.textContent || '';
+      };
+      const ttsCast = () => TTS_CAST || {};
+      const ttsCastCharacters = () => ttsCast().characters || {};
+      const ttsNarrationId = () => ttsCast().narration || 'narrator';
+      const ttsFallbacks = () => ttsCast().fallbacks || {};
+      const isDialogueText = (text) => text.trim().replace(/^　+/, '').startsWith('「');
+      const quotedText = (text) => {
+        const trimmed = text.trim().replace(/^　+/, '');
+        if (trimmed.startsWith('「')) return trimmed;
+        return [...text.matchAll(/「([^」]*)」/g)].map((match) => match[1]).join(' ');
+      };
+      const textOutsideQuotes = (text) => text.replace(/「[^」]*」/g, '');
+      const moodForText = (text) => {
+        const trimmed = text.trim().replace(/^　+/, '');
+        if (/てめぇ|ふざけんな|ぶっ殺|ぶち殺|殺すぞ|殺してやる|殺せ|(?<![ハはあア])ッ！/.test(text)) return 'angry';
+        if (/わーい|(?<![てで])やった(?:[ぁァあーー！。]|ぜ)/.test(text)) return 'happy';
+        if (/ごめん……|死にたくない|死にたく/.test(text)) return 'sad';
+        if (trimmed.startsWith('（')) return 'soft';
+        return 'default';
+      };
+      const fingerprintCharacter = (text) => {
+        const quote = quotedText(text);
+        if (!quote) return null;
+        let best = null;
+        Object.entries(ttsCastCharacters()).forEach(([characterId, record]) => {
+          (record.fingerprints || []).forEach((fingerprint) => {
+            if (quote.includes(fingerprint) && (!best || fingerprint.length > best.length)) {
+              best = { length: fingerprint.length, characterId };
+            }
+          });
+        });
+        return best ? best.characterId : null;
+      };
+      const nearbyCharacter = (prevText, nextText) => {
+        const characters = ttsCastCharacters();
+        const hitsIn = (blob) => {
+          const hits = [];
+          Object.entries(characters).forEach(([characterId, record]) => {
+            (record.aliases || []).forEach((alias) => {
+              const start = blob.indexOf(alias);
+              if (start >= 0) hits.push({ start, length: alias.length, characterId });
+            });
+          });
+          hits.sort((left, right) => left.start - right.start || right.length - left.length);
+          return hits;
+        };
+        for (const blob of [textOutsideQuotes(nextText), textOutsideQuotes(prevText)]) {
+          const hits = hitsIn(blob);
+          if (hits.length) return hits[hits.length - 1].characterId;
+        }
+        return null;
+      };
+      const genderFallback = (text) => {
+        const fallbacks = ttsFallbacks();
+        if (/わよ|ですわ|なの[。！？」]|のよ|でしょ|よね[。！？」]/.test(text)) {
+          return fallbacks.female || 'emilia';
+        }
+        return fallbacks.youngMale || ttsNarrationId();
+      };
+      const assignCharacter = (text, prevText, nextText, lastDialogue) => {
+        if (!isDialogueText(text)) return ttsNarrationId();
+        return fingerprintCharacter(text)
+          || nearbyCharacter(prevText || '', nextText || '')
+          || lastDialogue
+          || genderFallback(text);
+      };
+      const neighborSpeakable = (blocks, index, step) => {
+        for (let cursor = index + step; cursor >= 0 && cursor < blocks.length; cursor += step) {
+          const text = speakableText(blocks[cursor]).trim();
+          if (text) return text;
+        }
+        return '';
+      };
+      const characterForBlock = (block, text) => {
+        if (TTS_SINGLE_SPEAKER) return ttsNarrationId();
+        const blocks = speakableBlocks();
+        const index = blocks.indexOf(block);
+        let lastDialogue = null;
+        let assigned = ttsNarrationId();
+        const limit = index < 0 ? -1 : index;
+        for (let cursor = 0; cursor <= limit; cursor += 1) {
+          const current = speakableText(blocks[cursor]);
+          assigned = assignCharacter(
+            current,
+            neighborSpeakable(blocks, cursor, -1),
+            neighborSpeakable(blocks, cursor, 1),
+            lastDialogue,
+          );
+          if (isDialogueText(current)) lastDialogue = assigned;
+        }
+        if (index < 0) {
+          assigned = assignCharacter(text, '', '', lastDialogue);
+        }
+        return assigned;
+      };
+      const styleIdFor = (characterId, mood) => {
+        const styles = ttsCastStyleIds[characterId] || {};
+        return styles[mood] ?? styles.default ?? ttsSpeakerIds.youngMale;
+      };
+      const speakerForBlock = (block, text) => {
+        if (TTS_SINGLE_SPEAKER) return ttsSpeakerIds.male;
+        return styleIdFor(characterForBlock(block, text), moodForText(text));
+      };
+      const bytesToHex = (bytes) => [...bytes].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+      const ttsClipKey = async (speaker, rate, text) => {
+        const digest = await crypto.subtle.digest(
+          'SHA-256',
+          ttsClipEncoder.encode(`${TTS_CLIP_VERSION}|${speaker}|${rate}|${text}`),
+        );
+        return bytesToHex(new Uint8Array(digest));
+      };
+      const openTtsDb = () => new Promise((resolve, reject) => {
+        const request = indexedDB.open('reader-tts-clips-v1', 1);
+        request.onupgradeneeded = () => {
+          const db = request.result;
+          if (!db.objectStoreNames.contains('clips')) db.createObjectStore('clips');
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+      const idbGetClip = async (key) => {
+        try {
+          const db = await openTtsDb();
+          return await new Promise((resolve, reject) => {
+            const request = db.transaction('clips', 'readonly').objectStore('clips').get(key);
+            request.onsuccess = () => resolve(request.result || null);
+            request.onerror = () => reject(request.error);
+          });
+        } catch (error) {
+          return null;
+        }
+      };
+      const idbPutClip = async (key, blob) => {
+        try {
+          const db = await openTtsDb();
+          await new Promise((resolve, reject) => {
+            const request = db.transaction('clips', 'readwrite').objectStore('clips').put(blob, key);
+            request.onsuccess = () => resolve();
+            request.onerror = () => reject(request.error);
+          });
+        } catch (error) {}
+      };
+      const loadCachedClip = async (key) => {
+        const local = await idbGetClip(key);
+        if (local) return local;
+        try {
+          const response = await fetch(`/__tts?key=${key}`);
+          if (!response.ok) return null;
+          const blob = await response.blob();
+          await idbPutClip(key, blob);
+          return blob;
+        } catch (error) {
+          return null;
+        }
+      };
+      const storeCachedClip = async (key, blob) => {
+        await idbPutClip(key, blob);
+        try {
+          await fetch(`/__tts?key=${key}`, { method: 'PUT', body: blob, headers: { 'content-type': 'audio/wav' } });
+        } catch (error) {}
+      };
+      const probeTtsEngine = async () => {
+        for (const base of TTS_ENGINE_URLS) {
+          try {
+            const response = await fetch(`${base}/version`, { signal: AbortSignal.timeout(800) });
+            if (response.ok) return base;
+          } catch (error) {}
+        }
+        return null;
+      };
+      const findVoiceStyleId = (speakers, voiceName, styleName) => {
+        const speaker = speakers.find((item) => {
+          const name = String(item.name || '');
+          return name === voiceName || name.includes(voiceName);
+        });
+        const styles = speaker?.styles || [];
+        const match = styles.find((item) => item.name === styleName)
+          || styles.find((item) => item.name === 'ノーマル')
+          || styles[0];
+        return match && match.id != null ? match.id : null;
+      };
+      const resolveTtsSpeakers = async (base) => {
+        ttsSpeakerIds = {
+          male: TTS_SPEAKER_MALE,
+          female: TTS_SPEAKER_FEMALE,
+          youngMale: TTS_SPEAKER_YOUNG_MALE
+        };
+        ttsCastStyleIds = {};
+        if (!base) return;
+        try {
+          const response = await fetch(`${base}/speakers`, { signal: AbortSignal.timeout(1200) });
+          if (!response.ok) return;
+          const speakers = await response.json();
+          const male = findVoiceStyleId(speakers, '青山龍星', 'ノーマル') ?? speakers[0]?.styles?.[0]?.id ?? TTS_SPEAKER_MALE;
+          ttsSpeakerIds = {
+            male,
+            female: findVoiceStyleId(speakers, '九州そら', 'ノーマル')
+              ?? findVoiceStyleId(speakers, '春日部つむぎ', 'ノーマル')
+              ?? TTS_SPEAKER_FEMALE,
+            youngMale: findVoiceStyleId(speakers, '玄野武宏', 'ノーマル') ?? male
+          };
+          Object.entries(ttsCastCharacters()).forEach(([characterId, record]) => {
+            const styles = {};
+            Object.entries(record.styles || {}).forEach(([mood, styleName]) => {
+              styles[mood] = findVoiceStyleId(speakers, record.voicevox, styleName);
+            });
+            styles.default = styles.default ?? Object.values(styles).find((value) => value != null) ?? ttsSpeakerIds.youngMale;
+            ttsCastStyleIds[characterId] = styles;
+          });
+        } catch (error) {}
+      };
+      const setTtsEngineStatus = (engine) => {
+        ttsEngine = engine;
+        if (ttsControls) ttsControls.classList.toggle('is-neural', Boolean(engine));
+        const settings = document.querySelector('.reader-settings');
+        if (settings) settings.classList.toggle('is-neural', Boolean(engine));
+        if (!ttsEngineLabel) return;
+        ttsEngineLabel.textContent = engine ? 'VOICEVOX' : '未接続';
+        ttsEngineLabel.title = engine
+          ? `VOICEVOX (${engine})`
+          : 'VOICEVOXを起動し、http://127.0.0.1:18768 のローカルリーダーを開いてください';
+      };
+      const synthesizeNeural = async (text, speaker) => {
+        const queryResponse = await fetch(
+          `${ttsEngine}/audio_query?text=${encodeURIComponent(text)}&speaker=${speaker}`,
+          { method: 'POST' },
+        );
+        if (!queryResponse.ok) throw new Error('audio_query failed');
+        const query = await queryResponse.json();
+        query.speedScale = ttsRate;
+        query.prePhonemeLength = 0.04;
+        query.postPhonemeLength = /[。？！]$/.test(text.trim()) ? 0.16 : 0.07;
+        if (TTS_SINGLE_SPEAKER) {
+          query.intonationScale = 0.86;
+          query.pauseLengthScale = 1.18;
+        }
+        const upspeak = TTS_SINGLE_SPEAKER ? 'false' : 'true';
+        const synthesisResponse = await fetch(
+          `${ttsEngine}/synthesis?speaker=${speaker}&enable_interrogative_upspeak=${upspeak}`,
+          { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(query) },
+        );
+        if (!synthesisResponse.ok) throw new Error('synthesis failed');
+        return synthesisResponse.blob();
+      };
+      const clipForBlock = async (block, text) => {
+        const speaker = speakerForBlock(block, text);
+        const key = await ttsClipKey(speaker, ttsRate, text);
+        let blob = await loadCachedClip(key);
+        if (!blob) {
+          blob = await synthesizeNeural(text, speaker);
+          await storeCachedClip(key, blob);
+        }
+        return blob;
+      };
+      const clearTtsPrefetch = () => {
+        ttsPrefetch.clear();
+      };
+      const prefetchTtsClips = (fromIndex, generation) => {
+        if (!ttsEngine || generation !== ttsGeneration) return;
+        const blocks = speakableBlocks();
+        const limit = Math.min(blocks.length, fromIndex + TTS_PREFETCH_AHEAD);
+        for (let index = fromIndex; index < limit; index += 1) {
+          if (ttsPrefetch.has(index)) continue;
+          const text = speakableText(blocks[index]).trim();
+          if (!text) continue;
+          ttsPrefetch.set(index, clipForBlock(blocks[index], text).catch(() => {
+            ttsPrefetch.delete(index);
+            return null;
+          }));
+        }
+      };
+      const stopTtsAudio = () => {
+        if (ttsWordTick) {
+          cancelAnimationFrame(ttsWordTick);
+          ttsWordTick = 0;
+        }
+        if (!ttsAudio) return;
+        ttsAudio.pause();
+        ttsAudio.removeAttribute('src');
+        ttsAudio.load();
+        ttsAudio = null;
+      };
+      const watchAudioStop = (audio, generation, onStop) => {
+        const tick = () => {
+          if (generation !== ttsGeneration || !ttsPlaying) {
+            onStop();
+            return;
+          }
+          if (audio.ended) return;
+          ttsWordTick = requestAnimationFrame(tick);
+        };
+        ttsWordTick = requestAnimationFrame(tick);
+      };
+      const playClip = (block, blob, generation) => new Promise((resolve, reject) => {
+        if (generation !== ttsGeneration) {
+          resolve();
+          return;
+        }
+        const url = URL.createObjectURL(blob);
+        const audio = new Audio(url);
+        ttsAudio = audio;
+        let settled = false;
+        const finish = (error) => {
+          if (settled) return;
+          settled = true;
+          URL.revokeObjectURL(url);
+          if (ttsAudio === audio) ttsAudio = null;
+          if (error) reject(error);
+          else resolve();
+        };
+        watchAudioStop(audio, generation, finish);
+        audio.onended = () => finish();
+        audio.onerror = () => finish(new Error('audio playback failed'));
+        audio.play().catch(finish);
+      });
+      let ttsRate = 1;
+      let ttsIndex = 0;
+      let ttsPlaying = false;
+      let ttsGeneration = 0;
+      let ttsKeepAlive = 0;
+      let ttsVoice = null;
+      let ttsCurrentBlock = null;
+      const nearestTtsRate = (value) => (
+        TTS_RATES.reduce((best, rate) => (
+          Math.abs(rate - value) < Math.abs(best - value) ? rate : best
+        ), TTS_RATES[TTS_RATES.length - 1])
+      );
+      const clearTtsHighlight = () => {
+        if (ttsCurrentBlock) ttsCurrentBlock.classList.remove('is-tts-current');
+        ttsCurrentBlock = null;
+      };
+      const highlightTtsBlock = (block) => {
+        if (ttsCurrentBlock === block) return;
+        clearTtsHighlight();
+        ttsCurrentBlock = block;
+        block.classList.add('is-tts-current');
+        const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+        const tategaki = Boolean(document.querySelector('article.wagahai'));
+        block.scrollIntoView({
+          block: tategaki ? 'nearest' : 'center',
+          inline: tategaki ? 'center' : 'nearest',
+          behavior,
+        });
+      };
+      const setTtsRate = (nextRate) => {
+        ttsRate = nearestTtsRate(nextRate);
+        if (ttsRateLabel) ttsRateLabel.textContent = `${Math.round(ttsRate * 100)}%`;
+        clearTtsPrefetch();
+        try { localStorage.setItem(TTS_RATE_KEY, String(ttsRate)); } catch (error) { storageAvailable = false; }
+        return ttsRate;
+      };
+      const pickJapaneseVoice = () => {
+        const voices = speechSynthesis.getVoices();
+        const japanese = voices.filter((voice) => voice.lang.toLowerCase().startsWith('ja'));
+        ttsVoice = japanese.find((voice) => /日本語|Kyoko|Otoya|Google/.test(voice.name)) || japanese[0] || null;
+      };
+      const updateTtsButtons = () => {
+        if (!ttsPlayButton) return;
+        ttsPlayButton.textContent = ttsPlaying ? '⏸' : '▶';
+        ttsPlayButton.setAttribute('aria-label', ttsPlaying ? '読み上げ一時停止' : '読み上げ開始');
+      };
+      const stopTtsKeepAlive = () => {
+        if (!ttsKeepAlive) return;
+        clearInterval(ttsKeepAlive);
+        ttsKeepAlive = 0;
+      };
+      const startTtsKeepAlive = () => {
+        if (ttsKeepAlive) return;
+        ttsKeepAlive = setInterval(() => {
+          if (speechSynthesis.speaking) speechSynthesis.resume();
+        }, 8000);
+      };
+      const finishTts = () => {
+        ttsPlaying = false;
+        ttsIndex = 0;
+        stopTtsKeepAlive();
+        stopTtsAudio();
+        clearTtsHighlight();
+        updateTtsButtons();
+      };
+      const cancelTts = () => {
+        ttsGeneration += 1;
+        clearTtsPrefetch();
+        stopTtsAudio();
+        if (ttsSupported) speechSynthesis.cancel();
+      };
+      const speakBrowserBlock = (text, generation) => {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'ja-JP';
+        utterance.rate = ttsRate;
+        if (ttsVoice) utterance.voice = ttsVoice;
+        utterance.onend = () => {
+          if (generation !== ttsGeneration) return;
+          ttsIndex += 1;
+          speakCurrentBlock();
+        };
+        utterance.onerror = () => {
+          if (generation !== ttsGeneration) return;
+          finishTts();
+        };
+        speechSynthesis.speak(utterance);
+      };
+      const speakNeuralBlock = async (block, text, generation) => {
+        prefetchTtsClips(ttsIndex + 1, generation);
+        let blob = ttsPrefetch.has(ttsIndex) ? await ttsPrefetch.get(ttsIndex) : null;
+        ttsPrefetch.delete(ttsIndex);
+        if (!blob) blob = await clipForBlock(block, text);
+        if (generation !== ttsGeneration || !ttsPlaying) return;
+        prefetchTtsClips(ttsIndex + 1, generation);
+        await playClip(block, blob, generation);
+        if (generation !== ttsGeneration || !ttsPlaying) return;
+        ttsIndex += 1;
+        speakCurrentBlock();
+      };
+      const speakCurrentBlock = async () => {
+        const blocks = speakableBlocks();
+        while (ttsIndex < blocks.length && !speakableText(blocks[ttsIndex]).trim()) ttsIndex += 1;
+        if (ttsIndex >= blocks.length) {
+          finishTts();
+          return;
+        }
+        const block = blocks[ttsIndex];
+        const text = speakableText(block);
+        const generation = ttsGeneration;
+        highlightTtsBlock(block);
+        if (ttsEngine) {
+          try {
+            await speakNeuralBlock(block, text, generation);
+            return;
+          } catch (error) {
+            if (generation !== ttsGeneration) return;
+            setTtsEngineStatus(null);
+            finishTts();
+            return;
+          }
+        }
+        finishTts();
+      };
+      const stopTts = ({ pause = false } = {}) => {
+        cancelTts();
+        ttsPlaying = false;
+        stopTtsKeepAlive();
+        if (!pause) {
+          ttsIndex = 0;
+          clearTtsHighlight();
+        }
+        updateTtsButtons();
+      };
+      const playTts = async (fromIndex = ttsIndex) => {
+        if (!TTS_ENABLED) return;
+        cancelTts();
+        ttsIndex = fromIndex;
+        ttsPlaying = true;
+        updateTtsButtons();
+        if (!ttsEngine) {
+          const engine = await probeTtsEngine();
+          await resolveTtsSpeakers(engine);
+          setTtsEngineStatus(engine);
+        }
+        if (!ttsEngine) {
+          ttsPlaying = false;
+          updateTtsButtons();
+          return;
+        }
+        prefetchTtsClips(fromIndex, ttsGeneration);
+        speakCurrentBlock();
+      };
+      try { ttsRate = Number(localStorage.getItem(TTS_RATE_KEY)) || 1; } catch (error) { storageAvailable = false; }
+      if (!TTS_ENABLED) {
+        ttsControls?.remove();
+        document.querySelector('.tts-settings')?.remove();
+      } else {
+        setTtsRate(ttsRate);
+        probeTtsEngine().then(async (engine) => {
+          await resolveTtsSpeakers(engine);
+          setTtsEngineStatus(engine);
+        });
+        if (ttsSupported) {
+          pickJapaneseVoice();
+          speechSynthesis.addEventListener('voiceschanged', pickJapaneseVoice);
+        }
+      }
+      window.addEventListener('pagehide', () => stopTts());
+
+      const studyWordFrom = (target) => target && target.closest && target.closest('.study-word, .reference-word');
+      readingArea.addEventListener('pointerover', (event) => {
+        const word = studyWordFrom(event.target);
+        if (word) revealFurigana(word);
+      });
+      readingArea.addEventListener('pointerout', (event) => {
+        const word = studyWordFrom(event.target);
+        if (!word) return;
+        const next = event.relatedTarget;
+        if (next instanceof Node && word.contains(next)) return;
+        hideFurigana(word);
+      });
+      readingArea.addEventListener('focusin', (event) => {
+        const word = studyWordFrom(event.target);
+        if (word) revealFurigana(word);
+      });
+      readingArea.addEventListener('focusout', (event) => {
+        const word = studyWordFrom(event.target);
+        if (word) hideFurigana(word);
+      });
+      readingArea.addEventListener('click', (event) => {
+        const word = studyWordFrom(event.target);
+        if (word) openGlossary(word);
+      });
+      readingArea.addEventListener('keydown', (event) => {
+        const word = studyWordFrom(event.target);
+        if (!word) return;
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openGlossary(word);
+        }
+      });
+      document.getElementById('close-glossary').addEventListener('click', closeGlossary);
+      document.getElementById('save-word').addEventListener('click', () => {
+        if (activeWord && activeWord.dataset.category !== 'name' && activeWord.dataset.category !== 'worldview') saveWord(recordFor(activeWord));
+      });
+      document.getElementById('mark-known').addEventListener('click', () => {
+        if (activeWord && activeWord.dataset.category !== 'name' && activeWord.dataset.category !== 'worldview') markKnown(activeWord);
+      });
+      document.addEventListener('click', (event) => {
+        if (!glossary.hidden && !glossary.contains(event.target) && !event.target.closest('.study-word, .reference-word')) closeGlossary();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && settingsPanel && !settingsPanel.hidden) {
+          setSettingsOpen(false);
+          return;
+        }
+        if (event.key === 'Escape' && !glossary.hidden) {
+          const closingWord = activeWord;
+          if (closingWord) closingWord.blur();
+          closeGlossary();
+          if (closingWord) closingWord.classList.remove('is-reading-visible');
+        }
+      });
+      document.getElementById('open-notebook').addEventListener('click', () => {
+        renderNotebook();
+        renderKnownWords();
+        notebook.showModal();
+      });
+      document.getElementById('close-notebook').addEventListener('click', () => notebook.close());
+      notebookList.addEventListener('click', (event) => {
+        const button = event.target.closest('.remove-word');
+        if (button) removeWord(button.dataset.key);
+      });
+      knownWordsList.addEventListener('click', (event) => {
+        const button = event.target.closest('.restore-word');
+        if (button) restoreKnown(button.dataset.key);
+      });
+      document.getElementById('export-notebook').addEventListener('click', exportNotebook);
+      document.getElementById('font-smaller').addEventListener('click', () => { readingScale = setReadingScale(readingScale - .05); });
+      document.getElementById('font-larger').addEventListener('click', () => { readingScale = setReadingScale(readingScale + .05); });
+      if (settingsButton && settingsPanel) {
+        settingsButton.addEventListener('click', (event) => {
+          event.stopPropagation();
+          setSettingsOpen(settingsPanel.hidden);
+        });
+        document.addEventListener('click', (event) => {
+          if (settingsPanel.hidden) return;
+          if (!event.target.closest('.reader-settings')) setSettingsOpen(false);
+        });
+      }
+      if (TTS_ENABLED) {
+        ttsPlayButton.addEventListener('click', () => {
+          if (ttsPlaying) stopTts({ pause: true });
+          else playTts(ttsIndex);
+        });
+        ttsStopButton.addEventListener('click', () => stopTts());
+        document.getElementById('tts-slower').addEventListener('click', () => {
+          const index = Math.max(0, TTS_RATES.indexOf(ttsRate) - 1);
+          setTtsRate(TTS_RATES[index]);
+        });
+        document.getElementById('tts-faster').addEventListener('click', () => {
+          const index = Math.min(TTS_RATES.length - 1, TTS_RATES.indexOf(ttsRate) + 1);
+          setTtsRate(TTS_RATES[index]);
+        });
+        document.getElementById('novel-body').addEventListener('click', (event) => {
+          if (event.target.closest('.study-word, .reference-word')) return;
+          const block = event.target.closest('#novel-body .tts-sentence, #novel-body > p:not(.blank), #novel-body > figure.vn-line');
+          if (!block) return;
+          const index = speakableBlocks().indexOf(block);
+          if (index >= 0) playTts(index);
+        });
+      }
+      const mountChapterNav = () => {
+        const article = document.getElementById('reading-area');
+        if (!article || article.querySelector('.chapter-nav')) return;
+        let href = article.dataset.nextHref || '';
+        let label = article.dataset.nextLabel || '';
+        if (!href) {
+          try {
+            const name = location.pathname.split('/').pop();
+            const links = [...window.parent.document.querySelectorAll('.part-link, .reader-link')];
+            const index = links.findIndex((link) => link.getAttribute('href') === name);
+            const next = index >= 0 ? links[index + 1] : null;
+            if (next) {
+              href = next.getAttribute('href') || '';
+              const title = next.querySelector('.chapter-title');
+              label = (title ? title.textContent : next.textContent).replace(/\s+/g, ' ').trim();
+            }
+          } catch (error) {}
+        }
+        if (!href) return;
+        const nav = document.createElement('nav');
+        nav.className = 'chapter-nav';
+        nav.setAttribute('aria-label', '次の章');
+        const link = document.createElement('a');
+        link.className = 'chapter-next';
+        link.href = href;
+        link.textContent = label ? `次へ · ${label}` : '次の章へ';
+        link.addEventListener('click', (event) => {
+          let parentLink = null;
+          try {
+            parentLink = [...window.parent.document.querySelectorAll('.part-link, .reader-link')]
+              .find((item) => item.getAttribute('href') === href) || null;
+          } catch (error) {}
+          if (parentLink) {
+            event.preventDefault();
+            parentLink.click();
+          }
+        });
+        nav.append(link);
+        article.append(nav);
+      };
+      mountChapterNav();
+      const tocLink = document.querySelector('.toc-link');
+      if (tocLink) {
+        tocLink.addEventListener('click', (event) => {
+          try {
+            const toggle = window.parent.document.getElementById('library-toggle');
+            if (window.parent === window || !toggle) return;
+            event.preventDefault();
+            toggle.click();
+            tocLink.setAttribute('aria-expanded', toggle.getAttribute('aria-expanded') || 'false');
+          } catch (error) {}
+        });
+      }
+      const tategakiArticle = document.querySelector('article.wagahai');
+      if (tategakiArticle) {
+        const scrollTategakiToStart = () => {
+          tategakiArticle.scrollLeft = tategakiArticle.scrollWidth;
+        };
+        scrollTategakiToStart();
+        requestAnimationFrame(scrollTategakiToStart);
+        tategakiArticle.addEventListener('wheel', (event) => {
+          if (event.ctrlKey) return;
+          if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+          event.preventDefault();
+          tategakiArticle.scrollBy({ left: -event.deltaY });
+        }, { passive: false });
+      }
+      window.addEventListener('resize', () => { if (activeWord && !glossary.hidden) positionGlossary(activeWord); });
+      const readerHeader = document.querySelector('.reader-header');
+      if (readerHeader && !document.querySelector('article.wagahai')) {
+        let lastScrollY = window.scrollY;
+        window.addEventListener('scroll', () => {
+          const y = window.scrollY;
+          const settingsOpen = settingsPanel && !settingsPanel.hidden;
+          if (settingsOpen || y < 48 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            readerHeader.classList.remove('is-hidden');
+          } else if (y > lastScrollY + 6) {
+            readerHeader.classList.add('is-hidden');
+          } else if (y < lastScrollY - 6) {
+            readerHeader.classList.remove('is-hidden');
+          }
+          lastScrollY = y;
+        }, { passive: true });
+      }
+
+      migrateSharedKnownWords();
+      migrateLegacyKeys(readWords, writeWords);
+      migrateLegacyKeys(readKnownWords, writeKnownWords);
+      applyKnownWords();
+      renderNotebook();
+      renderKnownWords();
+      if (!storageAvailable) storageWarning.hidden = false;
+    })();
+  </script>
+</body>
+</html>

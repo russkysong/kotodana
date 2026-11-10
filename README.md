@@ -1,0 +1,81 @@
+# rezero
+
+A Japanese study reader you run on your own computer. You give it a chapter of
+Japanese text; it builds a reader page with furigana, tap-for-meaning word cards
+(Korean glosses), a word notebook, and read-aloud.
+
+The repository has no story text. You supply your own.
+
+License: Apache-2.0 for the code (see LICENSE and NOTICE).
+
+## How to use it on your computer
+
+### 1. Install
+
+You need Python 3.12 or newer and git.
+
+```sh
+git clone https://codeberg.org/russkysong/rezero.git
+cd rezero
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+```
+
+On Windows, activate with `.venv\Scripts\activate` instead.
+
+### 2. Put your text in a chapter file
+
+Save each chapter as an HTML file, anywhere you like (for example a `sources/`
+folder, which git ignores). The file needs three things:
+
+- the chapter title in an element with class `p-novel__title`
+- a source link in `<meta property="og:url" content="...">`
+- the paragraphs as `<p>` elements inside `.p-novel__body .p-novel__text`
+
+`examples/sample-chapter.html` is a complete made-up example. Copy it and
+replace the title, link and paragraphs with your own text. An empty paragraph
+(`<p><br></p>`) becomes a blank line.
+
+### 3. Build a reader page
+
+```sh
+python scripts/build_reader.py examples/sample-chapter.html
+```
+
+This writes `output/sample-chapter-reader.html`. For your own file:
+
+```sh
+python scripts/build_reader.py sources/my-chapter.html
+python scripts/build_reader.py sources/my-chapter.html --out output/chapter-1.html
+```
+
+The page layout comes from `examples/reader-template.html`. Use
+`--template your-template.html` to try a different one.
+
+### 4. Open it
+
+```sh
+cd output
+python3 -m http.server 8000
+```
+
+Then open `http://127.0.0.1:8000/sample-chapter-reader.html` in your browser.
+
+- Tap or click a word to see its reading and meaning; add it to the notebook
+  (単語帳) or mark it as known. The notebook is saved in your browser.
+- Press ▶ to read aloud. It uses your browser's Japanese voice. If VOICEVOX
+  is running on this computer (port 50021), the reader uses it instead.
+
+### Optional: more word meanings
+
+Meanings come from the glossary files in `scripts/` (`glossary_*_ko.json`).
+Words not in them still get a reading and a dictionary link. Dictionary data
+credits are in `data/JMDICT-LICENSE.txt`.
+
+### Run the tests
+
+```sh
+pip install pytest
+python -m pytest tests/test_build_reader_cli.py
+```
