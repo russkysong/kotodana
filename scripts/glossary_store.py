@@ -159,7 +159,7 @@ class GlossaryStore:
                 }
         return cls(
             json.loads(verified_path.read_text(encoding="utf-8")),
-            json.loads(automatic_path.read_text(encoding="utf-8")),
+            json.loads(automatic_path.read_text(encoding="utf-8")) if automatic_path.exists() else {},
             compound_entries,
             jlpt_payload,
             context_payload,
