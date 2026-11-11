@@ -34,17 +34,16 @@ scripts/local_game_paths.json
 # Generated build/output tree. Rebuild into output/ locally; do not re-commit.
 output/
 
-# Generated chapter/game readers at repo root (same content as output/).
-# Rebuild via scripts/build_readers.py / build_*_part.py / build_jlpt_reader.py /
-# build_wagahai.py etc. Sources + build scripts stay tracked.
+# Generated chapter readers at repo root (same content as output/).
+# The public tool is scripts/build_reader.py. A local rezero-prologue-reader.html
+# is covered by the rule below and is preferred when that file is present.
 /*-reader.html
-# The shared page template (rezero-prologue-reader.html) contains story text,
-# so it stays local-only too and is covered by the rule above. Builders and
-# template tests need a local copy.
+# rezero-prologue-reader.html is the local page template, with cast and
+# read-aloud voices. It stays local-only, covered by the rule above.
 
 # Large regenerable glossary / JLPT intermediates (rebuild locally from JMdict,
-# Anki JLPT decks, and translation queue). Verified / context / worldview layers
-# stay tracked — those are curated runtime inputs.
+# Anki JLPT decks, and translation queue). Verified and context layers stay
+# tracked. The worldview layer is local-only.
 scripts/glossary_translation_queue.json
 scripts/jmdict_subset.json
 scripts/glossary_auto_ko.json
@@ -61,3 +60,142 @@ aozora/
 # local-only. aai2_script.py treats a missing file as "no edits".
 scripts/aai2_remaster_inserts.json
 scripts/aai2_text_corrections.json
+
+# Private study library. These files stay on this machine and are not part of
+# the public reader. Do not force-add them.
+commands/
+patches/
+.forgejo/workflows/disclaimer-check.yml
+.impeccable/config.json
+.impeccable/design.json
+.impeccable/surfaces/works.md
+.superpowers/sdd/2026-08-19-rezero-maximum-glossary-implementation/task-7-report.md
+.superpowers/sdd/2026-08-19-rezero-maximum-glossary-implementation/task-8-report.md
+AGENTS.md
+CONSTITUTION.md
+DESIGN.md
+PRODUCT.md
+_headers
+_worker.js
+assets/works/aa-trilogy-360.webp
+assets/works/aa-trilogy-360.webp.json
+assets/works/aa-trilogy-616.webp
+assets/works/aa-trilogy-616.webp.json
+assets/works/aai-collection-360.webp
+assets/works/aai-collection-360.webp.json
+assets/works/aai-collection-616.webp
+assets/works/aai-collection-616.webp.json
+assets/works/favicon.svg
+assets/works/manosaba-360.webp
+assets/works/manosaba-360.webp.json
+assets/works/manosaba-616.webp
+assets/works/manosaba-616.webp.json
+assets/works/rezero-240.webp
+assets/works/rezero-240.webp.json
+assets/works/rezero-480.webp
+assets/works/rezero-480.webp.json
+assets/works/wagahai-240.webp
+assets/works/wagahai-240.webp.json
+assets/works/wagahai-422.webp
+assets/works/wagahai-422.webp.json
+docs/superpowers/plans/2026-08-18-rezero-library-glossary.md
+docs/superpowers/plans/2026-08-18-rezero-prologue-reader-implementation.md
+docs/superpowers/plans/2026-08-19-rezero-maximum-glossary-implementation.md
+docs/superpowers/plans/2026-09-09-glossary-action-feedback.md
+docs/superpowers/plans/2026-09-09-jlpt-context-glossary.md
+docs/superpowers/specs/2026-08-18-rezero-library-glossary.md
+docs/superpowers/specs/2026-08-18-rezero-prologue-reader-design.md
+docs/superpowers/specs/2026-08-19-rezero-maximum-glossary-design.md
+docs/superpowers/specs/2026-09-09-glossary-action-feedback-design.md
+docs/superpowers/specs/2026-09-09-jlpt-context-glossary-design.md
+docs/vocabulary-audit-2026-09-12.md
+docs/works-artwork.md
+docs/works-verification.md
+open-wagahai-reader.command
+rezero-if-seijatachi-no-tou.html
+scripts/aa1_loaded.json
+scripts/aa1_mdt.py
+scripts/aa1_parts.json
+scripts/aa1_parts.py
+scripts/aai1_loaded.json
+scripts/aai1_parts.json
+scripts/aai1_parts.py
+scripts/aai1_scenes.json
+scripts/aai1_script.py
+scripts/aai1_speakers.json
+scripts/aai1_speakers.py
+scripts/aai2_loaded.json
+scripts/aai2_parts.json
+scripts/aai2_parts.py
+scripts/aai2_scenes.json
+scripts/aai2_script.py
+scripts/aai2_speakers.json
+scripts/apply_context_reviews.py
+scripts/audit_split_spans.py
+scripts/build_aa1_part.py
+scripts/build_aai1_part.py
+scripts/build_aai2_part.py
+scripts/build_context_queue.py
+scripts/build_jlpt_overlay.py
+scripts/build_jlpt_reader.py
+scripts/build_jmdict_subset.py
+scripts/build_manosaba_part.py
+scripts/build_wagahai.py
+scripts/character_names.json
+scripts/check-added-disclaimers.mjs
+scripts/disclaimer-allowlist.json
+scripts/extract_jlpt_apkg.py
+scripts/game_library.py
+scripts/game_paths.py
+scripts/game_reader.py
+scripts/glossary_worldview_ko.json
+scripts/local_game_paths.json.example
+scripts/manosaba_loaded.json
+scripts/manosaba_parts.json
+scripts/manosaba_parts.py
+scripts/manosaba_set_part.py
+scripts/manosaba_speaker_colors.json
+scripts/migrate_prologue_glossary.py
+scripts/naninovel.py
+scripts/reader_sources.json
+scripts/reader_work.py
+scripts/refresh_vocabulary.py
+scripts/review_context_queue.py
+scripts/rezero_tts_cast.json
+scripts/stage_pages.py
+scripts/tts_cast.py
+scripts/validate_glossary_data.py
+scripts/works.json
+tests/fixtures/jmdict-split-audit.xml
+tests/fixtures/naninovel-sample.nani
+tests/test_aa1_mdt.py
+tests/test_aa1_parts.py
+tests/test_aai1_parts.py
+tests/test_aai1_script.py
+tests/test_aai1_speakers.py
+tests/test_aai2_parts.py
+tests/test_aai2_reader_order.py
+tests/test_aai2_remaster_inserts.py
+tests/test_aai2_script.py
+tests/test_aai2_speakers.py
+tests/test_aai2_text_corrections.py
+tests/test_added_disclaimer_check.py
+tests/test_audit_split_spans.py
+tests/test_build_jlpt_overlay.py
+tests/test_build_manosaba_part.py
+tests/test_build_readers.py
+tests/test_build_wagahai.py
+tests/test_extract_jlpt_apkg.py
+tests/test_game_library.py
+tests/test_game_reader.py
+tests/test_glossary_coverage.py
+tests/test_manosaba_library.py
+tests/test_naninovel.py
+tests/test_no_disclaimer_guard.py
+tests/test_reader_work.py
+tests/test_stage_pages.py
+tests/test_tts_cast.py
+tests/test_vocabulary_cleanup.py
+tests/test_works_hub.py
+worker.test.mjs
+works.html

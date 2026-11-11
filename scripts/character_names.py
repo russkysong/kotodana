@@ -36,7 +36,11 @@ def load_character_names(path: Path, work_id: str | None = None) -> dict[str, st
 
 @lru_cache(maxsize=8)
 def default_character_names(work_id: str | None = None) -> dict[str, str]:
-    return load_character_names(Path(__file__).with_name("character_names.json"), work_id)
+    path = Path(__file__).with_name("character_names.json")
+    # A public clone has no name list. Local study copies keep the file on disk.
+    if not path.is_file():
+        return {}
+    return load_character_names(path, work_id)
 
 
 def character_name_spans(
