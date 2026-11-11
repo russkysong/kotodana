@@ -920,5 +920,11 @@ def build_enhanced_prologue(
 
 if __name__ == "__main__":
     project_root = Path(__file__).resolve().parents[1]
+    manifest = project_root / "scripts" / "reader_sources.json"
+    if not manifest.is_file():
+        raise SystemExit(
+            "Bulk library build needs a local scripts/reader_sources.json. "
+            "For one chapter, use: python scripts/build_reader.py path/to/chapter.html"
+        )
     build_all(project_root)
     build_main_library(project_root)

@@ -1,4 +1,5 @@
 import unittest
+from pathlib import Path
 
 
 class CompoundAllowlistFilterTests(unittest.TestCase):
@@ -95,6 +96,10 @@ class CompoundAllowlistFilterTests(unittest.TestCase):
         )
         self.assertEqual(allowlist["種姓"]["reading"], "しゅせい")
 
+    @unittest.skipUnless(
+        (Path(__file__).resolve().parents[1] / "scripts" / "jmdict_compound_allowlist.json").is_file(),
+        "local compound allowlist",
+    )
     def test_shipped_allowlist_drops_ambiguous_readings_and_denied_surfaces(self):
         import json
         from pathlib import Path

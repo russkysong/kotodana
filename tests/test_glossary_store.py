@@ -183,6 +183,7 @@ class GlossaryStoreTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "auto.*verified"):
             GlossaryStore({}, {known_word_key("検証語", "けんしょうご"): verified_record})
 
+    @unittest.skipUnless((ROOT / "scripts" / "glossary_auto_ko.json").is_file(), "local automatic glossary")
     def test_clipped_grammar_lemmas_defer_to_jlpt(self):
         from glossary_store import GlossaryStore
 
@@ -524,6 +525,7 @@ class GlossaryStoreTests(unittest.TestCase):
 
 
 class JMdictSubsetTests(unittest.TestCase):
+    @unittest.skipUnless((ROOT / "scripts" / "build_jmdict_subset.py").is_file(), "local JMdict builder")
     def test_jmdict_match_respects_reading_restrictions(self):
         from build_jmdict_subset import build_subset
 
@@ -539,6 +541,7 @@ class JMdictSubsetTests(unittest.TestCase):
             [{"pos": ["noun"], "meanings_en": ["life", "existence"]}],
         )
 
+    @unittest.skipUnless((ROOT / "scripts" / "build_jmdict_subset.py").is_file(), "local JMdict builder")
     def test_jmdict_normalizes_katakana_readings_for_kana_only_entries(self):
         from build_jmdict_subset import build_subset
 
@@ -547,6 +550,7 @@ class JMdictSubsetTests(unittest.TestCase):
         self.assertEqual(subset["ドア␟どあ"][0]["readings"], ["どあ"])
         self.assertEqual(subset["ドア␟どあ"][0]["meanings_en"], ["door"])
 
+    @unittest.skipUnless((ROOT / "scripts" / "build_jmdict_subset.py").is_file(), "local JMdict builder")
     def test_jmdict_senses_honor_spelling_and_reading_restrictions(self):
         from build_jmdict_subset import build_subset
 
@@ -560,6 +564,7 @@ class JMdictSubsetTests(unittest.TestCase):
         self.assertEqual(subset["上る␟のぼる"][0]["meanings_en"], ["to climb"])
         self.assertEqual(subset["上る␟あがる"][0]["meanings_en"], ["to climb", "to rise"])
 
+    @unittest.skipUnless((ROOT / "scripts" / "build_jmdict_subset.py").is_file(), "local JMdict builder")
     def test_jmdict_does_not_apply_no_kanji_readings_to_kanji_spellings(self):
         from build_jmdict_subset import build_subset
 
@@ -567,6 +572,7 @@ class JMdictSubsetTests(unittest.TestCase):
 
         self.assertNotIn("仮名␟かな", subset)
 
+    @unittest.skipUnless((ROOT / "scripts" / "validate_glossary_data.py").is_file(), "local glossary validator")
     def test_auto_record_retains_english_source_and_korean_candidates(self):
         from validate_glossary_data import validate_auto_record
 
@@ -580,6 +586,7 @@ class JMdictSubsetTests(unittest.TestCase):
             "translation_reference": "codex-manual-review",
         })
 
+    @unittest.skipUnless((ROOT / "scripts" / "validate_glossary_data.py").is_file(), "local glossary validator")
     def test_auto_validation_rejects_invalid_candidate_records(self):
         from validate_glossary_data import validate_auto_records
 
@@ -615,6 +622,7 @@ class JMdictSubsetTests(unittest.TestCase):
                 "別のキー": valid,
             })
 
+    @unittest.skipUnless((ROOT / "scripts" / "validate_glossary_data.py").is_file(), "local glossary validator")
     def test_auto_validation_rejects_pos_incompatible_with_retained_jmdict_pos(self):
         from validate_glossary_data import validate_auto_record
 
@@ -646,6 +654,7 @@ class JMdictSubsetTests(unittest.TestCase):
 
 
 class GlossaryCoverageTests(unittest.TestCase):
+    @unittest.skipUnless((ROOT / "scripts" / "glossary_auto_ko.json").is_file(), "local automatic glossary")
     def test_mixed_context_identities_resolve_as_lookup(self):
         from glossary_store import GlossaryStore
 
@@ -664,6 +673,7 @@ class GlossaryCoverageTests(unittest.TestCase):
                     "lookup",
                 )
 
+    @unittest.skipUnless((ROOT / "scripts" / "glossary_auto_ko.json").is_file(), "local automatic glossary")
     def test_automatic_futsu_senses_exclude_unsupported_contextual_korean(self):
         automatic = json.loads(
             (ROOT / "scripts" / "glossary_auto_ko.json").read_text(encoding="utf-8")
@@ -671,6 +681,11 @@ class GlossaryCoverageTests(unittest.TestCase):
 
         self.assertNotIn("문득", automatic["ふっ␟ふっ"]["meanings_ko"])
 
+    @unittest.skipUnless(
+        (ROOT / "scripts" / "reader_sources.json").is_file()
+        and (ROOT / "output" / "glossary-coverage.json").is_file(),
+        "local coverage report",
+    )
     def test_verified_plus_auto_cover_honest_percentage_of_eligible_occurrences(self):
         manifest = json.loads((ROOT / "scripts" / "reader_sources.json").read_text(encoding="utf-8"))
         report = json.loads(
@@ -684,6 +699,10 @@ class GlossaryCoverageTests(unittest.TestCase):
             88.51,
         )
 
+    @unittest.skipUnless(
+        (ROOT / "output" / "glossary-coverage.json").is_file(),
+        "local coverage report",
+    )
     def test_empty_automatic_glossary_keeps_coverage_below_ninety_percent(self):
         report = json.loads(
             (ROOT / "output" / "glossary-coverage.json").read_text(encoding="utf-8")
@@ -767,6 +786,7 @@ class PrologueMigrationTests(unittest.TestCase):
         ):
             self.assertEqual(entries[known_word_key(lemma, reading)]["reading"], reading)
 
+    @unittest.skipUnless((ROOT / "scripts" / "migrate_prologue_glossary.py").is_file(), "local prologue migration")
     def test_migration_preserves_homographs_with_distinct_canonical_readings(self):
         from glossary_store import known_word_key
         from migrate_prologue_glossary import migrate

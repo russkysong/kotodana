@@ -34,17 +34,16 @@ scripts/local_game_paths.json
 # Generated build/output tree. Rebuild into output/ locally; do not re-commit.
 output/
 
-# Generated chapter/game readers at repo root (same content as output/).
-# Rebuild via scripts/build_readers.py / build_*_part.py / build_jlpt_reader.py /
-# build_wagahai.py etc. Sources + build scripts stay tracked.
+# Generated chapter readers at repo root (same content as output/).
+# The public tool is scripts/build_reader.py. A local library-prologue-reader.html
+# is covered by the rule below and is preferred when that file is present.
 /*-reader.html
-# The shared page template (library-prologue-reader.html) contains story text,
-# so it stays local-only too and is covered by the rule above. Builders and
-# template tests need a local copy.
+# Kotodana-prologue-reader.html is the local page template, with cast and
+# read-aloud voices. It stays local-only, covered by the rule above.
 
 # Large regenerable glossary / JLPT intermediates (rebuild locally from JMdict,
-# Anki JLPT decks, and translation queue). Verified / context / worldview layers
-# stay tracked — those are curated runtime inputs.
+# Anki JLPT decks, and translation queue). Verified and context layers stay
+# tracked. The worldview layer is local-only.
 scripts/glossary_translation_queue.json
 scripts/jmdict_subset.json
 scripts/glossary_auto_ko.json
@@ -61,3 +60,142 @@ aozora/
 # local-only. game3_script.py treats a missing file as "no edits".
 scripts/game3_remaster_inserts.json
 scripts/game3_text_corrections.json
+
+# Private study library. These files stay on this machine and are not part of
+# the public reader. Do not force-add them.
+commands/
+patches/
+.forgejo/workflows/disclaimer-check.yml
+.impeccable/config.json
+.impeccable/design.json
+.impeccable/surfaces/works.md
+.superpowers/sdd/2026-08-19-library-maximum-glossary-implementation/task-7-report.md
+.superpowers/sdd/2026-08-19-library-maximum-glossary-implementation/task-8-report.md
+AGENTS.md
+CONSTITUTION.md
+DESIGN.md
+PRODUCT.md
+_headers
+_worker.js
+assets/works/aa-trilogy-360.webp
+assets/works/aa-trilogy-360.webp.json
+assets/works/aa-trilogy-616.webp
+assets/works/aa-trilogy-616.webp.json
+assets/works/aai-collection-360.webp
+assets/works/aai-collection-360.webp.json
+assets/works/aai-collection-616.webp
+assets/works/aai-collection-616.webp.json
+assets/works/favicon.svg
+assets/works/game4-360.webp
+assets/works/game4-360.webp.json
+assets/works/game4-616.webp
+assets/works/game4-616.webp.json
+assets/works/library-240.webp
+assets/works/library-240.webp.json
+assets/works/library-480.webp
+assets/works/library-480.webp.json
+assets/works/wagahai-240.webp
+assets/works/wagahai-240.webp.json
+assets/works/wagahai-422.webp
+assets/works/wagahai-422.webp.json
+docs/superpowers/plans/2026-08-18-library-library-glossary.md
+docs/superpowers/plans/2026-08-18-library-prologue-reader-implementation.md
+docs/superpowers/plans/2026-08-19-library-maximum-glossary-implementation.md
+docs/superpowers/plans/2026-09-09-glossary-action-feedback.md
+docs/superpowers/plans/2026-09-09-jlpt-context-glossary.md
+docs/superpowers/specs/2026-08-18-library-library-glossary.md
+docs/superpowers/specs/2026-08-18-library-prologue-reader-design.md
+docs/superpowers/specs/2026-08-19-library-maximum-glossary-design.md
+docs/superpowers/specs/2026-09-09-glossary-action-feedback-design.md
+docs/superpowers/specs/2026-09-09-jlpt-context-glossary-design.md
+docs/vocabulary-audit-2026-09-12.md
+docs/works-artwork.md
+docs/works-verification.md
+open-wagahai-reader.command
+library-side-story.html
+scripts/game1_loaded.json
+scripts/game1_mdt.py
+scripts/game1_parts.json
+scripts/game1_parts.py
+scripts/game2_loaded.json
+scripts/game2_parts.json
+scripts/game2_parts.py
+scripts/game2_scenes.json
+scripts/game2_script.py
+scripts/game2_speakers.json
+scripts/game2_speakers.py
+scripts/game3_loaded.json
+scripts/game3_parts.json
+scripts/game3_parts.py
+scripts/game3_scenes.json
+scripts/game3_script.py
+scripts/game3_speakers.json
+scripts/apply_context_reviews.py
+scripts/audit_split_spans.py
+scripts/build_game1_part.py
+scripts/build_game2_part.py
+scripts/build_game3_part.py
+scripts/build_context_queue.py
+scripts/build_jlpt_overlay.py
+scripts/build_jlpt_reader.py
+scripts/build_jmdict_subset.py
+scripts/build_game4_part.py
+scripts/build_wagahai.py
+scripts/character_names.json
+scripts/check-added-disclaimers.mjs
+scripts/disclaimer-allowlist.json
+scripts/extract_jlpt_apkg.py
+scripts/game_library.py
+scripts/game_paths.py
+scripts/game_reader.py
+scripts/glossary_worldview_ko.json
+scripts/local_game_paths.json.example
+scripts/game4_loaded.json
+scripts/game4_parts.json
+scripts/game4_parts.py
+scripts/game4_set_part.py
+scripts/game4_speaker_colors.json
+scripts/migrate_prologue_glossary.py
+scripts/naninovel.py
+scripts/reader_sources.json
+scripts/reader_work.py
+scripts/refresh_vocabulary.py
+scripts/review_context_queue.py
+scripts/library_tts_cast.json
+scripts/stage_pages.py
+scripts/tts_cast.py
+scripts/validate_glossary_data.py
+scripts/works.json
+tests/fixtures/jmdict-split-audit.xml
+tests/fixtures/naninovel-sample.nani
+tests/test_game1_mdt.py
+tests/test_game1_parts.py
+tests/test_game2_parts.py
+tests/test_game2_script.py
+tests/test_game2_speakers.py
+tests/test_game3_parts.py
+tests/test_game3_reader_order.py
+tests/test_game3_remaster_inserts.py
+tests/test_game3_script.py
+tests/test_game3_speakers.py
+tests/test_game3_text_corrections.py
+tests/test_added_disclaimer_check.py
+tests/test_audit_split_spans.py
+tests/test_build_jlpt_overlay.py
+tests/test_build_game4_part.py
+tests/test_build_readers.py
+tests/test_build_wagahai.py
+tests/test_extract_jlpt_apkg.py
+tests/test_game_library.py
+tests/test_game_reader.py
+tests/test_glossary_coverage.py
+tests/test_game4_library.py
+tests/test_naninovel.py
+tests/test_no_disclaimer_guard.py
+tests/test_reader_work.py
+tests/test_stage_pages.py
+tests/test_tts_cast.py
+tests/test_vocabulary_cleanup.py
+tests/test_works_hub.py
+worker.test.mjs
+works.html
