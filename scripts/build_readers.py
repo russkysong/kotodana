@@ -770,6 +770,11 @@ LIBRARY_SCRIPT = """<script>
           setGroupOpen(group, group.classList.contains('is-collapsed'));
         });
       });
+      document.querySelector('.reader-stage').addEventListener('click', () => {
+        if (window.innerWidth > 760 || body.classList.contains('sidebar-closed')) return;
+        body.classList.add('sidebar-closed');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
       toggle.addEventListener('click', () => {
         const closed = body.classList.toggle('sidebar-closed');
         toggle.setAttribute('aria-expanded', String(!closed));

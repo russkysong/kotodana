@@ -402,12 +402,62 @@
       #storage-warning { color: #ffc7b5; background: #4b271f; }
     }
     @media (max-width: 700px) {
-      .reader-header { align-items: flex-start; }
-      .brand span, .source-link { display: none; }
-      main { padding-inline: 1rem; }
-      #novel-body { font-size: calc(1.32rem * var(--reading-scale)); }
+      /* mobile-v2 */ /* mobile-v2.1 */
+      .reader-header {
+        gap: .5rem;
+        min-height: 3.4rem;
+        padding: max(.5rem, env(safe-area-inset-top)) .6rem .5rem;
+      }
+      .brand, .source-link { display: none; }
+      html.has-parent-toggle .toc-link { display: none; }
+      html.has-parent-toggle .reader-header { padding-left: 3.4rem; }
+      .brand-row { flex: 0 0 auto; }
+      .header-actions {
+        flex: 1 1 auto;
+        min-width: 0;
+        justify-content: flex-start;
+        gap: .2rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .header-actions::-webkit-scrollbar { display: none; }
+      .header-actions > :first-child { margin-left: auto; }
+      .toc-link, .header-actions button {
+        flex: 0 0 auto;
+        min-height: 2.3rem;
+        padding: .4rem .6rem;
+        font-size: .78rem;
+        white-space: nowrap;
+      }
+      .tts-controls { gap: .2rem; }
+      .tts-controls button { min-width: 2.2rem; padding-inline: .45rem; }
+      .reader-settings { position: static; }
+      .settings-panel { top: calc(100% + .35rem); right: .75rem; max-width: calc(100vw - 1.5rem); }
+      main { padding: 1.75rem 1rem 6rem; }
+      h1 { margin-bottom: 2rem; font-size: 1.4rem; }
+      #novel-body { font-size: calc(1.25rem * var(--reading-scale)); }
       .novel.wagahai #novel-body { font-size: calc(1.12rem * var(--reading-scale)); }
-      .glossary-card { inset: auto 1rem 1rem 1rem !important; width: auto; }
+      .glossary-card {
+        inset: auto .75rem max(.75rem, env(safe-area-inset-bottom)) .75rem !important;
+        width: auto;
+        max-height: min(60vh, 26rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+      .glossary-actions button, .glossary-actions a { min-height: 2.75rem; }
+      #close-glossary { min-width: 2.75rem; min-height: 2.75rem; font-size: 1.25rem; }
+      dialog { width: calc(100vw - 1.5rem); max-height: 85dvh; }
+    }
+    @media (max-width: 374px) {
+      /* mobile-v2.2 */
+      .reader-header { padding-right: .45rem; }
+      html.has-parent-toggle .reader-header { padding-left: 3.2rem; }
+      .header-actions { gap: .15rem; }
+      .tts-controls { gap: .15rem; }
+      .tts-controls button { min-width: 2rem; padding-inline: .35rem; }
+      .toc-link, .header-actions button { padding-inline: .5rem; }
+      #open-references { font-size: 0; }
+      #open-references::before { content: "고유명사"; font-size: .78rem; }
     }
   </style>
 </head>
@@ -652,7 +702,20 @@
         const top = below + cardRect.height < window.innerHeight ? below : Math.max(16, rect.top - cardRect.height - 12);
         glossary.style.left = `${left}px`;
         glossary.style.top = `${top}px`;
+        if (window.matchMedia('(max-width: 700px)').matches) {
+          const covered = rect.bottom + 12 - glossary.getBoundingClientRect().top;
+          if (covered > 0) window.scrollBy({ top: covered, behavior: 'smooth' });
+        }
       };
+
+      let lastPointerType = 'mouse';
+      document.addEventListener('pointerdown', (event) => { lastPointerType = event.pointerType || 'mouse'; }, true);
+      try {
+        const parentToggle = window.parent !== window && window.parent.document.getElementById('library-toggle');
+        if (parentToggle && window.parent.getComputedStyle(parentToggle).position === 'fixed') {
+          document.documentElement.classList.add('has-parent-toggle');
+        }
+      } catch (error) {}
 
       const revealFurigana = word => {
         if (!word.classList.contains('is-known')) word.classList.add('is-reading-visible');
@@ -661,7 +724,7 @@
       const hideFurigana = word => {
         if (
           word !== activeWord
-          && !word.matches(':hover')
+          && (lastPointerType !== 'mouse' || !word.matches(':hover'))
           && document.activeElement !== word
         ) {
           word.classList.remove('is-reading-visible');
@@ -1472,10 +1535,12 @@
 
       const studyWordFrom = (target) => target && target.closest && target.closest('.study-word, .reference-word');
       readingArea.addEventListener('pointerover', (event) => {
+        if (event.pointerType !== 'mouse') return;
         const word = studyWordFrom(event.target);
         if (word) revealFurigana(word);
       });
       readingArea.addEventListener('pointerout', (event) => {
+        if (event.pointerType !== 'mouse') return;
         const word = studyWordFrom(event.target);
         if (!word) return;
         const next = event.relatedTarget;
@@ -1567,6 +1632,7 @@
         });
         document.getElementById('novel-body').addEventListener('click', (event) => {
           if (event.target.closest('.study-word, .reference-word')) return;
+          if (!glossary.hidden) return;
           const block = event.target.closest('#novel-body .tts-sentence, #novel-body > p:not(.blank), #novel-body > figure.vn-line');
           if (!block) return;
           const index = speakableBlocks().indexOf(block);
