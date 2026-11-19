@@ -72,6 +72,10 @@ class WordTapDictionaryContract:
         with self.subTest(page=name, check="furigana does not stick after a touch"):
             self.assertIn("(lastPointerType !== 'mouse' || !word.matches(':hover'))", html)
 
+        if 'class="toc-link"' in html:
+            with self.subTest(page=name, check="目次 opens the library drawer instead of reloading"):
+                self.assertIn("const tocLink = document.querySelector('.toc-link');", html)
+
         with self.subTest(page=name, check="phone layout shows the card as a bottom sheet"):
             self.assertIn("/* mobile-v2 */", html)
             self.assertRegex(html, r"\.glossary-card \{\n\s*inset: auto \.75rem")
