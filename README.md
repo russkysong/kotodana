@@ -1,5 +1,14 @@
 # rezero
 
+### For AI agents
+
+| Read first | Ignore unless asked |
+| --- | --- |
+| `README.md` | `tests/ unless changing reader behavior` |
+| `scripts/` | `examples/` |
+| `aozora/` |  |
+| `assets/` |  |
+
 A Japanese study reader you run on your own computer. You give it a chapter of
 Japanese text; it builds a reader page with furigana, tap-for-meaning word cards
 (Korean glosses), a word notebook, and read-aloud.
