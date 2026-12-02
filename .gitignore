@@ -206,3 +206,6 @@ works.html
 # Agent instructions are private; never publish them.
 AGENTS.md
 CLAUDE.md
+
+# Recorded read-aloud clips are large; they are deployed from disk, not tracked.
+/site/audio/
