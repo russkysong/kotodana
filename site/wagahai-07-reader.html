@@ -463,10 +463,6 @@
     </div>
     <div class="header-actions">
       <!-- reader-toolbar -->
-      <div class="tts-controls" aria-label="読み上げ">
-        <button id="tts-play" type="button" aria-label="読み上げ開始">▶</button>
-        <button id="tts-stop" type="button" aria-label="読み上げ停止">■</button>
-      </div>
       <div class="reader-settings">
         <button id="open-settings" type="button" aria-expanded="false" aria-controls="reader-settings-panel">設定</button>
         <div id="reader-settings-panel" class="settings-panel" hidden>
@@ -476,15 +472,6 @@
               <button id="font-smaller" type="button" aria-label="文字サイズを小さく">A−</button>
               <span id="font-scale" aria-live="polite">100%</span>
               <button id="font-larger" type="button" aria-label="文字サイズを大きく">A＋</button>
-            </div>
-          </div>
-          <div class="settings-row tts-settings">
-            <span class="settings-label">読み上げ</span>
-            <div class="tts-rate-controls" aria-label="読み上げ速度">
-              <button id="tts-slower" type="button" aria-label="読み上げを遅く">遅</button>
-              <span id="tts-rate" aria-live="polite">100%</span>
-              <button id="tts-faster" type="button" aria-label="読み上げを速く">速</button>
-              <span id="tts-engine" aria-live="polite">標準</span>
             </div>
           </div>
         </div>
@@ -634,7 +621,7 @@
       const TTS_SPEAKER_MALE = 13;
       const TTS_SPEAKER_FEMALE = 8;
       const TTS_SPEAKER_YOUNG_MALE = 11;
-      const TTS_ENABLED = true;
+      const TTS_ENABLED = false;
       const TTS_SINGLE_SPEAKER = true;
       const TTS_CAST = null;
       const TTS_CLIP_VERSION = 'cast-v2';

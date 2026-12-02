@@ -1,0 +1,50 @@
+"""The public Kotodana site: public-domain books only, and no read-aloud.
+
+Voice stays on the offline (local) copy. The online site gets voice only if a
+voice good enough to ship exists; the browser's built-in voice is not.
+"""
+import unittest
+from pathlib import Path
+
+SITE = Path(__file__).resolve().parents[1] / "site"
+PRIVATE_MARKERS = ("Ｒｅ：ゼロ", "スバル", "エミリア", "逆転", "魔女裁判", "rezero-reader", "works.html")
+
+
+def site_pages() -> list[Path]:
+    return sorted(SITE.glob("*.html")) if SITE.is_dir() else []
+
+
+class PublicSiteTests(unittest.TestCase):
+    def setUp(self):
+        if not site_pages():
+            self.skipTest("no site/ pages")
+
+    def test_no_read_aloud_online(self):
+        for path in site_pages():
+            html = path.read_text(encoding="utf-8")
+            with self.subTest(page=path.name):
+                self.assertNotIn("const TTS_ENABLED = true;", html)
+                self.assertNotIn('id="tts-play"', html)
+                self.assertNotIn('class="settings-row tts-settings"', html)
+
+    def test_no_private_works(self):
+        for path in site_pages():
+            html = path.read_text(encoding="utf-8")
+            with self.subTest(page=path.name):
+                self.assertEqual([m for m in PRIVATE_MARKERS if m in html], [])
+
+    def test_shelf_links_resolve(self):
+        import re
+        for path in site_pages():
+            html = path.read_text(encoding="utf-8")
+            for href in re.findall(r'(?:href|src)="([^"#:]+\.(?:html|txt|svg))"', html):
+                with self.subTest(page=path.name, href=href):
+                    self.assertTrue((SITE / href.lstrip("/")).is_file())
+
+    def test_404_page_exists(self):
+        # Without it, Pages serves the shelf for unknown paths with status 200.
+        self.assertTrue((SITE / "404.html").is_file())
+
+
+if __name__ == "__main__":
+    unittest.main()
