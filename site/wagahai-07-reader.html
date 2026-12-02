@@ -87,6 +87,13 @@
       gap: .55rem;
     }
     .settings-label { color: var(--muted); font-size: .75rem; }
+    .furigana-levels { display: inline-flex; align-items: center; gap: .22rem; }
+    .furigana-levels button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+    /* furigana-level: always show readings on words at the chosen level and harder.
+       Words without a JLPT level count as hard. Tapping still opens every card. */
+    html[data-furigana="tough"] :is(.study-word, .reference-word):not([data-jlpt="N5"], [data-jlpt="N4"], [data-jlpt="N3"]) rt,
+    html[data-furigana="medium"] :is(.study-word, .reference-word):not([data-jlpt="N5"], [data-jlpt="N4"]) rt,
+    html[data-furigana="okay"] :is(.study-word, .reference-word):not([data-jlpt="N5"]) rt { opacity: 1; }
     .tts-settings[hidden] { display: none; }
     #tts-rate { min-width: 3.1rem; color: var(--muted); font-size: .75rem; text-align: center; }
     #tts-engine { min-width: 3.4rem; color: var(--muted); font-size: .72rem; text-align: center; }
@@ -484,6 +491,14 @@
               <button id="font-smaller" type="button" aria-label="Smaller text">A−</button>
               <span id="font-scale" aria-live="polite">100%</span>
               <button id="font-larger" type="button" aria-label="Larger text">A＋</button>
+            </div>
+          </div>
+          <div class="settings-row furigana-settings">
+            <span class="settings-label">Furigana</span>
+            <div class="furigana-levels" role="group" aria-label="Furigana">
+              <button type="button" data-furigana="tough" aria-pressed="false" title="N1–N2 words only">Tough</button>
+              <button type="button" data-furigana="medium" aria-pressed="false" title="N3 and harder">Medium</button>
+              <button type="button" data-furigana="okay" aria-pressed="false" title="N4 and harder">Okay</button>
             </div>
           </div>
         </div>
@@ -1065,6 +1080,22 @@
       let readingScale = 1;
       try { readingScale = Number(localStorage.getItem(SCALE_KEY)) || 1; } catch (error) { storageAvailable = false; }
       readingScale = setReadingScale(readingScale);
+
+      // Furigana level: Tough shows readings on N1/N2 (and unlevelled) words,
+      // Medium adds N3, Okay adds N4. Other words show theirs when tapped.
+      const FURIGANA_KEY = 'study-furigana-level-v1';
+      const FURIGANA_LEVELS = ['tough', 'medium', 'okay'];
+      const furiganaButtons = [...document.querySelectorAll('.furigana-levels [data-furigana]')];
+      const setFuriganaLevel = (level) => {
+        const chosen = FURIGANA_LEVELS.includes(level) ? level : 'medium';
+        document.documentElement.dataset.furigana = chosen;
+        furiganaButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.furigana === chosen)));
+        try { localStorage.setItem(FURIGANA_KEY, chosen); } catch (error) { storageAvailable = false; }
+      };
+      let furiganaLevel = 'medium';
+      try { furiganaLevel = localStorage.getItem(FURIGANA_KEY) || 'medium'; } catch (error) { storageAvailable = false; }
+      setFuriganaLevel(furiganaLevel);
+      furiganaButtons.forEach((button) => button.addEventListener('click', () => setFuriganaLevel(button.dataset.furigana)));
 
       const ttsControls = document.querySelector('.tts-controls');
       const ttsPlayButton = document.getElementById('tts-play');
