@@ -280,6 +280,15 @@ def extract_chapter(path: Path) -> Chapter:
     )
 
 
+def literal_hanja_reading(word: str) -> str:
+    """Korean reading of the word's kanji (土産 → 토산), or "" without the table."""
+    try:
+        from hanja_ko import hanja_reading
+        return hanja_reading(word)
+    except (ImportError, FileNotFoundError):
+        return ""
+
+
 def study_word_html(span: LearningSpan, entry: GlossaryEntry, category: str = "study") -> str:
     attributes = {
         "class": "study-word" if category == "study" else (
@@ -303,6 +312,8 @@ def study_word_html(span: LearningSpan, entry: GlossaryEntry, category: str = "s
     }
     if entry.jlpt_level:
         attributes["data-jlpt"] = entry.jlpt_level
+    if hanja := literal_hanja_reading(entry.lemma):
+        attributes["data-hanja-ko"] = hanja
     serialized = " ".join(
         f'{name}="{html.escape(value, quote=True)}"'
         for name, value in attributes.items()
