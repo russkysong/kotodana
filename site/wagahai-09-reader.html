@@ -826,6 +826,9 @@
       const TTS_SINGLE_SPEAKER = true;
       const TTS_CAST = null;
       const TTS_CLIP_VERSION = 'cast-v2';
+      // Online copies set this to a folder of pre-recorded clips (<sentence id>.m4a).
+      // Then ▶ plays those files and never contacts a voice engine on the visitor's computer.
+      const TTS_STATIC_AUDIO = null;
       const TTS_PREFETCH_AHEAD = 3;
       const STATUS_LABELS = {
         'verified': 'Glossary',
@@ -1525,10 +1528,10 @@
         const settings = document.querySelector('.reader-settings');
         if (settings) settings.classList.toggle('is-neural', Boolean(engine));
         if (!ttsEngineLabel) return;
-        ttsEngineLabel.textContent = engine ? 'VOICEVOX' : '未接続';
+        ttsEngineLabel.textContent = engine ? 'VOICEVOX' : 'Off';
         ttsEngineLabel.title = engine
-          ? `VOICEVOX (${engine})`
-          : 'VOICEVOXを起動し、http://127.0.0.1:18768 のローカルリーダーを開いてください';
+          ? 'VOICEVOX:青山龍星'
+          : 'Read-aloud is off for this chapter.';
       };
       const synthesizeNeural = async (text, speaker) => {
         const queryResponse = await fetch(
@@ -1553,6 +1556,11 @@
         return synthesisResponse.blob();
       };
       const clipForBlock = async (block, text) => {
+        if (ttsEngine === 'static') {
+          const response = await fetch(`${TTS_STATIC_AUDIO}${block.id}.m4a`);
+          if (!response.ok) throw new Error('recorded clip missing');
+          return response.blob();
+        }
         const speaker = speakerForBlock(block, text);
         const key = await ttsClipKey(speaker, ttsRate, text);
         let blob = await loadCachedClip(key);
@@ -1608,6 +1616,10 @@
         }
         const url = URL.createObjectURL(blob);
         const audio = new Audio(url);
+        if (ttsEngine === 'static') {
+          audio.preservesPitch = true;
+          audio.playbackRate = ttsRate;
+        }
         ttsAudio = audio;
         let settled = false;
         const finish = (error) => {
@@ -1667,7 +1679,7 @@
       const updateTtsButtons = () => {
         if (!ttsPlayButton) return;
         ttsPlayButton.textContent = ttsPlaying ? '⏸' : '▶';
-        ttsPlayButton.setAttribute('aria-label', ttsPlaying ? '読み上げ一時停止' : '読み上げ開始');
+        ttsPlayButton.setAttribute('aria-label', ttsPlaying ? 'Pause' : 'Play');
       };
       const stopTtsKeepAlive = () => {
         if (!ttsKeepAlive) return;
@@ -1762,6 +1774,7 @@
         ttsIndex = fromIndex;
         ttsPlaying = true;
         updateTtsButtons();
+        if (!ttsEngine && TTS_STATIC_AUDIO) setTtsEngineStatus('static');
         if (!ttsEngine) {
           const engine = await probeTtsEngine();
           await resolveTtsSpeakers(engine);
@@ -1781,7 +1794,8 @@
         document.querySelector('.tts-settings')?.remove();
       } else {
         setTtsRate(ttsRate);
-        probeTtsEngine().then(async (engine) => {
+        if (TTS_STATIC_AUDIO) setTtsEngineStatus('static');
+        else probeTtsEngine().then(async (engine) => {
           await resolveTtsSpeakers(engine);
           setTtsEngineStatus(engine);
         });
