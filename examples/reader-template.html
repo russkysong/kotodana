@@ -87,6 +87,13 @@
       gap: .55rem;
     }
     .settings-label { color: var(--muted); font-size: .75rem; }
+    .furigana-levels { display: inline-flex; align-items: center; gap: .22rem; }
+    .furigana-levels button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+    /* furigana-level: always show readings on words at the chosen level and harder.
+       Words without a JLPT level count as hard. Tapping still opens every card. */
+    html[data-furigana="tough"] :is(.study-word, .reference-word):not([data-jlpt="N5"], [data-jlpt="N4"], [data-jlpt="N3"]) rt,
+    html[data-furigana="medium"] :is(.study-word, .reference-word):not([data-jlpt="N5"], [data-jlpt="N4"]) rt,
+    html[data-furigana="okay"] :is(.study-word, .reference-word):not([data-jlpt="N5"]) rt { opacity: 1; }
     .tts-settings[hidden] { display: none; }
     #tts-rate { min-width: 3.1rem; color: var(--muted); font-size: .75rem; text-align: center; }
     #tts-engine { min-width: 3.4rem; color: var(--muted); font-size: .72rem; text-align: center; }
@@ -487,6 +494,14 @@
               <button id="font-larger" type="button" aria-label="文字サイズを大きく">A＋</button>
             </div>
           </div>
+          <div class="settings-row furigana-settings">
+            <span class="settings-label">ふりがな</span>
+            <div class="furigana-levels" role="group" aria-label="ふりがな">
+              <button type="button" data-furigana="tough" aria-pressed="false" title="N1・N2の語だけ">難</button>
+              <button type="button" data-furigana="medium" aria-pressed="false" title="N3以上の語">中</button>
+              <button type="button" data-furigana="okay" aria-pressed="false" title="N4以上の語">易</button>
+            </div>
+          </div>
           <div class="settings-row tts-settings">
             <span class="settings-label">読み上げ</span>
             <div class="tts-rate-controls" aria-label="読み上げ速度">
@@ -586,6 +601,9 @@
       const TTS_SINGLE_SPEAKER = false;
       const TTS_CAST = {"narration":"narrator","fallbacks":{},"characters":{}};
       const TTS_CLIP_VERSION = 'cast-v2';
+      // Online copies set this to a folder of pre-recorded clips (<sentence id>.m4a).
+      // Then ▶ plays those files and never contacts a voice engine on the visitor's computer.
+      const TTS_STATIC_AUDIO = null;
       const TTS_PREFETCH_AHEAD = 3;
       const STATUS_LABELS = {
         'verified': '검증됨',
@@ -741,7 +759,10 @@
         const meanings = meaningsFor(word);
         document.getElementById('glossary-word').textContent = word.dataset.word;
         document.getElementById('glossary-reading').textContent = word.dataset.reading;
-        document.getElementById('glossary-lemma').textContent = word.dataset.lemma;
+        // Literal Korean reading of the kanji (土産 → 토산), next to the dictionary form.
+        document.getElementById('glossary-lemma').textContent = word.dataset.hanjaKo
+          ? `${word.dataset.lemma} · ${word.dataset.hanjaKo}`
+          : word.dataset.lemma;
         document.getElementById('glossary-status').textContent = word.dataset.jlpt
           ? `${STATUS_LABELS[word.dataset.status]} · ${word.dataset.jlpt}`
           : STATUS_LABELS[word.dataset.status];
@@ -1011,6 +1032,22 @@
       let readingScale = 1;
       try { readingScale = Number(localStorage.getItem(SCALE_KEY)) || 1; } catch (error) { storageAvailable = false; }
       readingScale = setReadingScale(readingScale);
+
+      // Furigana level: Tough shows readings on N1/N2 (and unlevelled) words,
+      // Medium adds N3, Okay adds N4. Other words show theirs when tapped.
+      const FURIGANA_KEY = 'study-furigana-level-v1';
+      const FURIGANA_LEVELS = ['tough', 'medium', 'okay'];
+      const furiganaButtons = [...document.querySelectorAll('.furigana-levels [data-furigana]')];
+      const setFuriganaLevel = (level) => {
+        const chosen = FURIGANA_LEVELS.includes(level) ? level : 'medium';
+        document.documentElement.dataset.furigana = chosen;
+        furiganaButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.furigana === chosen)));
+        try { localStorage.setItem(FURIGANA_KEY, chosen); } catch (error) { storageAvailable = false; }
+      };
+      let furiganaLevel = 'medium';
+      try { furiganaLevel = localStorage.getItem(FURIGANA_KEY) || 'medium'; } catch (error) { storageAvailable = false; }
+      setFuriganaLevel(furiganaLevel);
+      furiganaButtons.forEach((button) => button.addEventListener('click', () => setFuriganaLevel(button.dataset.furigana)));
 
       const ttsControls = document.querySelector('.tts-controls');
       const ttsPlayButton = document.getElementById('tts-play');
@@ -1294,6 +1331,11 @@
         return synthesisResponse.blob();
       };
       const clipForBlock = async (block, text) => {
+        if (ttsEngine === 'static') {
+          const response = await fetch(`${TTS_STATIC_AUDIO}${block.id}.m4a`);
+          if (!response.ok) throw new Error('recorded clip missing');
+          return response.blob();
+        }
         const speaker = speakerForBlock(block, text);
         const key = await ttsClipKey(speaker, ttsRate, text);
         let blob = await loadCachedClip(key);
@@ -1349,6 +1391,10 @@
         }
         const url = URL.createObjectURL(blob);
         const audio = new Audio(url);
+        if (ttsEngine === 'static') {
+          audio.preservesPitch = true;
+          audio.playbackRate = ttsRate;
+        }
         ttsAudio = audio;
         let settled = false;
         const finish = (error) => {
@@ -1503,6 +1549,7 @@
         ttsIndex = fromIndex;
         ttsPlaying = true;
         updateTtsButtons();
+        if (!ttsEngine && TTS_STATIC_AUDIO) setTtsEngineStatus('static');
         if (!ttsEngine) {
           const engine = await probeTtsEngine();
           await resolveTtsSpeakers(engine);
@@ -1522,7 +1569,8 @@
         document.querySelector('.tts-settings')?.remove();
       } else {
         setTtsRate(ttsRate);
-        probeTtsEngine().then(async (engine) => {
+        if (TTS_STATIC_AUDIO) setTtsEngineStatus('static');
+        else probeTtsEngine().then(async (engine) => {
           await resolveTtsSpeakers(engine);
           setTtsEngineStatus(engine);
         });

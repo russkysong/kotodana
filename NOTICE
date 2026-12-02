@@ -1,6 +1,13 @@
-rezero
+Kotodana
 Copyright (c) 2026 russkysong
 
 The Apache License, Version 2.0 (see LICENSE) covers the reader code in this
 repository. You supply your own chapter text. That text is not covered by
 this license and remains subject to its rights holders' terms.
+
+scripts/hanja_ko.json (Korean readings of kanji) is built by
+scripts/build_hanja_ko.py from:
+- Unihan, Unicode Character Database (Unicode License v3),
+  https://www.unicode.org/charts/unihan.html
+- KANJIDIC2, Electronic Dictionary Research and Development Group
+  (CC BY-SA 4.0), https://www.edrdg.org/wiki/index.php/KANJIDIC_Project
