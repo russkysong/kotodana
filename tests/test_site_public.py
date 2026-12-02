@@ -57,6 +57,23 @@ class PublicSiteTests(unittest.TestCase):
                 if 'id="glossary-source"' in html:
                     self.assertIn("#glossary-source { display: none !important; }", html)
 
+    def test_menus_are_english(self):
+        # English menus; Korean only for meanings, Japanese only for the book.
+        import re
+        hangul = re.compile(r"[\uac00-\ud7a3]")
+        for path in site_pages():
+            html = path.read_text(encoding="utf-8")
+            chrome = re.sub(r'<article id="reading-area".*?</article>', "", html, flags=re.S)
+            chrome = re.sub(r"<script>.*?</script>", "", chrome, flags=re.S)
+            # The word notebook is hidden online, so its Korean labels do not show.
+            chrome = re.sub(r'<dialog id="notebook".*?</dialog>', "", chrome, flags=re.S)
+            chrome = re.sub(r'<div class="glossary-actions">.*?</div>', "", chrome, flags=re.S)
+            labels = re.findall(r">([^<>]+)<", chrome) + re.findall(r'aria-label="([^"]+)"', chrome)
+            with self.subTest(page=path.name):
+                self.assertEqual([s for s in labels if hangul.search(s)], [])
+            for pos in set(re.findall(r'data-pos="([^"]*)"', html)):
+                self.assertFalse(hangul.search(pos), pos)
+
     def test_404_page_exists(self):
         # Without it, Pages serves the shelf for unknown paths with status 200.
         self.assertTrue((SITE / "404.html").is_file())
