@@ -202,3 +202,7 @@ works.html
 
 # Public Kotodana site headers.
 !/site/_headers
+
+# Agent instructions are private; never publish them.
+AGENTS.md
+CLAUDE.md
