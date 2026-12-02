@@ -29,13 +29,15 @@ def handler_body(html: str, target: str, event: str) -> str:
 
 
 def built_reader_pages() -> list[Path]:
-    output = ROOT / "output"
-    if not output.is_dir():
-        return []
-    return [
-        path for path in sorted(output.glob("*.html"))
-        if 'id="glossary-card"' in path.read_text(encoding="utf-8")
-    ]
+    """Reader pages in output/ (local builds) and site/ (the public Kotodana site)."""
+    pages = []
+    for directory in (ROOT / "output", ROOT / "site"):
+        if directory.is_dir():
+            pages += [
+                path for path in sorted(directory.glob("*.html"))
+                if 'id="glossary-card"' in path.read_text(encoding="utf-8")
+            ]
+    return pages
 
 
 class WordTapDictionaryContract:

@@ -1,4 +1,4 @@
-# rezero
+# Kotodana（ことだな）
 
 ### For AI agents
 
@@ -17,6 +17,16 @@ The repository has no story text. You supply your own.
 
 License: Apache-2.0 for the code (see LICENSE and NOTICE).
 
+## The Kotodana site
+
+`site/` is the public Kotodana bookshelf: public-domain books (from Aozora
+Bunko) built with this reader, with no login. It is a plain static site; serve
+the folder as it is (for example on Cloudflare Pages with `site` as the output
+directory). Today it has 吾輩は猫である (夏目漱石).
+
+`site/index.html` is the shelf page. Book pages are built elsewhere and copied
+in; only public-domain works go here.
+
 ## How to use it on your computer
 
 ### 1. Install
@@ -24,8 +34,8 @@ License: Apache-2.0 for the code (see LICENSE and NOTICE).
 You need Python 3.12 or newer and git.
 
 ```sh
-git clone https://codeberg.org/russkysong/rezero.git
-cd rezero
+git clone https://codeberg.org/russkysong/kotodana.git
+cd kotodana
 python3 -m venv .venv
 . .venv/bin/activate
 pip install -r requirements.txt

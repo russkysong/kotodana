@@ -199,3 +199,6 @@ tests/test_vocabulary_cleanup.py
 tests/test_works_hub.py
 worker.test.mjs
 works.html
+
+# Public Kotodana site headers.
+!/site/_headers

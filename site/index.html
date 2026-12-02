@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ことだな：青空文庫の名作を、ふりがなと単語カードつきで読む日本語リーダー。">
+  <meta name="theme-color" content="#F5F2EB">
+  <title>ことだな</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f2eb;
+      --ink: #242923;
+      --muted: #62665b;
+      --olive: #59634b;
+      --line: #d3d2c7;
+      --wash: #ebe9df;
+      --cover: #fbf8f0;
+      --serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif CJK JP", serif;
+      --sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      --ease: cubic-bezier(.16, 1, .3, 1);
+      --cover-shadow: 0 9px 18px rgb(36 41 35 / 13%);
+    }
+    * { box-sizing: border-box; }
+    html { scrollbar-color: #969b89 var(--paper); }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); font-size: 1rem; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    ::selection { color: var(--paper); background: var(--olive); }
+    a { color: inherit; text-underline-offset: .25em; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--olive); outline-offset: 6px; }
+    svg { display: block; flex-shrink: 0; }
+    h1, h2, h3, p { margin: 0; }
+    .wrap { width: min(72.5rem, calc(100% - 5rem)); margin-inline: auto; }
+    .skip-link { position: absolute; top: .5rem; left: 1rem; z-index: 2; padding: .7rem 1rem; background: var(--ink); color: var(--paper); transform: translateY(-180%); }
+    .skip-link:focus { transform: translateY(0); }
+    .masthead { display: flex; align-items: center; min-height: 6rem; border-bottom: 1px solid var(--line); }
+    .identity { display: flex; align-items: center; gap: .7rem; color: var(--olive); font-size: .8rem; font-weight: 600; letter-spacing: .1em; }
+    .identity svg { width: 1.55rem; height: 1.55rem; }
+    .identity small { color: var(--muted); font-size: .7rem; font-weight: 400; letter-spacing: .08em; }
+    .intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; padding: 3.2rem 0 3.15rem; }
+    h1 { font-family: var(--serif); font-size: clamp(3rem, 6vw, 4.5rem); font-weight: 500; line-height: 1.18; letter-spacing: .07em; }
+    .intro p { padding-bottom: .35rem; color: var(--muted); font-size: .9rem; letter-spacing: .06em; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--ink); padding: 1.1rem 0 1.5rem; }
+    .section-head h2 { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; letter-spacing: .1em; }
+    .section-head p { color: var(--muted); font-size: .75rem; letter-spacing: .05em; }
+    .novel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; }
+    .work { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1fr); align-items: stretch; gap: 1.75rem; min-width: 0; text-decoration: none; }
+    .art { display: flex; align-items: center; justify-content: center; height: 20rem; padding: 1.8rem; background: var(--wash); min-width: 0; }
+    .art--wagahai { background: #ece6d5; }
+    /* Typeset cover: the title in vertical type, so no publisher artwork is needed. */
+    .cover { display: flex; flex-direction: row-reverse; justify-content: space-between; gap: .6rem; height: 16.4rem; aspect-ratio: 422 / 600; padding: 1.4rem 1.1rem; background: var(--cover); border: 1px solid #d9d2bf; box-shadow: var(--cover-shadow); font-family: var(--serif); transition: transform 260ms var(--ease), box-shadow 260ms var(--ease); }
+    .cover-title, .cover-author { writing-mode: vertical-rl; white-space: nowrap; }
+    .cover-title { font-size: 1.45rem; font-weight: 600; letter-spacing: .22em; }
+    .cover-author { align-self: flex-end; color: var(--muted); font-size: .8rem; letter-spacing: .3em; }
+    .work-copy { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding-block: 1.2rem .9rem; }
+    .work h3 { font-family: var(--serif); font-weight: 600; font-size: 1.4rem; line-height: 1.65; letter-spacing: .015em; overflow-wrap: anywhere; text-wrap: pretty; }
+    .byline { margin-top: .85rem; color: var(--muted); font-size: .75rem; }
+    .description { margin-top: 1.35rem; color: var(--muted); font-size: .8rem; line-height: 1.9; text-wrap: pretty; max-width: 38ch; }
+    .open-work { display: inline-flex; gap: 1.2rem; align-items: center; min-height: 44px; margin-top: auto; padding-top: 1.5rem; color: var(--olive); font-size: .75rem; font-weight: 600; }
+    .arrow { width: 1.2rem; height: 1.2rem; transition: transform 220ms var(--ease); }
+    .work:active .arrow { transform: translateX(2px); }
+    .footer { display: flex; align-items: flex-start; justify-content: space-between; gap: 2rem; margin-top: 4.5rem; padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .75rem; }
+    .footer > p { padding-block: .7rem; }
+    .credits { max-width: 38rem; }
+    .credits summary { min-height: 44px; padding-block: .65rem; cursor: pointer; text-align: right; }
+    .credits-content { padding-top: 1rem; }
+    .credits-content ul { margin: .75rem 0; padding-left: 1.1rem; }
+    .credits-content li { margin-block: .6rem; }
+    .credits-content a { text-decoration-thickness: 1px; }
+    @media (hover: hover) {
+      .work:hover .cover { transform: translateY(-4px); box-shadow: 0 13px 22px rgb(36 41 35 / 17%); }
+      .work:hover .arrow { transform: translateX(5px); }
+      .work:hover h3 { color: var(--olive); }
+    }
+    @media (max-width: 1050px) {
+      .novel-grid { gap: 1.5rem; }
+      .work { gap: 1.2rem; }
+      .art { padding: 1.25rem; height: 18.5rem; }
+      .cover { height: 15rem; }
+      .work h3 { font-size: 1.2rem; }
+    }
+    @media (max-width: 800px) {
+      .wrap { width: calc(100% - 3rem); }
+      .intro { padding-block: 2.7rem; }
+      .novel-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+      .work { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 2rem; }
+      .art { height: 17.5rem; }
+      .cover { height: 15rem; }
+      .work h3 { font-size: 1.6rem; }
+      .work-copy { padding-block: 1.4rem; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: calc(100% - 2.5rem); }
+      .masthead { min-height: 4.8rem; }
+      .identity { gap: .5rem; font-size: .75rem; letter-spacing: .05em; }
+      .identity svg { width: 1.3rem; height: 1.3rem; }
+      .intro { display: block; padding: 2.2rem 0 2rem; }
+      h1 { font-size: 3.25rem; }
+      .intro p { margin-top: 1rem; font-size: .8rem; }
+      .section-head { padding: .9rem 0 1.2rem; }
+      .section-head h2 { font-size: 1.2rem; }
+      .section-head p { font-size: .75rem; }
+      .work { grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.2rem; }
+      .art { height: 11.5rem; padding: .8rem; }
+      .cover { height: 9.9rem; padding: .8rem .55rem; gap: .3rem; }
+      .cover-title { font-size: .95rem; letter-spacing: .12em; }
+      .cover-author { font-size: .6rem; letter-spacing: .15em; }
+      .work-copy { padding-block: .15rem 0; }
+      .work h3 { font-size: 1.12rem; line-height: 1.7; }
+      .byline { margin-top: .45rem; font-size: .75rem; }
+      .description { margin-top: .7rem; font-size: .8rem; line-height: 1.8; }
+      .open-work { padding-top: .7rem; gap: .8rem; font-size: .75rem; }
+      .footer { margin-top: 2.8rem; display: block; padding-block: 1rem 1.5rem; }
+      .credits summary { text-align: left; }
+    }
+    @media (max-width: 360px) {
+      .wrap { width: calc(100% - 2rem); }
+      .work { grid-template-columns: 6.25rem minmax(0, 1fr); gap: 1rem; }
+      .art { height: 10rem; padding: .65rem; }
+      .cover { height: 8.6rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cover, .arrow { transition: none; }
+      .work:hover .cover, .work:hover .arrow, .work:active .arrow { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">本棚へ</a>
+  <header class="masthead wrap">
+    <div class="identity">
+      <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M14 6v18M14 8C10 5 6 5 2 6v16c4-1 8-1 12 2 4-3 8-3 12-2V6c-4-1-8-1-12 2Z"/></svg>
+      <span>ことだな <small>Kotodana</small></span>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <div class="intro">
+      <h1>本棚</h1>
+      <p>青空文庫の名作を、ふりがなと単語カードつきで。</p>
+    </div>
+    <section id="novels" aria-labelledby="novels-heading">
+      <div class="section-head">
+        <h2 id="novels-heading">小説</h2>
+        <p>物語を、一頁ずつ。</p>
+      </div>
+      <div class="novel-grid">
+        <a class="work" href="wagahai-reader.html" aria-labelledby="wagahai-title wagahai-action">
+          <div class="art art--wagahai">
+            <div class="cover" aria-hidden="true">
+              <span class="cover-title">吾輩は猫である</span>
+              <span class="cover-author">夏目漱石</span>
+            </div>
+          </div>
+          <div class="work-copy">
+            <h3 id="wagahai-title">吾輩は猫である</h3>
+            <p class="byline">夏目漱石 · 小説 · 全十一章</p>
+            <p class="description">名前のない猫が眺める、人間模様。<br>ユーモアと風刺に満ちた一冊。</p>
+            <span class="open-work" id="wagahai-action">作品を開く <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer wrap">
+    <p>単語をタップすると、意味のカードが開きます。</p>
+    <details class="credits">
+      <summary>本文・辞書について</summary>
+      <div class="credits-content">
+        <ul>
+          <li>本文：<a href="https://www.aozora.gr.jp/">青空文庫</a>（著作権の切れた作品）</li>
+          <li>辞書：<a href="https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project">JMdict</a>（EDRDG、<a href="data/JMDICT-LICENSE.txt">CC BY-SA 4.0</a>）</li>
+        </ul>
+      </div>
+    </details>
+  </footer>
+</body>
+</html>
