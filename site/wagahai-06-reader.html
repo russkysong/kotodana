@@ -482,6 +482,10 @@
     </div>
     <div class="header-actions">
       <!-- reader-toolbar -->
+      <div class="tts-controls" aria-label="Read aloud">
+        <button id="tts-play" type="button" aria-label="Play">▶</button>
+        <button id="tts-stop" type="button" aria-label="Stop">■</button>
+      </div>
       <div class="reader-settings">
         <button id="open-settings" type="button" aria-expanded="false" aria-controls="reader-settings-panel">Settings</button>
         <div id="reader-settings-panel" class="settings-panel" hidden>
@@ -499,6 +503,15 @@
               <button type="button" data-furigana="tough" aria-pressed="false" title="N1–N2 words only">Tough</button>
               <button type="button" data-furigana="medium" aria-pressed="false" title="N3 and harder">Medium</button>
               <button type="button" data-furigana="okay" aria-pressed="false" title="N4 and harder">Okay</button>
+            </div>
+          </div>
+          <div class="settings-row tts-settings">
+            <span class="settings-label">Read aloud</span>
+            <div class="tts-rate-controls" aria-label="Reading speed">
+              <button id="tts-slower" type="button" aria-label="Slower">−</button>
+              <span id="tts-rate" aria-live="polite">100%</span>
+              <button id="tts-faster" type="button" aria-label="Faster">＋</button>
+              <span id="tts-engine" aria-live="polite">標準</span>
             </div>
           </div>
         </div>
@@ -641,13 +654,13 @@
       const TTS_SPEAKER_MALE = 13;
       const TTS_SPEAKER_FEMALE = 8;
       const TTS_SPEAKER_YOUNG_MALE = 11;
-      const TTS_ENABLED = false;
+      const TTS_ENABLED = true;
       const TTS_SINGLE_SPEAKER = true;
       const TTS_CAST = null;
       const TTS_CLIP_VERSION = 'cast-v2';
       // Online copies set this to a folder of pre-recorded clips (<sentence id>.m4a).
       // Then ▶ plays those files and never contacts a voice engine on the visitor's computer.
-      const TTS_STATIC_AUDIO = null;
+      const TTS_STATIC_AUDIO = 'audio/wagahai-06/';
       const TTS_PREFETCH_AHEAD = 3;
       const STATUS_LABELS = {
         'verified': 'Glossary',
