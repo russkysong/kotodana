@@ -1,4 +1,4 @@
-# Kotodana
+# Kotodana（ことだな）
 
 ### For AI agents
 
@@ -16,6 +16,16 @@ Japanese text; it builds a reader page with furigana, tap-for-meaning word cards
 The repository has no story text. You supply your own.
 
 License: Apache-2.0 for the code (see LICENSE and NOTICE).
+
+## The Kotodana site
+
+`site/` is the public Kotodana bookshelf: public-domain books (from Aozora
+Bunko) built with this reader, with no login. It is a plain static site; serve
+the folder as it is (for example on Cloudflare Pages with `site` as the output
+directory). Today it has 吾輩は猫である (夏目漱石).
+
+`site/index.html` is the shelf page. Book pages are built elsewhere and copied
+in; only public-domain works go here.
 
 ## How to use it on your computer
 
