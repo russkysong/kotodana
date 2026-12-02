@@ -41,6 +41,14 @@ class PublicSiteTests(unittest.TestCase):
                 with self.subTest(page=path.name, href=href):
                     self.assertTrue((SITE / href.lstrip("/")).is_file())
 
+    def test_no_word_notebook_online(self):
+        # The word notebook stays on the offline copy; online it is hidden.
+        for path in site_pages():
+            html = path.read_text(encoding="utf-8")
+            if 'id="open-notebook"' in html:
+                with self.subTest(page=path.name):
+                    self.assertIn("#open-notebook, #save-word, #mark-known { display: none !important; }", html)
+
     def test_404_page_exists(self):
         # Without it, Pages serves the shelf for unknown paths with status 200.
         self.assertTrue((SITE / "404.html").is_file())
