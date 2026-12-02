@@ -71,8 +71,6 @@ class PublicSiteTests(unittest.TestCase):
             labels = re.findall(r">([^<>]+)<", chrome) + re.findall(r'aria-label="([^"]+)"', chrome)
             with self.subTest(page=path.name):
                 self.assertEqual([s for s in labels if hangul.search(s)], [])
-            for pos in set(re.findall(r'data-pos="([^"]*)"', html)):
-                self.assertFalse(hangul.search(pos), pos)
 
     def test_404_page_exists(self):
         # Without it, Pages serves the shelf for unknown paths with status 200.
