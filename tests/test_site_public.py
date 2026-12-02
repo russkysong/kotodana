@@ -49,6 +49,14 @@ class PublicSiteTests(unittest.TestCase):
                 with self.subTest(page=path.name):
                     self.assertIn("#open-notebook, #save-word, #mark-known { display: none !important; }", html)
 
+    def test_no_internal_labels_online(self):
+        for path in site_pages():
+            html = path.read_text(encoding="utf-8")
+            with self.subTest(page=path.name):
+                self.assertNotIn("学習リーダー</title>", html)
+                if 'id="glossary-source"' in html:
+                    self.assertIn("#glossary-source { display: none !important; }", html)
+
     def test_404_page_exists(self):
         # Without it, Pages serves the shelf for unknown paths with status 200.
         self.assertTrue((SITE / "404.html").is_file())
