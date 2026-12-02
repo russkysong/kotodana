@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ことだな：ふりがなつき、タップで意味がわかる日本語の小説。">
+  <meta name="description" content="Kotodana: read Japanese novels with furigana and tap-for-meaning.">
   <meta name="theme-color" content="#F5F2EB">
-  <title>ことだな</title>
+  <title>Kotodana</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <style>
     :root {
@@ -126,49 +126,48 @@
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">本棚へ</a>
+  <a class="skip-link" href="#main">Skip to shelf</a>
   <header class="masthead wrap">
     <div class="identity">
       <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M14 6v18M14 8C10 5 6 5 2 6v16c4-1 8-1 12 2 4-3 8-3 12-2V6c-4-1-8-1-12 2Z"/></svg>
-      <span>ことだな <small>Kotodana</small></span>
+      <span>Kotodana <small lang="ja">ことだな</small></span>
     </div>
   </header>
   <main class="wrap" id="main" tabindex="-1">
     <div class="intro">
-      <h1>本棚</h1>
-      <p>ふりがなつき、タップで意味がわかる日本語の小説。</p>
+      <h1>Shelf</h1>
+      <p>Read Japanese novels with furigana and tap-for-meaning.</p>
     </div>
     <section id="novels" aria-labelledby="novels-heading">
       <div class="section-head">
-        <h2 id="novels-heading">小説</h2>
-        <p>物語を、一頁ずつ。</p>
+        <h2 id="novels-heading">Novels</h2>
       </div>
       <div class="novel-grid">
         <a class="work" href="wagahai-reader.html" aria-labelledby="wagahai-title wagahai-action">
           <div class="art art--wagahai">
-            <div class="cover" aria-hidden="true">
+            <div class="cover" lang="ja" aria-hidden="true">
               <span class="cover-title">吾輩は猫である</span>
               <span class="cover-author">夏目漱石</span>
             </div>
           </div>
           <div class="work-copy">
-            <h3 id="wagahai-title">吾輩は猫である</h3>
-            <p class="byline">夏目漱石 · 小説 · 全十一章</p>
-            <p class="description">名前のない猫が眺める、人間模様。<br>ユーモアと風刺に満ちた一冊。</p>
-            <span class="open-work" id="wagahai-action">作品を開く <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+            <h3 id="wagahai-title" lang="ja">吾輩は猫である</h3>
+            <p class="byline">Natsume Sōseki · 11 chapters</p>
+            <p class="description">I Am a Cat: a nameless cat watches the people around him.</p>
+            <span class="open-work" id="wagahai-action">Open <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
           </div>
         </a>
       </div>
     </section>
   </main>
   <footer class="footer wrap">
-    <p>単語をタップすると、意味のカードが開きます。</p>
+    <p>Tap any word to see its meaning.</p>
     <details class="credits">
-      <summary>本文・辞書について</summary>
+      <summary>Text and dictionary</summary>
       <div class="credits-content">
         <ul>
-          <li>本文：<a href="https://www.aozora.gr.jp/">青空文庫</a>（著作権の切れた作品）</li>
-          <li>辞書：<a href="https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project">JMdict</a>（EDRDG、<a href="data/JMDICT-LICENSE.txt">CC BY-SA 4.0</a>）</li>
+          <li>Text: <a href="https://www.aozora.gr.jp/">Aozora Bunko</a> (public domain)</li>
+          <li>Dictionary: <a href="https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project">JMdict</a> (EDRDG, <a href="data/JMDICT-LICENSE.txt">CC BY-SA 4.0</a>)</li>
         </ul>
       </div>
     </details>
