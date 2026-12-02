@@ -1,0 +1,78 @@
+{
+  "about": "Furigana fixes by context. match = text to find (must start and end on a word boundary); after / before = allowed neighbours; not_after = blocked neighbours; lemma / pos replace the word when match spans several words.",
+  "rules": [
+    {
+      "match": "表",
+      "reading": "おもて",
+      "after": [
+        "へ",
+        "から",
+        "の",
+        "を",
+        "に",
+        "で",
+        "だけ",
+        "は",
+        "向",
+        "格子",
+        "門"
+      ]
+    },
+    {
+      "match": "未だ",
+      "reading": "いまだ",
+      "lemma": "未だ",
+      "pos": [
+        "副詞",
+        "*",
+        "*",
+        "*",
+        "*",
+        "*"
+      ]
+    },
+    {
+      "match": "重に",
+      "reading": "おもに",
+      "lemma": "重に",
+      "pos": [
+        "副詞",
+        "*",
+        "*",
+        "*",
+        "*",
+        "*"
+      ]
+    },
+    {
+      "match": "幾重",
+      "reading": "いくえ",
+      "lemma": "幾重",
+      "pos": [
+        "名詞",
+        "普通名詞",
+        "一般",
+        "*",
+        "*",
+        "*"
+      ]
+    },
+    {
+      "match": "重",
+      "reading": "おも",
+      "after": [
+        "いた"
+      ]
+    },
+    {
+      "match": "致",
+      "reading": "いた",
+      "after": [
+        "候",
+        "さ",
+        "し",
+        "す"
+      ]
+    }
+  ]
+}

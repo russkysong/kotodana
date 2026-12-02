@@ -11,6 +11,14 @@ from bs4 import BeautifulSoup, NavigableString
 
 from glossary_models import GlossaryEntry, LearningSpan
 from kana_neighbor import neighbor_match, promoted_spans
+from reading_overrides import (
+    SOURCE_RUBY_CLOSE,
+    SOURCE_RUBY_OPEN,
+    SOURCE_RUBY_SEPARATOR,
+    apply_reading_overrides,
+    apply_source_readings,
+    split_source_ruby,
+)
 from glossary_store import GlossaryStore, known_word_key, normalized_word, occurrence_key
 from japanese_analyzer import (
     JAPANESE_PATTERN,
@@ -350,8 +358,12 @@ def annotate_text(
     chapter_key: str,
     names: dict[str, str] | None = None,
     paragraph_id: str = "",
+    keep_source_ruby: bool = False,
 ) -> str:
     names = default_character_names("rezero") if names is None else names
+    source_readings: list[tuple[int, int, str]] = []
+    if keep_source_ruby:
+        text, source_readings = split_source_ruby(text)
     pieces: list[str] = []
     cursor = 0
     index_counts: dict[tuple[str, str], int] = {}
@@ -384,6 +396,9 @@ def annotate_text(
         )
     ]
     spans.extend(promoted_spans(text, tokens, [(span.start, span.end) for span in spans]))
+    spans = apply_reading_overrides(text, spans, tokens, claimed)
+    if source_readings:
+        spans = apply_source_readings(text, spans, tokens, source_readings, claimed)
     name_placeholders = tuple(
         LearningSpan(
             surface=surface,
@@ -460,9 +475,27 @@ def annotate_fragment(
     chapter_key: str,
     names: dict[str, str] | None = None,
     paragraph_id: str = "",
+    keep_source_ruby: bool = False,
 ) -> str:
+    """Annotate a fragment. With keep_source_ruby, the book's own ruby readings win."""
     soup = BeautifulSoup(fragment, "html.parser")
     reserved = ["study-word", "reference-word", "character-name", "speaker-name"]
+    if keep_source_ruby:
+        # Keep the book's ruby as markers inside the text so words are analyzed in context.
+        for ruby in list(soup.find_all("ruby")):
+            reading_element = ruby.find("rt")
+            if reading_element is None or ruby.find_parent(class_=reserved) is not None:
+                continue
+            base = "".join(
+                child.get_text() if hasattr(child, "get_text") else str(child)
+                for child in ruby.children
+                if getattr(child, "name", None) not in {"rt", "rp"}
+            )
+            ruby.replace_with(
+                f"{SOURCE_RUBY_OPEN}{base}{SOURCE_RUBY_SEPARATOR}"
+                f"{reading_element.get_text()}{SOURCE_RUBY_CLOSE}"
+            )
+        soup = BeautifulSoup(str(soup), "html.parser")
     for ruby in list(soup.find_all("ruby")):
         if ruby.find_parent(class_=reserved) is not None:
             continue
@@ -505,6 +538,7 @@ def annotate_fragment(
                 chapter_key,
                 names,
                 paragraph_id=paragraph_id,
+                keep_source_ruby=keep_source_ruby,
             ),
             "html.parser",
         )
