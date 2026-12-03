@@ -24,7 +24,7 @@ Bunko) built with this reader, with no login. It is a plain static site; serve
 the folder as it is (for example on Cloudflare Pages with `site` as the output
 directory). Today it has 吾輩は猫である (夏目漱石), 羅生門 (芥川竜之介),
 藪の中 (芥川竜之介), 倫敦塔 (夏目漱石), 陰翳礼讃 (谷崎潤一郎), and 茶の本
-(岡倉天心, 村岡博訳).
+(岡倉天心, 村岡博訳), and 坊っちゃん (夏目漱石).
 
 `site/index.html` is the shelf page. Book pages are built elsewhere and copied
 in; only public-domain works go here.
