@@ -48,6 +48,7 @@
     .art { display: flex; align-items: center; justify-content: center; height: 20rem; padding: 1.8rem; background: var(--wash); min-width: 0; }
     .art--wagahai { background: #ece6d5; }
     .art--rashomon { background: #e7dfce; }
+    .art--yabunonaka { background: #dde3d0; }
     /* Typeset cover: the title in vertical type, so no publisher artwork is needed. */
     .cover { display: flex; flex-direction: row-reverse; justify-content: space-between; gap: .6rem; height: 16.4rem; aspect-ratio: 422 / 600; padding: 1.4rem 1.1rem; background: var(--cover); border: 1px solid #d9d2bf; box-shadow: var(--cover-shadow); font-family: var(--serif); transition: transform 260ms var(--ease), box-shadow 260ms var(--ease); }
     .cover-title, .cover-author { writing-mode: vertical-rl; white-space: nowrap; }
@@ -170,6 +171,20 @@
             <p class="byline">Akutagawa Ryūnosuke · Short story</p>
             <p class="description">Rashōmon: a servant waiting out the rain under the great gate.</p>
             <span class="open-work" id="rashomon-action">Open <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+          </div>
+        </a>
+        <a class="work" href="yabunonaka-reader.html" aria-labelledby="yabunonaka-title yabunonaka-action">
+          <div class="art art--yabunonaka">
+            <div class="cover" lang="ja" aria-hidden="true">
+              <span class="cover-title">藪の中</span>
+              <span class="cover-author">芥川竜之介</span>
+            </div>
+          </div>
+          <div class="work-copy">
+            <h3 id="yabunonaka-title" lang="ja">藪の中</h3>
+            <p class="byline">Akutagawa Ryūnosuke · Short story</p>
+            <p class="description">In a Grove: seven accounts of a death in the bamboo grove, none agreeing.</p>
+            <span class="open-work" id="yabunonaka-action">Open <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
           </div>
         </a>
       </div>
