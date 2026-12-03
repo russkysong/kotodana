@@ -22,8 +22,8 @@ License: Apache-2.0 for the code (see LICENSE and NOTICE).
 `site/` is the public Kotodana bookshelf: public-domain books (from Aozora
 Bunko) built with this reader, with no login. It is a plain static site; serve
 the folder as it is (for example on Cloudflare Pages with `site` as the output
-directory). Today it has 吾輩は猫である (夏目漱石), 羅生門 (芥川竜之介), and
-藪の中 (芥川竜之介).
+directory). Today it has 吾輩は猫である (夏目漱石), 羅生門 (芥川竜之介),
+藪の中 (芥川竜之介), and 倫敦塔 (夏目漱石).
 
 `site/index.html` is the shelf page. Book pages are built elsewhere and copied
 in; only public-domain works go here.
