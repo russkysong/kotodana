@@ -5109,6 +5109,1176 @@
       "source": "sakana-verify",
       "source_id": "fugu-2026-09-30",
       "status": "verified"
+    },
+    "そっち␟そっち": {
+      "lemma": "そっち",
+      "meanings_ko": [
+        "그쪽"
+      ],
+      "pos_ko": "대명사",
+      "reading": "そっち",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "どっち␟どっち": {
+      "lemma": "どっち",
+      "meanings_ko": [
+        "어느 쪽"
+      ],
+      "pos_ko": "대명사",
+      "reading": "どっち",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N3"
+    },
+    "グレー␟ぐれー": {
+      "lemma": "グレー",
+      "meanings_ko": [
+        "회색, 그레이"
+      ],
+      "pos_ko": "명사",
+      "reading": "ぐれー",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "三␟さん": {
+      "lemma": "三",
+      "meanings_ko": [
+        "삼, 셋"
+      ],
+      "pos_ko": "명사",
+      "reading": "さん",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N5"
+    },
+    "両␟りょう": {
+      "lemma": "両",
+      "meanings_ko": [
+        "두, 양",
+        "양쪽"
+      ],
+      "pos_ko": "명사 접사",
+      "reading": "りょう",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N3"
+    },
+    "云々␟うんぬん": {
+      "lemma": "云々",
+      "meanings_ko": [
+        "운운"
+      ],
+      "pos_ko": "명사 동사",
+      "reading": "うんぬん",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "人体␟じんたい": {
+      "lemma": "人体",
+      "meanings_ko": [
+        "행색, 차림새",
+        "인체"
+      ],
+      "pos_ko": "명사",
+      "reading": "じんたい",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "仕切る␟しきる": {
+      "lemma": "仕切る",
+      "meanings_ko": [
+        "칸을 막다, 나누다"
+      ],
+      "pos_ko": "동사",
+      "reading": "しきる",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "先␟さき": {
+      "lemma": "先",
+      "meanings_ko": [
+        "앞",
+        "먼저"
+      ],
+      "pos_ko": "명사 접사",
+      "reading": "さき",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "全␟ぜん": {
+      "lemma": "全",
+      "meanings_ko": [
+        "전, 모든"
+      ],
+      "pos_ko": "표현",
+      "reading": "ぜん",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N3"
+    },
+    "八␟はち": {
+      "lemma": "八",
+      "meanings_ko": [
+        "팔, 여덟"
+      ],
+      "pos_ko": "명사",
+      "reading": "はち",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N5"
+    },
+    "円␟えん": {
+      "lemma": "円",
+      "meanings_ko": [
+        "엔 (화폐 단위)",
+        "원, 동그라미"
+      ],
+      "pos_ko": "명사",
+      "reading": "えん",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "分配␟ぶんぱい": {
+      "lemma": "分配",
+      "meanings_ko": [
+        "분배"
+      ],
+      "pos_ko": "명사 동사",
+      "reading": "ぶんぱい",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "前␟ぜん": {
+      "lemma": "前",
+      "meanings_ko": [
+        "전, 이전",
+        "앞"
+      ],
+      "pos_ko": "명사 접사",
+      "reading": "ぜん",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "功␟こう": {
+      "lemma": "功",
+      "meanings_ko": [
+        "공, 효과"
+      ],
+      "pos_ko": "명사",
+      "reading": "こう",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N4"
+    },
+    "句␟く": {
+      "lemma": "句",
+      "meanings_ko": [
+        "구, 구절"
+      ],
+      "pos_ko": "명사 접사",
+      "reading": "く",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "台␟だい": {
+      "lemma": "台",
+      "meanings_ko": [
+        "대, 받침대"
+      ],
+      "pos_ko": "명사 접사",
+      "reading": "だい",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N4"
+    },
+    "号␟ごう": {
+      "lemma": "号",
+      "meanings_ko": [
+        "칭하다, 일컫다",
+        "호"
+      ],
+      "pos_ko": "명사 접사",
+      "reading": "ごう",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "向き␟むき": {
+      "lemma": "向き",
+      "meanings_ko": [
+        "방향, 쪽"
+      ],
+      "pos_ko": "명사",
+      "reading": "むき",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N3"
+    },
+    "商␟しょう": {
+      "lemma": "商",
+      "meanings_ko": [
+        "상, 장사"
+      ],
+      "pos_ko": "명사 접사",
+      "reading": "しょう",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "土俵␟どひょう": {
+      "lemma": "土俵",
+      "meanings_ko": [
+        "씨름판"
+      ],
+      "pos_ko": "명사",
+      "reading": "どひょう",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "土産␟みやげ": {
+      "lemma": "土産",
+      "meanings_ko": [
+        "선물",
+        "토산품"
+      ],
+      "pos_ko": "명사",
+      "reading": "みやげ",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N3"
+    },
+    "地獄␟じごく": {
+      "lemma": "地獄",
+      "meanings_ko": [
+        "지옥"
+      ],
+      "pos_ko": "명사",
+      "reading": "じごく",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "執着␟しゅうちゃく": {
+      "lemma": "執着",
+      "meanings_ko": [
+        "집착"
+      ],
+      "pos_ko": "명사 동사",
+      "reading": "しゅうちゃく",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "夫人␟ふじん": {
+      "lemma": "夫人",
+      "meanings_ko": [
+        "부인"
+      ],
+      "pos_ko": "명사",
+      "reading": "ふじん",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "女␟じょ": {
+      "lemma": "女",
+      "meanings_ko": [
+        "여, 여자"
+      ],
+      "pos_ko": "명사 접사",
+      "reading": "じょ",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "女房␟にょうぼう": {
+      "lemma": "女房",
+      "meanings_ko": [
+        "아내, 마누라"
+      ],
+      "pos_ko": "명사",
+      "reading": "にょうぼう",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "嬢␟じょう": {
+      "lemma": "嬢",
+      "meanings_ko": [
+        "아가씨",
+        "…양"
+      ],
+      "pos_ko": "명사 접사",
+      "reading": "じょう",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "存ずる␟ぞんずる": {
+      "lemma": "存ずる",
+      "meanings_ko": [
+        "알다 (겸양)",
+        "생각하다 (겸양)"
+      ],
+      "pos_ko": "동사",
+      "reading": "ぞんずる",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "封␟ふう": {
+      "lemma": "封",
+      "meanings_ko": [
+        "봉투, 봉한 것"
+      ],
+      "pos_ko": "명사 접사",
+      "reading": "ふう",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "小␟しょう": {
+      "lemma": "小",
+      "meanings_ko": [
+        "소, 작은"
+      ],
+      "pos_ko": "명사 접사",
+      "reading": "しょう",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "局␟きょく": {
+      "lemma": "局",
+      "meanings_ko": [
+        "국",
+        "판 (바둑·장기)"
+      ],
+      "pos_ko": "명사",
+      "reading": "きょく",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "年寄り␟としより": {
+      "lemma": "年寄り",
+      "meanings_ko": [
+        "늙은이, 노인"
+      ],
+      "pos_ko": "명사",
+      "reading": "としより",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N3"
+    },
+    "度␟ど": {
+      "lemma": "度",
+      "meanings_ko": [
+        "번, 회",
+        "때, …할 때마다",
+        "도"
+      ],
+      "pos_ko": "명사 접사",
+      "reading": "ど",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N4"
+    },
+    "座敷␟ざしき": {
+      "lemma": "座敷",
+      "meanings_ko": [
+        "다다미방, 객실"
+      ],
+      "pos_ko": "명사",
+      "reading": "ざしき",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "性␟せい": {
+      "lemma": "性",
+      "meanings_ko": [
+        "성질, 천성",
+        "성"
+      ],
+      "pos_ko": "명사",
+      "reading": "せい",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "感␟かん": {
+      "lemma": "感",
+      "meanings_ko": [
+        "감, 느낌"
+      ],
+      "pos_ko": "명사 접사",
+      "reading": "かん",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "打つ␟うつ": {
+      "lemma": "打つ",
+      "meanings_ko": [
+        "치다",
+        "때리다"
+      ],
+      "pos_ko": "동사",
+      "reading": "うつ",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "救い␟すくい": {
+      "lemma": "救い",
+      "meanings_ko": [
+        "도움, 구원"
+      ],
+      "pos_ko": "명사",
+      "reading": "すくい",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "書␟しょ": {
+      "lemma": "書",
+      "meanings_ko": [
+        "글, 책",
+        "편지"
+      ],
+      "pos_ko": "명사 접사",
+      "reading": "しょ",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "期␟き": {
+      "lemma": "期",
+      "meanings_ko": [
+        "때, 시기",
+        "기하다"
+      ],
+      "pos_ko": "명사 접사",
+      "reading": "き",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "未␟み": {
+      "lemma": "未",
+      "meanings_ko": [
+        "미, 아직 …않은"
+      ],
+      "pos_ko": "명사 접사",
+      "reading": "み",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "本体␟ほんたい": {
+      "lemma": "本体",
+      "meanings_ko": [
+        "본체, 정체"
+      ],
+      "pos_ko": "명사",
+      "reading": "ほんたい",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "本文␟ほんぶん": {
+      "lemma": "本文",
+      "meanings_ko": [
+        "본문"
+      ],
+      "pos_ko": "명사",
+      "reading": "ほんぶん",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "条␟じょう": {
+      "lemma": "条",
+      "meanings_ko": [
+        "조, 조목",
+        "대목"
+      ],
+      "pos_ko": "명사 접사 조사",
+      "reading": "じょう",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "死␟し": {
+      "lemma": "死",
+      "meanings_ko": [
+        "죽음"
+      ],
+      "pos_ko": "명사 동사",
+      "reading": "し",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "沈殿␟ちんでん": {
+      "lemma": "沈殿",
+      "meanings_ko": [
+        "침전"
+      ],
+      "pos_ko": "명사 동사",
+      "reading": "ちんでん",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "法␟ほう": {
+      "lemma": "法",
+      "meanings_ko": [
+        "법",
+        "방법"
+      ],
+      "pos_ko": "명사 접사",
+      "reading": "ほう",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "流し␟ながし": {
+      "lemma": "流し",
+      "meanings_ko": [
+        "개수대, 설거지하는 곳"
+      ],
+      "pos_ko": "명사",
+      "reading": "ながし",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "溜め␟ため": {
+      "lemma": "溜め",
+      "meanings_ko": [
+        "모아 둠"
+      ],
+      "pos_ko": "명사",
+      "reading": "ため",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N3"
+    },
+    "灯␟あかり": {
+      "lemma": "灯",
+      "meanings_ko": [
+        "등불, 불빛"
+      ],
+      "pos_ko": "명사",
+      "reading": "あかり",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "無茶苦茶␟むちゃくちゃ": {
+      "lemma": "無茶苦茶",
+      "meanings_ko": [
+        "엉망진창, 마구"
+      ],
+      "pos_ko": "명사 형용동사",
+      "reading": "むちゃくちゃ",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "煙る␟けむる": {
+      "lemma": "煙る",
+      "meanings_ko": [
+        "연기",
+        "연기가 나다"
+      ],
+      "pos_ko": "동사",
+      "reading": "けむる",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "版␟ばん": {
+      "lemma": "版",
+      "meanings_ko": [
+        "판, 인쇄판"
+      ],
+      "pos_ko": "명사 접사",
+      "reading": "ばん",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "盆␟ぼん": {
+      "lemma": "盆",
+      "meanings_ko": [
+        "쟁반",
+        "백중"
+      ],
+      "pos_ko": "명사",
+      "reading": "ぼん",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "相␟そう": {
+      "lemma": "相",
+      "meanings_ko": [
+        "서로",
+        "상"
+      ],
+      "pos_ko": "명사",
+      "reading": "そう",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "稽古␟けいこ": {
+      "lemma": "稽古",
+      "meanings_ko": [
+        "연습, 수련"
+      ],
+      "pos_ko": "명사 동사",
+      "reading": "けいこ",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "突っつく␟つっつく": {
+      "lemma": "突っつく",
+      "meanings_ko": [
+        "쿡쿡 찌르다, 쪼다"
+      ],
+      "pos_ko": "동사",
+      "reading": "つっつく",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "等␟とう": {
+      "lemma": "等",
+      "meanings_ko": [
+        "등, 등급"
+      ],
+      "pos_ko": "명사 접사",
+      "reading": "とう",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "紫␟むらさき": {
+      "lemma": "紫",
+      "meanings_ko": [
+        "보라색"
+      ],
+      "pos_ko": "명사",
+      "reading": "むらさき",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "組␟くみ": {
+      "lemma": "組",
+      "meanings_ko": [
+        "반, 학급",
+        "조, 패"
+      ],
+      "pos_ko": "명사",
+      "reading": "くみ",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "結び␟むすび": {
+      "lemma": "結び",
+      "meanings_ko": [
+        "맺음, 끝맺음"
+      ],
+      "pos_ko": "명사",
+      "reading": "むすび",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "編␟へん": {
+      "lemma": "編",
+      "meanings_ko": [
+        "편"
+      ],
+      "pos_ko": "명사 접사",
+      "reading": "へん",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "羽根␟はね": {
+      "lemma": "羽根",
+      "meanings_ko": [
+        "깃털",
+        "(하고이타 놀이의) 깃털공"
+      ],
+      "pos_ko": "명사",
+      "reading": "はね",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "肺␟はい": {
+      "lemma": "肺",
+      "meanings_ko": [
+        "폐, 허파"
+      ],
+      "pos_ko": "명사",
+      "reading": "はい",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "脈␟みゃく": {
+      "lemma": "脈",
+      "meanings_ko": [
+        "맥, 맥박"
+      ],
+      "pos_ko": "명사",
+      "reading": "みゃく",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "芸␟げい": {
+      "lemma": "芸",
+      "meanings_ko": [
+        "재주, 기예"
+      ],
+      "pos_ko": "명사",
+      "reading": "げい",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "苦␟く": {
+      "lemma": "苦",
+      "meanings_ko": [
+        "괴로움, 고생"
+      ],
+      "pos_ko": "명사",
+      "reading": "く",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "薬␟くすり": {
+      "lemma": "薬",
+      "meanings_ko": [
+        "약"
+      ],
+      "pos_ko": "명사 접사",
+      "reading": "くすり",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "表␟ひょう": {
+      "lemma": "表",
+      "meanings_ko": [
+        "바깥, 겉",
+        "표하다",
+        "표"
+      ],
+      "pos_ko": "명사",
+      "reading": "ひょう",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N3"
+    },
+    "見地␟けんち": {
+      "lemma": "見地",
+      "meanings_ko": [
+        "견지, 관점"
+      ],
+      "pos_ko": "명사",
+      "reading": "けんち",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "親父␟おやじ": {
+      "lemma": "親父",
+      "meanings_ko": [
+        "아버지"
+      ],
+      "pos_ko": "표현",
+      "reading": "おやじ",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "論␟ろん": {
+      "lemma": "論",
+      "meanings_ko": [
+        "논, 주장"
+      ],
+      "pos_ko": "명사",
+      "reading": "ろん",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "車␟くるま": {
+      "lemma": "車",
+      "meanings_ko": [
+        "인력거",
+        "차, 수레"
+      ],
+      "pos_ko": "명사",
+      "reading": "くるま",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N3"
+    },
+    "軍␟ぐん": {
+      "lemma": "軍",
+      "meanings_ko": [
+        "군, 군대"
+      ],
+      "pos_ko": "명사 접사",
+      "reading": "ぐん",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "逆さ␟さかさ": {
+      "lemma": "逆さ",
+      "meanings_ko": [
+        "거꾸로"
+      ],
+      "pos_ko": "명사",
+      "reading": "さかさ",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "道␟どう": {
+      "lemma": "道",
+      "meanings_ko": [
+        "도"
+      ],
+      "pos_ko": "명사 접사",
+      "reading": "どう",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "重␟じゅう": {
+      "lemma": "重",
+      "meanings_ko": [
+        "주로",
+        "무거운"
+      ],
+      "pos_ko": "명사 접사",
+      "reading": "じゅう",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "銀␟ぎん": {
+      "lemma": "銀",
+      "meanings_ko": [
+        "은"
+      ],
+      "pos_ko": "명사",
+      "reading": "ぎん",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "鎖␟くさり": {
+      "lemma": "鎖",
+      "meanings_ko": [
+        "쇠사슬"
+      ],
+      "pos_ko": "명사",
+      "reading": "くさり",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "長␟ちょう": {
+      "lemma": "長",
+      "meanings_ko": [
+        "긴",
+        "길이"
+      ],
+      "pos_ko": "명사 접사",
+      "reading": "ちょう",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N3"
+    },
+    "陣␟じん": {
+      "lemma": "陣",
+      "meanings_ko": [
+        "진, 진영"
+      ],
+      "pos_ko": "명사 접사",
+      "reading": "じん",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "面目␟めんぼく": {
+      "lemma": "面目",
+      "meanings_ko": [
+        "면목, 체면"
+      ],
+      "pos_ko": "명사",
+      "reading": "めんぼく",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "音␟おん": {
+      "lemma": "音",
+      "meanings_ko": [
+        "음, 소리"
+      ],
+      "pos_ko": "명사",
+      "reading": "おん",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "三␟みっ": {
+      "lemma": "三",
+      "meanings_ko": [
+        "셋, 삼"
+      ],
+      "pos_ko": "명사",
+      "reading": "みっ",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N5"
+    },
+    "八␟よう": {
+      "lemma": "八",
+      "meanings_ko": [
+        "여덟, 팔"
+      ],
+      "pos_ko": "명사",
+      "reading": "よう",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N5"
+    },
+    "小␟こ": {
+      "lemma": "小",
+      "meanings_ko": [
+        "작은, 소"
+      ],
+      "pos_ko": "명사 접사",
+      "reading": "こ",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "度␟たび": {
+      "lemma": "度",
+      "meanings_ko": [
+        "때, …할 때마다",
+        "정도"
+      ],
+      "pos_ko": "명사 접사",
+      "reading": "たび",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N4"
+    },
+    "未␟ひつじ": {
+      "lemma": "未",
+      "meanings_ko": [
+        "아직"
+      ],
+      "pos_ko": "명사 접사",
+      "reading": "ひつじ",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "相␟あい": {
+      "lemma": "相",
+      "meanings_ko": [
+        "서로"
+      ],
+      "pos_ko": "명사",
+      "reading": "あい",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "掛け␟かけ": {
+      "lemma": "掛け",
+      "meanings_ko": [
+        "걸다, 걸치다"
+      ],
+      "pos_ko": "명사",
+      "reading": "かけ",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "内␟ない": {
+      "lemma": "内",
+      "meanings_ko": [
+        "안, 속"
+      ],
+      "pos_ko": "접사",
+      "reading": "ない",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "超␟ちょう": {
+      "lemma": "超",
+      "meanings_ko": [
+        "넘다"
+      ],
+      "pos_ko": "표현",
+      "reading": "ちょう",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N1"
+    },
+    "館␟やかた": {
+      "lemma": "館",
+      "meanings_ko": [
+        "관, 집"
+      ],
+      "pos_ko": "명사",
+      "reading": "やかた",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N2"
+    },
+    "むき␟むき": {
+      "lemma": "むき",
+      "meanings_ko": [
+        "정색, 발끈함",
+        "방향, 쪽"
+      ],
+      "pos_ko": "명사",
+      "reading": "むき",
+      "source": "kotodana-audit",
+      "source_id": "2026-12-02",
+      "status": "verified",
+      "jlpt_level": "N3"
     }
   },
   "phrase_entries": {

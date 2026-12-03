@@ -71,6 +71,14 @@ def occurrence_key(
 
 
 class GlossaryStore:
+    # Per-work extras a work's builder may set (build_wagahai does):
+    # name_notes: surface → (Korean note, kind) for the name list,
+    # curated_names: drop the analyzer's own proper-noun guesses,
+    # old_spellings: {"exact": {...}, "prefix": {...}} Korean notes.
+    name_notes: dict[str, tuple[str, str]] = {}
+    curated_names: bool = False
+    old_spellings: dict = {}
+
     def __init__(
         self,
         verified: Mapping[str, Any],

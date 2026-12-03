@@ -297,7 +297,9 @@ def literal_hanja_reading(word: str) -> str:
         return ""
 
 
-def study_word_html(span: LearningSpan, entry: GlossaryEntry, category: str = "study") -> str:
+def study_word_html(
+    span: LearningSpan, entry: GlossaryEntry, category: str = "study", old_note: str = "",
+) -> str:
     attributes = {
         "class": "study-word" if category == "study" else (
             "reference-word character-name" if category == "name" else "reference-word"
@@ -322,6 +324,8 @@ def study_word_html(span: LearningSpan, entry: GlossaryEntry, category: str = "s
         attributes["data-jlpt"] = entry.jlpt_level
     if hanja := literal_hanja_reading(entry.lemma):
         attributes["data-hanja-ko"] = hanja
+    if old_note:
+        attributes["data-old-ko"] = old_note
     serialized = " ".join(
         f'{name}="{html.escape(value, quote=True)}"'
         for name, value in attributes.items()
@@ -334,6 +338,23 @@ def study_word_html(span: LearningSpan, entry: GlossaryEntry, category: str = "s
     else:
         content = escaped_surface
     return f"<span {serialized}>{content}</span>"
+
+
+def old_spelling_note(surface: str, old_spellings: dict) -> str:
+    """Korean note for an old spelling (這入っ, 容子 …), or ""."""
+    if note := old_spellings.get("exact", {}).get(surface):
+        return note
+    return next(
+        (note for prefix, note in old_spellings.get("prefix", {}).items() if surface.startswith(prefix)),
+        "",
+    )
+
+
+def load_old_spellings(work_id: str) -> dict:
+    path = Path(__file__).with_name("old_spellings_ko.json")
+    if not path.is_file():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8")).get(work_id, {})
 
 
 def is_obvious_study_entry(span: LearningSpan, entry: GlossaryEntry) -> bool:
@@ -421,9 +442,14 @@ def annotate_text(
         pieces.append(html.escape(text[cursor:start]))
         if kind == "name":
             end, surface, reading = payload
+            # (Korean note, kind) for works whose name list carries them; else a bare name.
+            note_ko, kind = store.name_notes.get(surface, ("", "고유명사"))
             pieces.append(study_word_html(
                 LearningSpan(surface, surface, reading, ("名詞", "固有名詞"), start, end),
-                GlossaryEntry(surface, reading, "고유명사", (), "lookup", "character-name", None),
+                GlossaryEntry(
+                    surface, reading, kind, (note_ko,) if note_ko else (),
+                    "verified" if note_ko else "lookup", "character-name", None,
+                ),
                 "name",
             ))
             cursor = end
@@ -459,7 +485,19 @@ def annotate_text(
                 "name" if "固有名詞" in span.pos and entry.status == "lookup" else "study"
             )
         )
-        pieces.append(study_word_html(span, entry, category))
+        # Works with a hand-checked name list: the analyzer's other "proper nouns"
+        # (大分 だいぶ, 或人, 平生 …) are mostly misreads, so they stay plain text.
+        if category == "name" and store.curated_names and not old_spelling_note(span.surface, store.old_spellings):
+            pieces.append(html.escape(span.surface))
+            cursor = span.end
+            continue
+        old_note = old_spelling_note(span.surface, store.old_spellings)
+        if old_note and category == "name":
+            category = "study"  # 存候, 致候 …: letter style, not names.
+        if old_note and not span.surface.startswith(tuple(store.old_spellings.get("keep_level", ()))):
+            # 容子 is not an N3 word just because 様子 is: the old spelling is the hard part.
+            entry = replace(entry, jlpt_level=None)
+        pieces.append(study_word_html(span, entry, category, old_note))
         if category == "study":
             coverage.add(entry, chapter_key, span)
         cursor = span.end

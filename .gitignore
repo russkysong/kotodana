@@ -2,6 +2,12 @@
 output/
 sources/
 aozora/
+commands/
+
+# Regenerable glossary layers (rebuilt locally; not the verified layer).
+scripts/glossary_auto_ko.json
+scripts/jlpt_ko.json
+scripts/jmdict_compound_allowlist.json
 
 # Python and tooling
 .venv/
