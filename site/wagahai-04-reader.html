@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>吾輩は猫である　四 · ことだな</title>
   <style>
     :root {
@@ -172,6 +172,7 @@
     }
     body:has(article.wagahai) {
       height: 100vh;
+      height: 100dvh;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -465,6 +466,61 @@
       .toc-link, .header-actions button { padding-inline: .5rem; }
       #open-references { font-size: 0; }
       #open-references::before { content: "Names"; font-size: .78rem; }
+    }
+    @media (orientation: landscape) and (max-height: 500px) {
+      /* mobile-landscape */
+      .reader-header {
+        gap: .5rem;
+        min-height: 3rem;
+        padding: max(.5rem, env(safe-area-inset-top)) .6rem .5rem;
+        padding-left: max(1rem, env(safe-area-inset-left));
+        padding-right: max(1rem, env(safe-area-inset-right));
+      }
+      .brand, .source-link { display: none; }
+      html.has-parent-toggle .toc-link { display: none; }
+      html.has-parent-toggle .reader-header { padding-left: max(3.4rem, env(safe-area-inset-left)); }
+      .brand-row { flex: 0 0 auto; }
+      .header-actions {
+        flex: 1 1 auto;
+        min-width: 0;
+        justify-content: flex-start;
+        gap: .2rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .header-actions::-webkit-scrollbar { display: none; }
+      .header-actions > :first-child { margin-left: auto; }
+      .toc-link, .header-actions button {
+        flex: 0 0 auto;
+        min-height: 2.3rem;
+        padding: .4rem .6rem;
+        font-size: .78rem;
+        white-space: nowrap;
+      }
+      .tts-controls { gap: .2rem; }
+      .tts-controls button { min-width: 2.2rem; padding-inline: .45rem; }
+      .reader-settings { position: static; }
+      .settings-panel { top: calc(100% + .35rem); right: .75rem; max-width: calc(100vw - 1.5rem); }
+      main {
+        padding: 1rem 1rem 4rem;
+        padding-left: max(1rem, env(safe-area-inset-left));
+        padding-right: max(1rem, env(safe-area-inset-right));
+      }
+      h1 { margin-bottom: 2rem; font-size: 1.4rem; }
+      #novel-body { font-size: calc(1.25rem * var(--reading-scale)); }
+      .novel.wagahai #novel-body { font-size: calc(1.12rem * var(--reading-scale)); }
+      .glossary-card {
+        inset: auto .75rem max(.75rem, env(safe-area-inset-bottom)) .75rem !important;
+        width: auto;
+        max-height: calc(100dvh - 4.5rem);
+        padding-left: max(1rem, env(safe-area-inset-left));
+        padding-right: max(1rem, env(safe-area-inset-right));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+      .glossary-actions button, .glossary-actions a { min-height: 2.75rem; }
+      #close-glossary { min-width: 2.75rem; min-height: 2.75rem; font-size: 1.25rem; }
+      dialog { width: calc(100vw - 1.5rem); max-height: 90dvh; }
     }
   </style>
   <style>/* kotodana: no word notebook */ #open-notebook, #save-word, #mark-known { display: none !important; }</style>
