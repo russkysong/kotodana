@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>茶の本</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --rail-width: 19rem;
+      --rail: #181b2c;
+      --rail-raised: #22263b;
+      --ink: #f2f3fb;
+      --muted: #9ea5bd;
+      --line: #353a55;
+      --bookmark: #9898ef;
+      --control-radius: .55rem;
+      --header-offset: 4.15rem;
+    }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+    body {
+      position: relative;
+      color: var(--ink);
+      background: var(--rail);
+      font-family: "Avenir Next", "Hiragino Sans", "Yu Gothic", sans-serif;
+    }
+    #library-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+      padding: 0;
+    }
+    #library-backdrop {
+      position: fixed;
+      inset: var(--header-offset) 0 0 0;
+      z-index: 20;
+      border: 0;
+      background: rgb(0 0 0 / 18%);
+      cursor: pointer;
+    }
+    body.sidebar-closed #library-backdrop { display: none; }
+    aside {
+      position: fixed;
+      inset: var(--header-offset) auto 0 0;
+      z-index: 30;
+      width: min(var(--rail-width), calc(100vw - 3rem));
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 1rem 0 0;
+      border-right: 1px solid var(--line);
+      background: color-mix(in srgb, var(--rail) 72%, transparent);
+      backdrop-filter: blur(18px);
+      box-shadow: 12px 0 40px rgb(0 0 0 / 28%);
+      transform: translateX(0);
+      transition: transform 180ms ease;
+    }
+    body.sidebar-closed aside {
+      transform: translateX(-105%);
+      pointer-events: none;
+    }
+    .library-head { flex: 0 0 auto; padding: 0 1rem .35rem; }
+    .library-mark { display: grid; gap: .2rem; margin: 0 0 .6rem; }
+    .library-mark strong { font-size: 1.05rem; }
+    .library-mark span, .works-link { color: var(--muted); font-size: .78rem; }
+    .works-link { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; margin: -12.5px 0 calc(.6rem - 12.5px); color: var(--bookmark); }
+    nav { flex: 1; overflow: auto; padding: 0 1rem 2rem; }
+    ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+    .part-link {
+      display: block;
+      padding: .55rem .7rem;
+      border-radius: var(--control-radius);
+      color: inherit;
+      background: var(--rail-raised);
+      text-decoration: none;
+      line-height: 1.35;
+    }
+    .part-link[aria-current="page"] { outline: 1px solid var(--bookmark); }
+    .adv-group { display: grid; gap: .35rem; }
+    .adv-toggle {
+      display: block;
+      width: 100%;
+      padding: .55rem .7rem;
+      border: 1px solid var(--line);
+      border-radius: var(--control-radius);
+      color: inherit;
+      background: transparent;
+      font: inherit;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+    .adv-group.is-collapsed > ol { display: none; }
+    iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #111; }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body class="sidebar-closed">
+  <button type="button" id="library-toggle" aria-controls="library-sidebar" aria-expanded="false">目次</button>
+  <button type="button" id="library-backdrop" tabindex="-1" aria-hidden="true"></button>
+  <aside id="library-sidebar" aria-label="Chapter parts">
+    <div class="library-head">
+      <p class="library-mark"><strong>茶の本</strong><span>岡倉天心</span></p>
+      <a class="works-link" href="./">Shelf</a>
+    </div>
+    <nav>
+      <ol>
+        <li><a class="part-link is-loaded" href="cha-no-hon-01-reader.html" target="reader-frame" aria-current="page">第一章　人情の碗</a></li>
+        <li><a class="part-link" href="cha-no-hon-02-reader.html" target="reader-frame">第二章　茶の諸流</a></li>
+        <li><a class="part-link" href="cha-no-hon-03-reader.html" target="reader-frame">第三章　道教と禅道</a></li>
+        <li><a class="part-link" href="cha-no-hon-04-reader.html" target="reader-frame">第四章　茶室</a></li>
+        <li><a class="part-link" href="cha-no-hon-05-reader.html" target="reader-frame">第五章　芸術鑑賞</a></li>
+        <li><a class="part-link" href="cha-no-hon-06-reader.html" target="reader-frame">第六章　花</a></li>
+        <li><a class="part-link" href="cha-no-hon-07-reader.html" target="reader-frame">第七章　茶の宗匠</a></li>
+        <li><a class="part-link" href="cha-no-hon-08-reader.html" target="reader-frame">注</a></li>
+      </ol>
+    </nav>
+  </aside>
+  <iframe id="reader-frame" name="reader-frame" title="Selected part" src="cha-no-hon-01-reader.html"></iframe>
+  <script>
+    (() => {
+      const LAST_READER_KEY = 'cha-no-hon-last-reader-v1';
+      const body = document.body;
+      const toggle = document.getElementById('library-toggle');
+      const backdrop = document.getElementById('library-backdrop');
+      const frame = document.getElementById('reader-frame');
+      const links = [...document.querySelectorAll('.part-link')];
+      const groups = [...document.querySelectorAll('.adv-group')];
+      const setClosed = (closed) => {
+        body.classList.toggle('sidebar-closed', closed);
+        toggle.setAttribute('aria-expanded', String(!closed));
+      };
+      const setGroupOpen = (group, open) => {
+        group.classList.toggle('is-collapsed', !open);
+        const button = group.querySelector('.adv-toggle');
+        if (button) button.setAttribute('aria-expanded', String(open));
+      };
+      const expandOnly = (group) => {
+        groups.forEach((item) => setGroupOpen(item, item === group));
+      };
+      const selectReader = (link) => {
+        links.forEach((item) => item.removeAttribute('aria-current'));
+        link.setAttribute('aria-current', 'page');
+        frame.src = link.getAttribute('href');
+        expandOnly(link.closest('.adv-group'));
+        try { localStorage.setItem(LAST_READER_KEY, link.getAttribute('href')); } catch (error) {}
+        setClosed(true);
+      };
+      toggle.addEventListener('click', () => {
+        setClosed(!body.classList.contains('sidebar-closed'));
+      });
+      backdrop.addEventListener('click', () => setClosed(true));
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') setClosed(true);
+      });
+      groups.forEach((group) => {
+        const button = group.querySelector('.adv-toggle');
+        if (!button) return;
+        button.addEventListener('click', () => {
+          setGroupOpen(group, group.classList.contains('is-collapsed'));
+        });
+      });
+      links.forEach((link) => link.addEventListener('click', (event) => {
+        event.preventDefault();
+        selectReader(link);
+      }));
+      let saved = null;
+      try { saved = localStorage.getItem(LAST_READER_KEY); } catch (error) {}
+      const restored = saved && links.find((link) => link.getAttribute('href') === saved);
+      if (restored) selectReader(restored);
+    })();
+  </script>
+</body>
+</html>
