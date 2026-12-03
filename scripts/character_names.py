@@ -43,6 +43,20 @@ def default_character_names(work_id: str | None = None) -> dict[str, str]:
     return load_character_names(path, work_id)
 
 
+def character_name_notes(work_id: str) -> dict[str, tuple[str, str]]:
+    """surface → (Korean note, kind such as 등장인물/지명) for names that carry a "ko" note."""
+    path = Path(__file__).with_name("character_names.json")
+    if not path.is_file():
+        return {}
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    return {
+        str(item["surface"]): (str(item["ko"]), str(item.get("pos") or "고유명사"))
+        for group in _name_groups(payload, work_id)
+        for item in group
+        if item.get("ko")
+    }
+
+
 def character_name_spans(
     text: str,
     names: dict[str, str],

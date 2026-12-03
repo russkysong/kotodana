@@ -26,8 +26,15 @@ directory). Today it has 吾輩は猫である (夏目漱石), 羅生門 (芥川
 藪の中 (芥川竜之介), 倫敦塔 (夏目漱石), 陰翳礼讃 (谷崎潤一郎), and 茶の本
 (岡倉天心, 村岡博訳), 坊っちゃん (夏目漱石), and こころ (夏目漱石).
 
-`site/index.html` is the shelf page. Book pages are built elsewhere and copied
-in; only public-domain works go here.
+`site/index.html` is the shelf page. This repository builds the books.
+
+```sh
+python scripts/build_wagahai.py
+python scripts/build_aozora_work.py rashomon
+python scripts/publish_site.py
+```
+
+`build_aozora_work.py` also builds yabunonaka, rondonto, inei-raisan, cha-no-hon, botchan, and kokoro. Builds land in `output/` with the word notebook and local read-aloud. `publish_site.py` copies them into `site/`, hides the notebook, and keeps Wagahai's recorded clips in `site/audio/`. Aozora source HTML stays in `aozora/`, which git ignores.
 
 ## How to use it on your computer
 
