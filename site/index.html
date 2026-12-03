@@ -54,11 +54,23 @@
     .art--cha-no-hon { background: #e9e1cf; }
     .art--botchan { background: #ece0cc; }
     .art--kokoro { background: #e3e0d5; }
-    /* Typeset cover: the title in vertical type, so no publisher artwork is needed. */
+    /* Typeset cover: the title in vertical type and an original emblem, so no publisher artwork is needed. */
     .cover { display: flex; flex-direction: row-reverse; justify-content: space-between; gap: .6rem; height: 16.4rem; aspect-ratio: 422 / 600; padding: 1.4rem 1.1rem; background: var(--cover); border: 1px solid #d9d2bf; box-shadow: var(--cover-shadow); font-family: var(--serif); transition: transform 260ms var(--ease), box-shadow 260ms var(--ease); }
     .cover-title, .cover-author { writing-mode: vertical-rl; white-space: nowrap; }
     .cover-title { font-size: 1.45rem; font-weight: 600; letter-spacing: .22em; }
     .cover-author { align-self: flex-end; color: var(--muted); font-size: .8rem; letter-spacing: .3em; }
+    /* Cover emblems: original line drawings, one per book (site/covers/). */
+    .cover { position: relative; }
+    .cover-art { position: absolute; left: 9%; top: 11%; width: 58%; height: auto; pointer-events: none; }
+    .cover-author { position: relative; }
+    .art--wagahai .cover { background: #f7f0dc; } .art--wagahai .cover-title { color: #4e4220; }
+    .art--rashomon .cover { background: #f5ebe0; } .art--rashomon .cover-title { color: #5e2a1d; }
+    .art--yabunonaka .cover { background: #eef1e4; } .art--yabunonaka .cover-title { color: #2f4428; }
+    .art--rondonto .cover { background: #eceef0; } .art--rondonto .cover-title { color: #2d3743; }
+    .art--inei-raisan .cover { background: #2c2a25; border-color: #1f1d19; } .art--inei-raisan .cover-title { color: #efe6cf; } .art--inei-raisan .cover-author { color: #b8ad93; }
+    .art--cha-no-hon .cover { background: #f1f1e2; } .art--cha-no-hon .cover-title { color: #3a4826; }
+    .art--botchan .cover { background: #f8eee2; } .art--botchan .cover-title { color: #5c361d; }
+    .art--kokoro .cover { background: #f6ece8; } .art--kokoro .cover-title { color: #5f2320; }
     .work-copy { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding-block: 1.2rem .9rem; }
     .work h3 { font-family: var(--serif); font-weight: 600; font-size: 1.4rem; line-height: 1.65; letter-spacing: .015em; overflow-wrap: anywhere; text-wrap: pretty; }
     .byline { margin-top: .85rem; color: var(--muted); font-size: .75rem; }
@@ -153,6 +165,7 @@
         <a class="work" href="wagahai-reader.html" aria-labelledby="wagahai-title wagahai-action">
           <div class="art art--wagahai">
             <div class="cover" lang="ja" aria-hidden="true">
+              <img class="cover-art" src="covers/wagahai.svg" alt="" width="100" height="100">
               <span class="cover-title">吾輩は猫である</span>
               <span class="cover-author">夏目漱石</span>
             </div>
@@ -167,6 +180,7 @@
         <a class="work" href="rashomon-reader.html" aria-labelledby="rashomon-title rashomon-action">
           <div class="art art--rashomon">
             <div class="cover" lang="ja" aria-hidden="true">
+              <img class="cover-art" src="covers/rashomon.svg" alt="" width="100" height="100">
               <span class="cover-title">羅生門</span>
               <span class="cover-author">芥川竜之介</span>
             </div>
@@ -181,6 +195,7 @@
         <a class="work" href="yabunonaka-reader.html" aria-labelledby="yabunonaka-title yabunonaka-action">
           <div class="art art--yabunonaka">
             <div class="cover" lang="ja" aria-hidden="true">
+              <img class="cover-art" src="covers/yabunonaka.svg" alt="" width="100" height="100">
               <span class="cover-title">藪の中</span>
               <span class="cover-author">芥川竜之介</span>
             </div>
@@ -195,6 +210,7 @@
         <a class="work" href="rondonto-reader.html" aria-labelledby="rondonto-title rondonto-action">
           <div class="art art--rondonto">
             <div class="cover" lang="ja" aria-hidden="true">
+              <img class="cover-art" src="covers/rondonto.svg" alt="" width="100" height="100">
               <span class="cover-title">倫敦塔</span>
               <span class="cover-author">夏目漱石</span>
             </div>
@@ -209,6 +225,7 @@
         <a class="work" href="inei-raisan-reader.html" aria-labelledby="inei-raisan-title inei-raisan-action">
           <div class="art art--inei-raisan">
             <div class="cover" lang="ja" aria-hidden="true">
+              <img class="cover-art" src="covers/inei-raisan.svg" alt="" width="100" height="100">
               <span class="cover-title">陰翳礼讃</span>
               <span class="cover-author">谷崎潤一郎</span>
             </div>
@@ -223,6 +240,7 @@
         <a class="work" href="cha-no-hon-reader.html" aria-labelledby="cha-no-hon-title cha-no-hon-action">
           <div class="art art--cha-no-hon">
             <div class="cover" lang="ja" aria-hidden="true">
+              <img class="cover-art" src="covers/cha-no-hon.svg" alt="" width="100" height="100">
               <span class="cover-title">茶の本</span>
               <span class="cover-author">岡倉天心</span>
             </div>
@@ -237,6 +255,7 @@
         <a class="work" href="botchan-reader.html" aria-labelledby="botchan-title botchan-action">
           <div class="art art--botchan">
             <div class="cover" lang="ja" aria-hidden="true">
+              <img class="cover-art" src="covers/botchan.svg" alt="" width="100" height="100">
               <span class="cover-title">坊っちゃん</span>
               <span class="cover-author">夏目漱石</span>
             </div>
@@ -251,6 +270,7 @@
         <a class="work" href="kokoro-reader.html" aria-labelledby="kokoro-title kokoro-action">
           <div class="art art--kokoro">
             <div class="cover" lang="ja" aria-hidden="true">
+              <img class="cover-art" src="covers/kokoro.svg" alt="" width="100" height="100">
               <span class="cover-title">こころ</span>
               <span class="cover-author">夏目漱石</span>
             </div>
