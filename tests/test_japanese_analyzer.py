@@ -259,3 +259,30 @@ class LearningSpanSelectionTests(unittest.TestCase):
         )
         self.assertEqual(spans[0].surface, "間違いない")
         self.assertEqual(spans[0].pos[0], "形容詞")
+
+    def test_tonto_bad_split_becomes_one_span(self):
+        from japanese_analyzer import SudachiAnalyzer, select_learning_spans
+
+        text = "どこで生れたかとんと見当がつかぬ"
+        spans = select_learning_spans(text, SudachiAnalyzer(), {})
+        surfaces = [span.surface for span in spans]
+        joined = next(span for span in spans if span.surface == "とんと")
+
+        self.assertEqual(surfaces.count("とんと"), 1)
+        self.assertNotIn("んと", surfaces)
+        self.assertEqual(text[joined.start:joined.end], "とんと")
+        self.assertEqual((joined.lemma, joined.reading), ("とんと", "とんと"))
+
+    def test_orphan_nto_is_not_tappable(self):
+        from japanese_analyzer import SudachiAnalyzer, select_learning_spans
+
+        spans = select_learning_spans("んと", SudachiAnalyzer(), {})
+
+        self.assertNotIn("んと", [span.surface for span in spans])
+
+    def test_real_short_kana_words_stay_tappable(self):
+        from japanese_analyzer import SudachiAnalyzer, select_learning_spans
+
+        spans = select_learning_spans("おい、まあ。", SudachiAnalyzer(), {})
+
+        self.assertEqual([span.surface for span in spans], ["おい", "まあ"])

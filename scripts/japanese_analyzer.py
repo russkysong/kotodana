@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+import json
 import re
 import warnings
 from functools import lru_cache
 from collections.abc import Mapping
+from pathlib import Path
 
 from sudachipy import dictionary
 from sudachipy.tokenizer import Tokenizer
@@ -30,6 +32,11 @@ DAI_ORDINAL_READINGS = {
 }
 JAPANESE_PATTERN = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]")
 KANJI_PATTERN = re.compile(r"[\u3400-\u9fff\uf900-\ufaff]")
+# Kana letters and the long-vowel mark. The kana block also holds 「・」, which is not a word.
+_KANA_SURFACE = re.compile(r"^[\u3041-\u3096\u309d\u309e\u30a1-\u30fa\u30fc\u30fd\u30fe]+$")
+_SHORT_KANA_MIN = 1
+_SHORT_KANA_MAX = 3
+_HEADWORD_CACHE_PATH = Path(__file__).with_name("daijirin_headwords.json")
 
 
 def katakana_to_hiragana(value: str) -> str:
@@ -101,6 +108,31 @@ def is_eligible(token: JapaneseToken, whitelist: frozenset[str]) -> bool:
     return bool(JAPANESE_PATTERN.search(token.surface))
 
 
+def is_short_kana_surface(surface: str) -> bool:
+    return _SHORT_KANA_MIN <= len(surface) <= _SHORT_KANA_MAX and _KANA_SURFACE.fullmatch(surface) is not None
+
+
+@lru_cache(maxsize=1)
+def daijirin_headwords() -> dict[str, bool]:
+    """Yes/no headword cache. Definitions stay out of this file: Daijirin text is copyrighted."""
+    if not _HEADWORD_CACHE_PATH.is_file():
+        return {}
+    loaded = json.loads(_HEADWORD_CACHE_PATH.read_text(encoding="utf-8"))
+    return {
+        str(word): value
+        for word, value in loaded.items()
+        if isinstance(value, bool)
+    }
+
+
+def is_daijirin_headword(surface: str) -> bool | None:
+    """True/false when this string was checked, None when the cache has no row for it."""
+    cache = daijirin_headwords()
+    if surface not in cache:
+        return None
+    return cache[surface]
+
+
 COMPOUND_MIN_TOKENS = 2
 COMPOUND_MAX_TOKENS = 4
 
@@ -143,6 +175,27 @@ def select_learning_spans(
                 if not _overlaps_claimed_span(span.start, span.end, claimed_offsets):
                     spans.append(span)
             token_index += 2
+            continue
+
+        # Sudachi sometimes leaves a kana scrap (と + んと). An unchecked string
+        # stays as Sudachi split it; only a cached miss is repaired or dropped.
+        if is_short_kana_surface(token.surface) and is_daijirin_headword(token.surface) is False:
+            repaired = _join_bad_kana_split(
+                text, tokens, token_index, spans, claimed_offsets
+            )
+            if repaired is not None:
+                span, next_index, absorbed = repaired
+                if absorbed is not None:
+                    spans = [
+                        existing
+                        for existing in spans
+                        if (existing.start, existing.end) != absorbed
+                    ]
+                spans.append(span)
+                claimed_offsets.append((span.start, span.end))
+                token_index = next_index
+                continue
+            token_index += 1
             continue
 
         if is_eligible(token, single_kana_whitelist) and not _overlaps_claimed_span(
@@ -294,6 +347,85 @@ def _select_compound_spans(
         spans.append(matched_span)
         token_index += matched_size
     return tuple(spans)
+
+
+def _join_bad_kana_split(
+    text: str,
+    tokens: tuple[JapaneseToken, ...],
+    index: int,
+    spans: list[LearningSpan],
+    claimed_offsets: list[tuple[int, int]],
+) -> tuple[LearningSpan, int, tuple[int, int] | None] | None:
+    """Join a kana scrap with a neighbor when that string is a Daijirin headword.
+
+    Try previous+token, then token+next, then all three. The first headword wins.
+    """
+    token = tokens[index]
+    previous = tokens[index - 1] if index > 0 else None
+    following = tokens[index + 1] if index + 1 < len(tokens) else None
+    windows: list[tuple[JapaneseToken, ...]] = []
+    if previous is not None and previous.end == token.start:
+        windows.append((previous, token))
+    if following is not None and token.end == following.start:
+        windows.append((token, following))
+    if (
+        previous is not None
+        and following is not None
+        and previous.end == token.start
+        and token.end == following.start
+    ):
+        windows.append((previous, token, following))
+
+    for window in windows:
+        start = window[0].start
+        end = window[-1].end
+        if is_daijirin_headword(text[start:end]) is not True:
+            continue
+        absorbed = (window[0].start, window[0].end) if window[0] is not token else None
+        if _join_is_blocked(start, end, spans, claimed_offsets, absorbed):
+            continue
+        next_index = index + len(window) - (1 if window[0] is not token else 0)
+        return _span_for_window(text, window), next_index, absorbed
+    return None
+
+
+def _span_for_window(text: str, window: tuple[JapaneseToken, ...]) -> LearningSpan:
+    start = window[0].start
+    end = window[-1].end
+    reading = "".join(token.reading for token in window)
+    return LearningSpan(
+        surface=text[start:end],
+        lemma="".join(token.lemma for token in window),
+        reading=reading,
+        lemma_reading="".join(token.lemma_reading or token.reading for token in window),
+        normalized="".join(token.normalized for token in window),
+        pos=_content_pos(window),
+        start=start,
+        end=end,
+    )
+
+
+def _content_pos(window: tuple[JapaneseToken, ...]) -> tuple[str, ...]:
+    """Sudachi has no POS for the repaired word, so keep the first content token's."""
+    for token in window:
+        if token.pos and token.pos[0] not in EXCLUDED_MAJOR_POS:
+            return token.pos
+    return window[-1].pos
+
+
+def _join_is_blocked(
+    start: int,
+    end: int,
+    spans: list[LearningSpan],
+    claimed_offsets: list[tuple[int, int]],
+    absorbed: tuple[int, int] | None,
+) -> bool:
+    if _overlaps_claimed_span(start, end, claimed_offsets):
+        return True
+    return any(
+        start < span.end and span.start < end and (span.start, span.end) != absorbed
+        for span in spans
+    )
 
 
 def _is_sahen_noun(token: JapaneseToken) -> bool:
