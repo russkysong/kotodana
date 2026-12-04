@@ -272,6 +272,7 @@ class LearningSpanSelectionTests(unittest.TestCase):
         self.assertNotIn("んと", surfaces)
         self.assertEqual(text[joined.start:joined.end], "とんと")
         self.assertEqual((joined.lemma, joined.reading), ("とんと", "とんと"))
+        self.assertEqual(joined.pos[0], "副詞")
 
     def test_orphan_nto_is_not_tappable(self):
         from japanese_analyzer import SudachiAnalyzer, select_learning_spans
@@ -286,3 +287,55 @@ class LearningSpanSelectionTests(unittest.TestCase):
         spans = select_learning_spans("おい、まあ。", SudachiAnalyzer(), {})
 
         self.assertEqual([span.surface for span in spans], ["おい", "まあ"])
+
+    def test_grammar_endings_are_not_glued_onto_words(self):
+        from japanese_analyzer import SudachiAnalyzer, select_learning_spans
+
+        spans = select_learning_spans(
+            "人間らしく教えられた。足りなくっても相違なくっても好きだった。",
+            SudachiAnalyzer(),
+            {},
+        )
+        surfaces = [span.surface for span in spans]
+
+        self.assertIn("人間", surfaces)
+        self.assertIn("教え", surfaces)
+        self.assertIn("足り", surfaces)
+        self.assertIn("相違", surfaces)
+        self.assertIn("好き", surfaces)
+        self.assertNotIn("人間らしく", surfaces)
+        self.assertNotIn("教えられた", surfaces)
+        self.assertNotIn("なくって", surfaces)
+        self.assertNotIn("好きだっ", surfaces)
+        self.assertNotIn("だった", surfaces)
+
+    def test_katakana_iteration_and_long_vowel_stay_tappable(self):
+        from japanese_analyzer import SudachiAnalyzer, select_learning_spans
+
+        spans = select_learning_spans("バッタがあゝ、へえー。", SudachiAnalyzer(), {})
+        surfaces = [span.surface for span in spans]
+
+        self.assertIn("バッタ", surfaces)
+        self.assertIn("あゝ", surfaces)
+        self.assertIn("へえー", surfaces)
+
+    def test_patto_bad_split_becomes_one_adverb(self):
+        from japanese_analyzer import SudachiAnalyzer, select_learning_spans
+
+        spans = select_learning_spans("ぱっと消えた", SudachiAnalyzer(), {})
+        surfaces = [span.surface for span in spans]
+        joined = next(span for span in spans if span.surface == "ぱっと")
+
+        self.assertEqual(surfaces.count("ぱっと"), 1)
+        self.assertNotIn("ぱっ", surfaces)
+        self.assertEqual(joined.pos[0], "副詞")
+
+    def test_dokka_joins_without_swallowing_the_preceding_particle(self):
+        from japanese_analyzer import SudachiAnalyzer, select_learning_spans
+
+        spans = select_learning_spans("ここもどっかへ", SudachiAnalyzer(), {})
+        surfaces = [span.surface for span in spans]
+
+        self.assertIn("どっか", surfaces)
+        self.assertNotIn("もどっ", surfaces)
+        self.assertNotIn("どっ", surfaces)

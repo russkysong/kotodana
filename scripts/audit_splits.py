@@ -21,15 +21,15 @@ CACHE_PATH = Path(__file__).with_name("daijirin_headwords.json")
 OUTPUT_PATH = ROOT / "output" / "split-audit.tsv"
 READER_GLOB = "*-reader.html"
 
-_HIRA = re.compile(r"^[\u3041-\u3096\u309d\u309e]+$")
+_HIRA = re.compile(r"^[\u3041-\u3096\u309d\u309e\u30fc]+$")
 _KATA = re.compile(r"^[\u30a1-\u30fa\u30fc\u30fd\u30fe]+$")
 _KANJI = re.compile(r"[\u3400-\u9fff\uf900-\ufaff]")
-_KIND_ORDER = ("short kana", "katakana", "kanji", "conjugated", "other")
+_KIND_ORDER = ("short-kana", "katakana", "kanji", "conjugated", "other")
 
 
 def split_kind(word: str, lemma: str) -> str:
     if _HIRA.fullmatch(word) and len(word) <= 3:
-        return "short kana"
+        return "short-kana"
     if _KATA.fullmatch(word):
         return "katakana"
     if lemma and lemma != word:

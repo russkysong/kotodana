@@ -34,8 +34,14 @@ JAPANESE_PATTERN = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]")
 KANJI_PATTERN = re.compile(r"[\u3400-\u9fff\uf900-\ufaff]")
 # Kana letters and the long-vowel mark. The kana block also holds 「・」, which is not a word.
 _KANA_SURFACE = re.compile(r"^[\u3041-\u3096\u309d\u309e\u30a1-\u30fa\u30fc\u30fd\u30fe]+$")
+_KATAKANA_ONLY = re.compile(r"^[\u30a1-\u30fa\u30fc\u30fd\u30fe]+$")
+# Old kana spellings (あゝ) and the long-vowel mark (へえー) are not split scraps.
+_REPAIR_SKIP_MARKS = frozenset("ゝゞー")
 _SHORT_KANA_MIN = 1
 _SHORT_KANA_MAX = 3
+# A joined onomatopoeia that ends in と (とんと, ぱっと) is an adverb.
+_JOINED_TO_ADVERB_POS = ("副詞", "*", "*", "*", "*", "*")
+_JOIN_BLOCKED_POS = frozenset({"助動詞", "接尾辞"})
 _HEADWORD_CACHE_PATH = Path(__file__).with_name("daijirin_headwords.json")
 
 
@@ -112,6 +118,55 @@ def is_short_kana_surface(surface: str) -> bool:
     return _SHORT_KANA_MIN <= len(surface) <= _SHORT_KANA_MAX and _KANA_SURFACE.fullmatch(surface) is not None
 
 
+def _leaves_kana_split(surface: str) -> bool:
+    """Katakana, iteration marks, and 「ー」 stay as Sudachi split them.
+
+    Daijirin lists ばった in hiragana, so a katakana バッタ is a cache miss,
+    not a scrap to glue onto a neighbour or drop.
+    """
+    return _KATAKANA_ONLY.fullmatch(surface) is not None or any(
+        mark in surface for mark in _REPAIR_SKIP_MARKS
+    )
+
+
+def _is_kana_scrap(token: JapaneseToken, whitelist: frozenset[str]) -> bool:
+    """A scrap is a tappable short-kana token that is not its own headword.
+
+    Auxiliaries and particles are not scraps. Daijirin de-inflects, so a
+    lookup of られ or らしく would otherwise glue 教えられた and 人間らしく.
+    """
+    if not is_eligible(token, whitelist) or not is_short_kana_surface(token.surface):
+        return False
+    if _leaves_kana_split(token.surface):
+        return False
+    return is_daijirin_headword(token.surface) is False
+
+
+def _is_filler(token: JapaneseToken) -> bool:
+    return bool(token.pos) and token.pos[0] == "感動詞" and "フィラー" in token.pos[1:3]
+
+
+def _has_blocked_join_pos(token: JapaneseToken) -> bool:
+    if not token.pos:
+        return False
+    if token.pos[0] in _JOIN_BLOCKED_POS:
+        return True
+    return any(part in _JOIN_BLOCKED_POS for part in token.pos[1:3])
+
+
+def _is_join_neighbor(token: JapaneseToken, whitelist: frozenset[str]) -> bool:
+    """A join may add a particle (と, か) or another short-kana scrap.
+
+    接続助詞 (て, ば) only finishes a conjugation, which Daijirin then
+    de-inflects into a false headword such as なくって.
+    """
+    if token.pos and token.pos[0] == "助詞":
+        if len(token.pos) > 1 and token.pos[1] == "接続助詞":
+            return False
+        return True
+    return _is_kana_scrap(token, whitelist)
+
+
 @lru_cache(maxsize=1)
 def daijirin_headwords() -> dict[str, bool]:
     """Yes/no headword cache. Definitions stay out of this file: Daijirin text is copyrighted."""
@@ -177,11 +232,12 @@ def select_learning_spans(
             token_index += 2
             continue
 
-        # Sudachi sometimes leaves a kana scrap (と + んと). An unchecked string
-        # stays as Sudachi split it; only a cached miss is repaired or dropped.
-        if is_short_kana_surface(token.surface) and is_daijirin_headword(token.surface) is False:
+        # Sudachi sometimes leaves a kana scrap (と + んと). Only a tappable
+        # token is a scrap, and only a cached miss is repaired. A filler that
+        # still has no headword is dropped; every other miss stays tappable.
+        if _is_kana_scrap(token, single_kana_whitelist):
             repaired = _join_bad_kana_split(
-                text, tokens, token_index, spans, claimed_offsets
+                text, tokens, token_index, spans, claimed_offsets, single_kana_whitelist
             )
             if repaired is not None:
                 span, next_index, absorbed = repaired
@@ -195,8 +251,9 @@ def select_learning_spans(
                 claimed_offsets.append((span.start, span.end))
                 token_index = next_index
                 continue
-            token_index += 1
-            continue
+            if _is_filler(token):
+                token_index += 1
+                continue
 
         if is_eligible(token, single_kana_whitelist) and not _overlaps_claimed_span(
             token.start, token.end, claimed_offsets
@@ -355,19 +412,22 @@ def _join_bad_kana_split(
     index: int,
     spans: list[LearningSpan],
     claimed_offsets: list[tuple[int, int]],
+    whitelist: frozenset[str],
 ) -> tuple[LearningSpan, int, tuple[int, int] | None] | None:
-    """Join a kana scrap with a neighbor when that string is a Daijirin headword.
+    """Join a kana scrap with a particle or another scrap when that string is a headword.
 
-    Try previous+token, then token+next, then all three. The first headword wins.
+    Try token+next, then previous+token, then all three. Forward wins so that
+    どっ+か becomes どっか before も+どっ is taken as the verb 戻る.
+    A window that takes in an auxiliary or a suffix is grammar, not a split word.
     """
     token = tokens[index]
     previous = tokens[index - 1] if index > 0 else None
     following = tokens[index + 1] if index + 1 < len(tokens) else None
     windows: list[tuple[JapaneseToken, ...]] = []
-    if previous is not None and previous.end == token.start:
-        windows.append((previous, token))
     if following is not None and token.end == following.start:
         windows.append((token, following))
+    if previous is not None and previous.end == token.start:
+        windows.append((previous, token))
     if (
         previous is not None
         and following is not None
@@ -377,6 +437,8 @@ def _join_bad_kana_split(
         windows.append((previous, token, following))
 
     for window in windows:
+        if not _window_can_join(window, token, whitelist):
+            continue
         start = window[0].start
         end = window[-1].end
         if is_daijirin_headword(text[start:end]) is not True:
@@ -389,6 +451,16 @@ def _join_bad_kana_split(
     return None
 
 
+def _window_can_join(
+    window: tuple[JapaneseToken, ...],
+    anchor: JapaneseToken,
+    whitelist: frozenset[str],
+) -> bool:
+    if any(_has_blocked_join_pos(token) or _leaves_kana_split(token.surface) for token in window):
+        return False
+    return all(token is anchor or _is_join_neighbor(token, whitelist) for token in window)
+
+
 def _span_for_window(text: str, window: tuple[JapaneseToken, ...]) -> LearningSpan:
     start = window[0].start
     end = window[-1].end
@@ -399,10 +471,17 @@ def _span_for_window(text: str, window: tuple[JapaneseToken, ...]) -> LearningSp
         reading=reading,
         lemma_reading="".join(token.lemma_reading or token.reading for token in window),
         normalized="".join(token.normalized for token in window),
-        pos=_content_pos(window),
+        pos=_joined_pos(window, text[start:end]),
         start=start,
         end=end,
     )
+
+
+def _joined_pos(window: tuple[JapaneseToken, ...], surface: str) -> tuple[str, ...]:
+    """とんと and ぱっと are adverbs even when the scrap itself is tagged 感動詞."""
+    if surface.endswith("と"):
+        return _JOINED_TO_ADVERB_POS
+    return _content_pos(window)
 
 
 def _content_pos(window: tuple[JapaneseToken, ...]) -> tuple[str, ...]:
