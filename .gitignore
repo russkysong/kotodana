@@ -28,3 +28,8 @@ CLAUDE.md
 # Public Kotodana site headers.
 !/site/_headers
 tools/daijirin_check
+
+# Local agent and design-tool files (kept out of the public repo)
+.cursor/
+.impeccable/
+/program.md
