@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from glossary_context import _sense_kind  # noqa: E402
-from glossary_store import known_word_key  # noqa: E402
+from glossary_store import known_word_key, pos_label_ko  # noqa: E402
 
 CACHE = ROOT / "output" / "dict-cache"
 WIKI_GZ = CACHE / "jawiktionary.jsonl.gz"
@@ -34,6 +34,7 @@ JMDICT_GZ = CACHE / "JMdict_e.gz"
 KO_CACHE = CACHE / "ko-cache.json"
 OUT_JSON = ROOT / "data" / "glossary_open_ko.json"
 GAPS = ROOT / "output" / "sense-gaps.tsv"
+OPEN_SOURCES = frozenset({"ja-wiktionary", "jmdict"})
 
 # Mixed grammar the store tests keep blank on purpose.
 SKIP_LEMMAS = frozenset({"よう", "もの"})
@@ -153,10 +154,12 @@ def load_words() -> dict[str, dict]:
                 )
             key = attrs.get("data-key") or ""
             lemma = attrs.get("data-lemma") or ""
-            if not key or not lemma:
+            if not key or not lemma or "※" in lemma:
                 continue
             meanings = attrs.get("data-meanings-ko", "[]")
-            empty = meanings in {"[]", "", "null"}
+            # Cards this script filled before count as empty, so a rerun
+            # rebuilds them instead of dropping them.
+            empty = meanings in {"[]", "", "null"} or attrs.get("data-source") in OPEN_SOURCES
             window = re.sub(r"<[^>]+>", "", text[max(0, match.start() - 280): match.end() + 280])
             window = re.sub(r"\s+", "", window)
             rec = words.setdefault(key, {
@@ -491,13 +494,14 @@ def polish(text: str) -> list[str]:
 
 
 def gap_reason(glosses: list[str], category: str, open_senses: int, daijirin_senses: int) -> str:
+    """Why this card may be missing the sense the book uses, or "" when it looks complete."""
     if category != "study" or daijirin_senses < open_senses + 2:
         return ""
     if glosses and all(re.search(r"姓|人名|地名|苗字|家名", gloss) for gloss in glosses):
         return "name-only"
     if glosses and all(re.search(r"古語|廃語|死語", gloss) for gloss in glosses):
         return "archaic-only"
-    return ""
+    return "fewer-senses"
 
 
 def daijirin_counts(lemmas: list[str]) -> dict[str, int]:
@@ -663,7 +667,7 @@ def main() -> None:
         entries[key] = {
             "lemma": word["lemma"],
             "reading": word["reading"],
-            "pos_ko": word["pos"],
+            "pos_ko": pos_label_ko(word["pos"]),
             "meanings_ko": meanings,
             "status": "auto",
             "source": pick["source"],

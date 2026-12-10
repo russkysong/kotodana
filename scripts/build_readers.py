@@ -455,6 +455,15 @@ def annotate_text(
             cursor = end
             continue
         span = payload
+        if "※" in span.surface:
+            # ※ stands for a kanji Aozora shows as an image: keep the book's
+            # reading, but there is no word to look up, so it is not tappable.
+            pieces.append(
+                f"<ruby>{html.escape(span.surface)}<rt>{html.escape(span.reading)}</rt></ruby>"
+                if span.reading and span.reading != span.surface else html.escape(span.surface)
+            )
+            cursor = span.end
+            continue
         pair = (span.surface, span.lemma)
         index = index_counts.get(pair, 0)
         index_counts[pair] = index + 1

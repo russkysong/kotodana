@@ -40,14 +40,24 @@
     .intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; padding: 3.2rem 0 3.15rem; }
     h1 { font-family: var(--serif); font-size: clamp(3rem, 6vw, 4.5rem); font-weight: 500; line-height: 1.18; letter-spacing: .07em; }
     .intro p { padding-bottom: .35rem; color: var(--muted); font-size: .9rem; letter-spacing: .06em; }
-    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--ink); padding: 1.1rem 0 1.5rem; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); padding: 1.1rem 0 1.5rem; }
     .section-head h3 { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; letter-spacing: .1em; }
     .author + .author { margin-top: 3.5rem; }
     /* Novels & stories / Essays: one band per kind of book, authors inside. */
+    /* Strong rule = kind of book; light rule = author. The first author sits right under the kind. */
     .category + .category { margin-top: 5.5rem; }
-    .category-head { display: flex; align-items: baseline; gap: 1rem; padding-bottom: 1.6rem; }
+    .category-head { display: flex; align-items: baseline; gap: 1rem; border-top: 1px solid var(--ink); padding: 1.5rem 0 1.4rem; }
     .category-head h2 { font-family: var(--serif); font-size: clamp(1.75rem, 3vw, 2.2rem); font-weight: 500; letter-spacing: .08em; }
-    .category-head p { color: var(--muted); font-size: .75rem; letter-spacing: .05em; }
+    .category-head p { color: var(--olive); font-size: .75rem; font-weight: 600; letter-spacing: .05em; }
+    .category-head + .author .section-head { border-top: 0; padding-top: .2rem; }
+    /* Authors with one book each share a row on wide screens instead of leaving half of it empty. */
+    @media (min-width: 801px) {
+      .category--pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
+      .category--pair .category-head { grid-column: 1 / -1; }
+      .category--pair .author + .author { margin-top: 0; }
+      .category--pair .section-head { border-top: 0; padding-top: .2rem; }
+      .category--pair .novel-grid { grid-template-columns: minmax(0, 1fr); }
+    }
     .author-ja { margin-left: .6rem; color: var(--muted); font-size: .8em; font-weight: 500; letter-spacing: .12em; }
     .section-head p { color: var(--muted); font-size: .75rem; letter-spacing: .05em; white-space: nowrap; }
     .author-ja { display: inline-block; white-space: nowrap; }
@@ -126,6 +136,7 @@
       .intro p { margin-top: 1rem; font-size: .8rem; }
       .section-head { padding: .9rem 0 1.2rem; }
       .section-head h3 { font-size: 1.2rem; }
+      .author-ja { display: block; margin: .1rem 0 0; font-size: .75em; }
       .author + .author { margin-top: 2.5rem; }
       .category + .category { margin-top: 3.75rem; }
       .category-head { padding-bottom: 1.1rem; }
@@ -166,7 +177,7 @@
   <main class="wrap" id="main" tabindex="-1">
     <div class="intro">
       <h1>Shelf</h1>
-      <p>Read Japanese books with furigana and tap-for-meaning.</p>
+      <p>Read Japanese books with furigana and tap&#8209;for&#8209;meaning.</p>
     </div>
     <section class="category" id="fiction" aria-labelledby="fiction-heading">
       <div class="category-head">
@@ -280,7 +291,7 @@
       </div>
     </section>
     </section>
-    <section class="category" id="essays" aria-labelledby="essays-heading">
+    <section class="category category--pair" id="essays" aria-labelledby="essays-heading">
       <div class="category-head">
         <h2 id="essays-heading">Essays</h2>
         <p>2 books</p>
