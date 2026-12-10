@@ -11,3 +11,10 @@ scripts/build_hanja_ko.py from:
   https://www.unicode.org/charts/unihan.html
 - KANJIDIC2, Electronic Dictionary Research and Development Group
   (CC BY-SA 4.0), https://www.edrdg.org/wiki/index.php/KANJIDIC_Project
+
+data/glossary_open_ko.json (Korean glosses for words the other layers
+leave blank) is licensed CC BY-SA 4.0 and built from:
+- Japanese Wiktionary (CC BY-SA 4.0), https://ja.wiktionary.org/
+  Machine-readable extract: https://kaikki.org/jawiktionary/rawdata.html
+- JMdict, Electronic Dictionary Research and Development Group
+  (CC BY-SA 4.0), https://www.edrdg.org/jmdict/j_jmdict.html

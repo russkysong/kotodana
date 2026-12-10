@@ -471,7 +471,13 @@ def annotate_text(
         forced_category = None
         match = neighbor_match(text, span, tokens)
         # 余/よ is already an automatic entry, and that entry mixes “other” with “I”.
-        if match and (entry.status == "lookup" or (entry.status == "auto" and span.surface == "余")):
+        # Open-dictionary glosses still lose to a neighbor rule: おく stays
+        # "해 두다" only after て/で, instead of a blanket dictionary sense.
+        if match and (
+            entry.status == "lookup"
+            or entry.source in {"ja-wiktionary", "jmdict"}
+            or (entry.status == "auto" and span.surface == "余")
+        ):
             entry = match.entry
             forced_category = match.category
             if match.reading is not None:

@@ -42,7 +42,7 @@
       backdrop-filter: blur(12px);
       transition: transform .22s ease;
     }
-    body:not(:has(article.wagahai)) .reader-header.is-hidden {
+    body:not(:has(article.novel)) .reader-header.is-hidden {
       transform: translateY(-100%);
     }
     .brand { display: grid; gap: .12rem; }
@@ -124,10 +124,6 @@
       cursor: pointer;
     }
     main { padding: clamp(2.6rem, 7vw, 6rem) 1.25rem 8rem; }
-    .novel { max-width: 42rem; margin: 0 auto; }
-    @media (min-width: 900px) {
-      .novel:not(.wagahai) { max-width: 56rem; }
-    }
     .eyebrow { margin: 0 0 .7rem; color: var(--accent); font-size: .8rem; letter-spacing: .14em; }
     .afterword-mark {
       margin: 2.4rem 0 .7rem;
@@ -160,7 +156,7 @@
     }
     #novel-body p.blank { min-height: calc(1em * var(--reading-line-height)); padding-top: 0; }
     #novel-body p.blank br { display: none; }
-    .novel.wagahai {
+    .novel {
       width: 100%;
       max-width: none;
       height: 100%;
@@ -170,51 +166,51 @@
       overflow-x: auto;
       overflow-y: hidden;
     }
-    body:has(article.wagahai) {
+    body:has(article.novel) {
       height: 100vh;
       height: 100dvh;
       overflow: hidden;
       display: flex;
       flex-direction: column;
     }
-    body:has(article.wagahai) > main {
+    body:has(article.novel) > main {
       flex: 1;
       min-height: 0;
       padding: 1.1rem 0;
       overflow: hidden;
     }
-    body:has(article.wagahai) #dictionary-credit { display: none; }
-    .novel.wagahai .eyebrow {
+    body:has(article.novel) #dictionary-credit { display: none; }
+    .novel .eyebrow {
       margin: 0 1rem 0 0;
     }
-    .novel.wagahai h1 {
+    .novel h1 {
       margin: 0 1.6rem 0 0;
       font-size: clamp(1.45rem, 3vw, 1.8rem);
     }
-    .novel.wagahai #novel-body {
+    .novel #novel-body {
       font-size: calc(clamp(1.18rem, 1.7vw, 1.42rem) * var(--reading-scale));
       line-height: 2.15;
       letter-spacing: .08em;
       height: 100%;
     }
-    .novel.wagahai #novel-body > p {
+    .novel #novel-body > p {
       margin: 0;
       margin-block-end: 1.55em;
       padding-top: 0;
       text-indent: 1em;
       min-height: 0;
     }
-    .novel.wagahai .study-word {
+    .novel .study-word {
       border-bottom: 0;
       text-decoration: underline dotted color-mix(in srgb, var(--accent) 56%, transparent);
       text-underline-offset: .18em;
     }
-    .novel.wagahai ruby {
+    .novel ruby {
       ruby-position: over;
     }
-    .novel.wagahai .study-word rt,
-    .novel.wagahai .reference-word rt,
-    .novel.wagahai .character-name rt {
+    .novel .study-word rt,
+    .novel .reference-word rt,
+    .novel .character-name rt {
       position: static;
       left: auto;
       bottom: auto;
@@ -240,7 +236,7 @@
       font-weight: 700;
       text-decoration: none;
     }
-    .novel.wagahai .chapter-nav {
+    .novel .chapter-nav {
       writing-mode: horizontal-tb;
       display: flex;
       align-items: center;
@@ -397,6 +393,11 @@
       line-height: 1.5;
     }
     .dictionary-credit a { color: inherit; }
+    .glossary-credit {
+      margin: .15rem 0 0;
+      font-size: .8rem;
+    }
+    .glossary-credit a { color: inherit; }
     @media (prefers-color-scheme: dark) {
       :root {
         --paper: #171714;
@@ -444,7 +445,7 @@
       main { padding: 1.75rem 1rem 6rem; }
       h1 { margin-bottom: 2rem; font-size: 1.4rem; }
       #novel-body { font-size: calc(1.25rem * var(--reading-scale)); }
-      .novel.wagahai #novel-body { font-size: calc(1.12rem * var(--reading-scale)); }
+      .novel #novel-body { font-size: calc(1.12rem * var(--reading-scale)); }
       .glossary-card {
         inset: auto .75rem max(.75rem, env(safe-area-inset-bottom)) .75rem !important;
         width: auto;
@@ -508,7 +509,7 @@
       }
       h1 { margin-bottom: 2rem; font-size: 1.4rem; }
       #novel-body { font-size: calc(1.25rem * var(--reading-scale)); }
-      .novel.wagahai #novel-body { font-size: calc(1.12rem * var(--reading-scale)); }
+      .novel #novel-body { font-size: calc(1.12rem * var(--reading-scale)); }
       .glossary-card {
         inset: auto .75rem max(.75rem, env(safe-area-inset-bottom)) .75rem !important;
         width: auto;
@@ -603,6 +604,7 @@
     </div>
     <p id="glossary-status" class="glossary-meta"></p>
     <p id="glossary-source" class="glossary-meta"></p>
+    <p id="glossary-credit" class="glossary-credit" hidden></p>
     <p id="glossary-pos" class="glossary-meta glossary-pos"></p>
     <ol id="glossary-meaning" class="glossary-meaning" lang="ko"></ol>
     <div class="glossary-actions">
@@ -805,6 +807,36 @@
         }
       };
 
+      const showOpenGlossaryCredit = (word) => {
+        const credit = document.getElementById('glossary-credit');
+        if (!credit) return;
+        credit.replaceChildren();
+        const source = word.dataset.source || '';
+        let label = '';
+        let href = '';
+        if (source === 'ja-wiktionary') {
+          label = 'Wiktionary';
+          const sourceId = word.dataset.sourceId || '';
+          href = sourceId.startsWith('http')
+            ? sourceId
+            : `https://ja.wiktionary.org/wiki/${encodeURIComponent(word.dataset.lemma || '')}`;
+        } else if (source === 'jmdict' || source === 'jmdict-codex') {
+          label = 'JMdict (EDRDG)';
+          href = 'https://www.edrdg.org/jmdict/j_jmdict.html';
+        }
+        if (!label) {
+          credit.hidden = true;
+          return;
+        }
+        const link = document.createElement('a');
+        link.href = href;
+        link.target = '_blank';
+        link.rel = 'noreferrer';
+        link.textContent = label;
+        credit.hidden = false;
+        credit.append(link);
+      };
+
       const openGlossary = (word) => {
         if (word.classList.contains('is-known')) return;
         if (activeWord && activeWord !== word) {
@@ -825,6 +857,7 @@
         document.getElementById('glossary-source').textContent = word.dataset.sourceId
           ? `${word.dataset.source} · ${word.dataset.sourceId}`
           : word.dataset.source;
+        showOpenGlossaryCredit(word);
         const isReference = word.dataset.category && word.dataset.category !== 'study';
         saveWordButton.hidden = Boolean(isReference);
         markKnownButton.hidden = Boolean(isReference);
@@ -1488,7 +1521,7 @@
         ttsCurrentBlock = block;
         block.classList.add('is-tts-current');
         const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
-        const tategaki = Boolean(document.querySelector('article.wagahai'));
+        const tategaki = Boolean(document.querySelector('article.novel'));
         block.scrollIntoView({
           block: tategaki ? 'nearest' : 'center',
           inline: tategaki ? 'center' : 'nearest',
@@ -1796,7 +1829,7 @@
           } catch (error) {}
         });
       }
-      const tategakiArticle = document.querySelector('article.wagahai');
+      const tategakiArticle = document.querySelector('article.novel');
       if (tategakiArticle) {
         const scrollTategakiToStart = () => {
           tategakiArticle.scrollLeft = tategakiArticle.scrollWidth;
@@ -1812,7 +1845,7 @@
       }
       window.addEventListener('resize', () => { if (activeWord && !glossary.hidden) positionGlossary(activeWord); });
       const readerHeader = document.querySelector('.reader-header');
-      if (readerHeader && !document.querySelector('article.wagahai')) {
+      if (readerHeader && !document.querySelector('article.novel')) {
         let lastScrollY = window.scrollY;
         window.addEventListener('scroll', () => {
           const y = window.scrollY;
