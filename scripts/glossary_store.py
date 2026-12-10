@@ -29,7 +29,19 @@ POS_KO = {
     "連体詞": "관형사",
     "接続詞": "접속사",
     "感動詞": "감탄사",
+    "代名詞": "대명사",
+    "接頭辞": "접두사",
+    "接尾辞": "접미사",
+    "助詞": "조사",
+    "助動詞": "조동사",
+    "補助記号": "기호",
+    "記号": "기호",
 }
+
+
+def pos_label_ko(pos_ko: str) -> str:
+    """Korean label for every part; leftovers such as 接頭辞 come from older layers."""
+    return " ".join(POS_KO.get(part, part) for part in pos_ko.split())
 
 
 def normalized_word(value: str) -> str:
@@ -292,7 +304,7 @@ def _entry_from_record(record: Any) -> GlossaryEntry:
     return GlossaryEntry(
         lemma=str(record["lemma"]),
         reading=str(record["reading"]),
-        pos_ko=str(record.get("pos_ko", "")),
+        pos_ko=pos_label_ko(str(record.get("pos_ko", ""))),
         meanings_ko=tuple(str(meaning) for meaning in meanings),
         status=record["status"],
         source=str(record["source"]),

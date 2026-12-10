@@ -6279,6 +6279,123 @@
       "source_id": "2026-12-02",
       "status": "verified",
       "jlpt_level": "N3"
+    },
+    "他␟ひと": {
+      "lemma": "他",
+      "meanings_ko": [
+        "남",
+        "다른 사람"
+      ],
+      "pos_ko": "명사",
+      "reading": "ひと",
+      "source": "kotodana-hand",
+      "source_id": "hand-2026-12-10",
+      "status": "verified"
+    },
+    "もっとも␟もっとも": {
+      "lemma": "もっとも",
+      "meanings_ko": [
+        "하기는; 다만 (앞 말에 단서를 달 때)",
+        "지당함, 당연함"
+      ],
+      "pos_ko": "접속사",
+      "reading": "もっとも",
+      "source": "kotodana-hand",
+      "source_id": "hand-2026-12-10",
+      "status": "verified"
+    },
+    "いえ␟いえ": {
+      "lemma": "いえ",
+      "meanings_ko": [
+        "아니요",
+        "아뇨"
+      ],
+      "pos_ko": "감탄사",
+      "reading": "いえ",
+      "source": "kotodana-hand",
+      "source_id": "hand-2026-12-10",
+      "status": "verified"
+    },
+    "拝見する␟はいけんする": {
+      "lemma": "拝見する",
+      "meanings_ko": [
+        "삼가 보다 ('보다'의 겸양어)"
+      ],
+      "pos_ko": "동사",
+      "reading": "はいけんする",
+      "source": "kotodana-hand",
+      "source_id": "hand-2026-12-10",
+      "status": "verified"
+    },
+    "御承知␟ごしょうち": {
+      "lemma": "御承知",
+      "meanings_ko": [
+        "알고 계심 ('承知'의 높임말)"
+      ],
+      "pos_ko": "명사",
+      "reading": "ごしょうち",
+      "source": "kotodana-hand",
+      "source_id": "hand-2026-12-10",
+      "status": "verified"
+    },
+    "において␟において": {
+      "lemma": "において",
+      "meanings_ko": [
+        "~에서",
+        "~에 있어서"
+      ],
+      "pos_ko": "구",
+      "reading": "において",
+      "source": "kotodana-hand",
+      "source_id": "hand-2026-12-10",
+      "status": "verified"
+    },
+    "における␟における": {
+      "lemma": "における",
+      "meanings_ko": [
+        "~에서의",
+        "~에 있어서의"
+      ],
+      "pos_ko": "구",
+      "reading": "における",
+      "source": "kotodana-hand",
+      "source_id": "hand-2026-12-10",
+      "status": "verified"
+    },
+    "坊っちゃん␟ぼっちゃん": {
+      "lemma": "坊っちゃん",
+      "meanings_ko": [
+        "도련님",
+        "세상 물정 모르는 도련님"
+      ],
+      "pos_ko": "명사",
+      "reading": "ぼっちゃん",
+      "source": "kotodana-hand",
+      "source_id": "hand-2026-12-10",
+      "status": "verified"
+    },
+    "馳け出す␟かけだす": {
+      "lemma": "馳け出す",
+      "meanings_ko": [
+        "뛰어나가다",
+        "달려 나가다"
+      ],
+      "pos_ko": "동사",
+      "reading": "かけだす",
+      "source": "kotodana-hand",
+      "source_id": "hand-2026-12-10",
+      "status": "verified"
+    },
+    "見付け出す␟みつけだす": {
+      "lemma": "見付け出す",
+      "meanings_ko": [
+        "찾아내다"
+      ],
+      "pos_ko": "동사",
+      "reading": "みつけだす",
+      "source": "kotodana-hand",
+      "source_id": "hand-2026-12-10",
+      "status": "verified"
     }
   },
   "phrase_entries": {
@@ -7241,6 +7358,46 @@
         "句"
       ],
       "reading": "ひとふり"
+    },
+    "において": {
+      "lemma": "において",
+      "lemma_reading": "において",
+      "pos": [
+        "句"
+      ],
+      "reading": "において"
+    },
+    "における": {
+      "lemma": "における",
+      "lemma_reading": "における",
+      "pos": [
+        "句"
+      ],
+      "reading": "における"
+    },
+    "坊っちゃん": {
+      "lemma": "坊っちゃん",
+      "lemma_reading": "ぼっちゃん",
+      "pos": [
+        "句"
+      ],
+      "reading": "ぼっちゃん"
+    },
+    "馳け出し": {
+      "lemma": "馳け出す",
+      "lemma_reading": "かけだす",
+      "pos": [
+        "句"
+      ],
+      "reading": "かけだす"
+    },
+    "見付け出し": {
+      "lemma": "見付け出す",
+      "lemma_reading": "みつけだす",
+      "pos": [
+        "句"
+      ],
+      "reading": "みつけだす"
     }
   },
   "surface_overrides": {
