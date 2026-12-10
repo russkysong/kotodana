@@ -53,6 +53,8 @@ NO_NOTEBOOK_STYLE = (
 )
 # The word card's source line ("jlpt-anki · max", "sakana-verify · …") names
 # internal build layers; readers do not need it.
+# #glossary-credit is separate: Wiktionary and JMdict require that link,
+# so this style must not hide it.
 NO_SOURCE_STYLE = "  <style>/* kotodana: no internal source line */ #glossary-source { display: none !important; }</style>\n"
 FAVICON = '  <link rel="icon" type="image/svg+xml" href="favicon.svg">\n'
 

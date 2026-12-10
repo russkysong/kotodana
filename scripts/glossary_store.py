@@ -16,6 +16,7 @@ COMPOUND_ALLOWLIST_NAME = "jmdict_compound_allowlist.json"
 JLPT_LAYER_NAME = "jlpt_ko.json"
 CONTEXT_LAYER_NAME = "glossary_context_ko.json"
 WORLDVIEW_LAYER_NAME = "glossary_worldview_ko.json"
+OPEN_LAYER_NAME = "glossary_open_ko.json"
 OCCURRENCE_OVERRIDES_KEY = "occurrence_overrides"
 EXISTENCE_AUTO_LEMMA = "在る"
 EXISTENCE_KANA_LEMMAS = frozenset({"ある", "有る"})
@@ -87,6 +88,7 @@ class GlossaryStore:
         jlpt: Mapping[str, Any] | None = None,
         context: Mapping[str, Any] | None = None,
         worldview: Mapping[str, Any] | None = None,
+        open_layer: Mapping[str, Any] | None = None,
     ):
         self._verified_by_key, self._verified_by_surface, verified_phrases = (
             _load_verified(verified)
@@ -120,6 +122,7 @@ class GlossaryStore:
         self._context_by_key = context_entries
         self._context_by_occurrence = context_overrides
         self._context_by_unique_lemma = _unique_lemma_index(context_entries)
+        self._open_by_key = _load_records(open_layer or {}, expected_status="auto")
         self.phrase_entries = {**jlpt_phrases, **worldview_phrases, **verified_phrases}
         self.compound_entries = {
             str(surface): dict(record)
@@ -172,6 +175,7 @@ class GlossaryStore:
             jlpt_payload,
             context_payload,
             worldview_payload,
+            _open_entries(verified_path),
         )
 
     def resolve(
@@ -210,6 +214,9 @@ class GlossaryStore:
                 expected_pos = POS_KO.get(span.pos[0], "") if span.pos else ""
                 if expected_pos and expected_pos in entry.pos_ko:
                     return entry
+        for identity in identities:
+            if entry := self._open_by_key.get(identity):
+                return entry
 
         pos = span.pos[0] if span.pos else ""
         return GlossaryEntry(
@@ -221,6 +228,20 @@ class GlossaryStore:
             source="dictionary-lookup",
             source_id=None,
         )
+
+
+def _open_entries(verified_path: Path) -> Mapping[str, Any]:
+    """Korean glosses translated from Japanese Wiktionary, with JMdict as backup."""
+    path = verified_path.parents[1] / "data" / OPEN_LAYER_NAME
+    if not path.is_file():
+        return {}
+    loaded = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(loaded, Mapping):
+        raise ValueError("open glossary data must be an object")
+    entries = loaded.get(RECORDS_KEY, {})
+    if not isinstance(entries, Mapping):
+        raise ValueError("open glossary entries must be an object")
+    return entries
 
 
 def _load_verified(
