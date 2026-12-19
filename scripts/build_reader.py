@@ -13,6 +13,7 @@ have one, otherwise examples/reader-template.html.
 from __future__ import annotations
 
 import argparse
+import re
 from pathlib import Path
 
 from build_readers import (
@@ -24,6 +25,12 @@ from build_readers import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
+
+# The template's 目次 link is a placeholder that book builds point at their
+# contents page. A single chapter has no contents page.
+PLACEHOLDER_TOC_LINK = re.compile(
+    r'[ \t]*<a class="toc-link" href="library-reader\.html"[^>]*>.*?</a>\n?', re.DOTALL
+)
 
 
 def default_template(root: Path) -> Path:
@@ -47,6 +54,7 @@ def build_reader(source: Path, out: Path, template: Path, root: Path = ROOT) -> 
         load_glossary_store(root),
         CoverageReport(),
     )
+    page = PLACEHOLDER_TOC_LINK.sub("", page)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8")
     return out

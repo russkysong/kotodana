@@ -23,6 +23,8 @@ class BuildReaderCliTests(unittest.TestCase):
         self.assertIn('<p id="L1">', page)
         self.assertIn('class="study-word"', page)
         self.assertIn("<rt>あめ</rt>", page)
+        self.assertNotIn('class="toc-link"', page)
+        self.assertNotIn("library-reader.html", page)
 
 
 if __name__ == "__main__":
