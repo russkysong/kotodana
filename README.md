@@ -29,6 +29,11 @@ python scripts/publish_site.py
 
 ## How to use it on your computer
 
+![Two paths. Your own chapter HTML goes through scripts/build_reader.py and becomes a reader page with furigana and tap-for-meaning word cards; an optional voice reads it aloud in the browser. Listed Aozora books go through scripts/build_aozora_work.py and become chapter pages with a 目次 (contents) page.](docs/bring-your-own-text.svg)
+
+The steps below follow the left path. The diagram's source is
+`docs/bring-your-own-text.html`.
+
 ### 1. Install
 
 You need Python 3.12 or newer and git.
