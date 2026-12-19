@@ -10,7 +10,7 @@
       --paper: #f5f1e8;
       --surface: #fffdf8;
       --ink: #24211d;
-      --muted: #746e64;
+      --muted: #6b655b;
       --line: #ddd4c5;
       --accent: #9a4938;
       --shadow: rgb(58 43 25 / 14%);
@@ -157,11 +157,15 @@
     #novel-body p.blank { min-height: calc(1em * var(--reading-line-height)); padding-top: 0; }
     #novel-body p.blank br { display: none; }
     .novel {
+      --novel-size: calc(clamp(1.18rem, 1.7vw, 1.42rem) * var(--reading-scale));
+      --novel-pad: 2.2rem;
       width: 100%;
       max-width: none;
       height: 100%;
+      /* At most 42 characters (1em + .08em tracking each) to a column, as in a printed page. */
+      max-height: calc(var(--novel-size) * 42 * 1.08 + 2 * var(--novel-pad));
       margin: 0;
-      padding-inline: 2.2rem;
+      padding-inline: var(--novel-pad);
       writing-mode: vertical-rl;
       overflow-x: auto;
       overflow-y: hidden;
@@ -175,6 +179,9 @@
     }
     body:has(article.novel) > main {
       flex: 1;
+      display: grid;
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      align-items: center;
       min-height: 0;
       padding: 1.1rem 0;
       overflow: hidden;
@@ -188,7 +195,7 @@
       font-size: clamp(1.45rem, 3vw, 1.8rem);
     }
     .novel #novel-body {
-      font-size: calc(clamp(1.18rem, 1.7vw, 1.42rem) * var(--reading-scale));
+      font-size: var(--novel-size);
       line-height: 2.15;
       letter-spacing: .08em;
       height: 100%;
@@ -197,13 +204,15 @@
       margin: 0;
       margin-block-end: 1.55em;
       padding-top: 0;
-      text-indent: 1em;
       min-height: 0;
     }
+    /* Other chapters keep the full-width space their source starts with. */
+    .novel #novel-body > p:has(> .tts-sentence) { text-indent: 1em; }
     .novel .study-word {
       border-bottom: 0;
-      text-decoration: underline dotted color-mix(in srgb, var(--accent) 56%, transparent);
-      text-underline-offset: .18em;
+      /* An underline in vertical Japanese runs on the right, straight through the furigana. */
+      border-block-end: 1.5px dotted color-mix(in srgb, var(--accent) 72%, transparent);
+      padding-block-end: .1em;
     }
     .novel ruby {
       ruby-position: over;
@@ -253,7 +262,7 @@
       cursor: help;
       outline-offset: .18em;
     }
-    .reference-word rt { opacity: 0; color: var(--accent); font-size: .46em; }
+    .reference-word rt { opacity: 0; color: var(--accent); font-size: .5em; }
     .reference-word.is-reading-visible rt,
     .reference-word:focus-visible rt { opacity: 1; }
     #reference-list { max-height: 60vh; overflow: auto; padding: 0; list-style: none; }
@@ -261,7 +270,7 @@
     .study-word {
       position: relative;
       display: inline;
-      border-bottom: 1px dotted color-mix(in srgb, var(--accent) 56%, transparent);
+      border-bottom: 1px dotted color-mix(in srgb, var(--accent) 72%, transparent);
       border-radius: .1em;
       cursor: help;
       outline-offset: .18em;
@@ -270,16 +279,16 @@
       opacity: 0;
       color: var(--accent);
       font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
-      font-size: .46em;
-      letter-spacing: .04em;
+      font-size: .5em;
+      font-weight: 400;
+      letter-spacing: 0;
       transition: opacity 120ms ease;
       user-select: none;
     }
     .study-word.is-reading-visible rt,
     .study-word:focus-visible rt { opacity: 1; }
     .study-word.is-known {
-      border-bottom-color: transparent;
-      text-decoration: none;
+      border-color: transparent;
       cursor: text;
     }
     .study-word.is-known rt { opacity: 0 !important; }
@@ -301,8 +310,9 @@
       opacity: 0;
       color: var(--accent);
       font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
-      font-size: .46em;
-      letter-spacing: .04em;
+      font-size: .5em;
+      font-weight: 400;
+      letter-spacing: 0;
       transition: opacity 120ms ease;
       user-select: none;
     }
@@ -326,7 +336,9 @@
       position: fixed;
       z-index: 40;
       width: min(22rem, calc(100vw - 2rem));
+      max-height: calc(100dvh - 2rem);
       padding: 1rem;
+      overflow-y: auto;
       border: 1px solid var(--line);
       border-radius: 1rem;
       color: var(--ink);
@@ -335,11 +347,14 @@
     }
     .glossary-card[hidden] { display: none; }
     .glossary-head { display: flex; justify-content: space-between; gap: .75rem; }
-    .glossary-word { margin: 0; font-family: "Yu Mincho", serif; font-size: 1.45rem; }
-    .glossary-reading { margin: .18rem 0 0; color: var(--accent); }
-    .glossary-meta { margin: .35rem 0 0; color: var(--muted); font-size: .78rem; }
-    .glossary-pos { margin-top: .85rem; }
-    .glossary-meaning { margin: .35rem 0 0; padding-left: 1.4rem; font-size: 1.05rem; }
+    .glossary-word { margin: 0; font-family: "Yu Mincho", "Hiragino Mincho ProN", serif; font-size: 1.6rem; line-height: 1.35; }
+    .glossary-reading { margin: .1rem 0 0; color: var(--accent); }
+    .glossary-meta { margin: .35rem 0 0; color: var(--muted); font-size: .82rem; line-height: 1.45; }
+    #glossary-status, #glossary-source, #glossary-credit { display: inline-block; margin-right: .7rem; }
+    #glossary-source { max-width: 12rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+    .glossary-pos { margin-top: .7rem; }
+    .glossary-meaning { margin: .25rem 0 0; padding-left: 1.4rem; font-size: 1.05rem; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+    .glossary-meaning li + li { margin-top: .2rem; }
     .glossary-actions, .notebook-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1rem; }
     .glossary-actions .save-word { border-color: var(--accent); color: var(--accent); }
     .glossary-actions .mark-known { color: var(--muted); }
@@ -350,6 +365,7 @@
       border-color: transparent;
     }
     .icon-button { min-width: 2.35rem; padding: .35rem; border: 0; background: transparent; }
+    #close-glossary { align-self: flex-start; margin: -.4rem -.4rem 0 0; color: var(--muted); font-size: 1.25rem; }
     dialog {
       width: min(42rem, calc(100vw - 2rem));
       max-height: min(80vh, 48rem);
@@ -445,14 +461,17 @@
       main { padding: 1.75rem 1rem 6rem; }
       h1 { margin-bottom: 2rem; font-size: 1.4rem; }
       #novel-body { font-size: calc(1.25rem * var(--reading-scale)); }
-      .novel #novel-body { font-size: calc(1.12rem * var(--reading-scale)); }
+      body:has(article.novel) > main { padding: .5rem 0 max(.5rem, env(safe-area-inset-bottom)); }
+      .novel { --novel-size: calc(1.2rem * var(--reading-scale)); --novel-pad: 1.1rem; }
       .glossary-card {
         inset: auto .75rem max(.75rem, env(safe-area-inset-bottom)) .75rem !important;
         width: auto;
-        max-height: min(60vh, 26rem);
-        overflow-y: auto;
+        /* Under half the screen, so the tapped word is clear of the top or the bottom position. */
+        max-height: min(45dvh, 26rem);
         overscroll-behavior: contain;
       }
+      .glossary-card.is-flipped { inset: max(.75rem, env(safe-area-inset-top)) .75rem auto .75rem !important; }
+      .glossary-actions { gap: .45rem; margin-top: .75rem; }
       .glossary-actions button, .glossary-actions a { min-height: 2.75rem; }
       #close-glossary { min-width: 2.75rem; min-height: 2.75rem; font-size: 1.25rem; }
       dialog { width: calc(100vw - 1.5rem); max-height: 85dvh; }
@@ -465,6 +484,8 @@
       .tts-controls { gap: .15rem; }
       .tts-controls button { min-width: 2rem; padding-inline: .35rem; }
       .toc-link, .header-actions button { padding-inline: .5rem; }
+    }
+    @media (max-width: 400px) {
       #open-references { font-size: 0; }
       #open-references::before { content: "고유명사"; font-size: .78rem; }
     }
@@ -509,16 +530,16 @@
       }
       h1 { margin-bottom: 2rem; font-size: 1.4rem; }
       #novel-body { font-size: calc(1.25rem * var(--reading-scale)); }
-      .novel #novel-body { font-size: calc(1.12rem * var(--reading-scale)); }
+      body:has(article.novel) > main { padding: .35rem env(safe-area-inset-right) max(.35rem, env(safe-area-inset-bottom)) env(safe-area-inset-left); }
+      .novel { --novel-size: calc(1.12rem * var(--reading-scale)); --novel-pad: .6rem; }
       .glossary-card {
-        inset: auto .75rem max(.75rem, env(safe-area-inset-bottom)) .75rem !important;
-        width: auto;
-        max-height: calc(100dvh - 4.5rem);
-        padding-left: max(1rem, env(safe-area-inset-left));
-        padding-right: max(1rem, env(safe-area-inset-right));
-        overflow-y: auto;
+        inset: auto auto max(.75rem, env(safe-area-inset-bottom)) max(.75rem, env(safe-area-inset-left)) !important;
+        width: min(22rem, 46vw);
+        max-height: calc(100dvh - 1.5rem);
         overscroll-behavior: contain;
       }
+      .glossary-card.is-flipped { inset: auto max(.75rem, env(safe-area-inset-right)) max(.75rem, env(safe-area-inset-bottom)) auto !important; }
+      .glossary-actions { gap: .45rem; margin-top: .6rem; }
       .glossary-actions button, .glossary-actions a { min-height: 2.75rem; }
       #close-glossary { min-width: 2.75rem; min-height: 2.75rem; font-size: 1.25rem; }
       dialog { width: calc(100vw - 1.5rem); max-height: 90dvh; }
@@ -771,14 +792,34 @@
       };
 
       const positionGlossary = (word) => {
+        glossary.classList.remove('is-flipped');
         const rect = word.getBoundingClientRect();
         const cardRect = glossary.getBoundingClientRect();
-        const left = Math.min(window.innerWidth - cardRect.width - 16, Math.max(16, rect.left + rect.width / 2 - cardRect.width / 2));
-        const below = rect.bottom + 12;
-        const top = below + cardRect.height < window.innerHeight ? below : Math.max(16, rect.top - cardRect.height - 12);
+        let left = Math.min(window.innerWidth - cardRect.width - 16, Math.max(16, rect.left + rect.width / 2 - cardRect.width / 2));
+        let top = rect.bottom + 12;
+        if (top + cardRect.height >= window.innerHeight) {
+          top = rect.top - cardRect.height - 12;
+          if (top < 16) {
+            // No room below or above: stand beside the word instead of on it.
+            top = Math.max(16, Math.min(rect.top, window.innerHeight - cardRect.height - 16));
+            const right = rect.right + 12;
+            left = right + cardRect.width + 16 <= window.innerWidth ? right : Math.max(16, rect.left - cardRect.width - 12);
+          }
+        }
         glossary.style.left = `${left}px`;
         glossary.style.top = `${top}px`;
-        if (window.matchMedia('(max-width: 700px)').matches) {
+        // Phone stylesheets pin the card to an edge, whatever was set above.
+        if (document.querySelector('article.novel')) {
+          const hiddenArea = () => {
+            const card = glossary.getBoundingClientRect();
+            return Math.max(0, Math.min(rect.right, card.right) - Math.max(rect.left, card.left))
+              * Math.max(0, Math.min(rect.bottom, card.bottom) - Math.max(rect.top, card.top));
+          };
+          const hidden = hiddenArea();
+          if (!hidden) return;
+          glossary.classList.add('is-flipped');
+          if (hiddenArea() > hidden) glossary.classList.remove('is-flipped');
+        } else if (window.matchMedia('(max-width: 700px)').matches) {
           const covered = rect.bottom + 12 - glossary.getBoundingClientRect().top;
           if (covered > 0) window.scrollBy({ top: covered, behavior: 'smooth' });
         }
