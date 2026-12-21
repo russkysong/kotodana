@@ -22,6 +22,8 @@ class RashomonSplitTests(unittest.TestCase):
         from build_aozora_work import get_work, split_aozora_chapters
 
         work = get_work("rashomon")
+        if not (ROOT / work.source_html).is_file():
+            self.skipTest("Aozora source aozora/" + (ROOT / work.source_html).name + " is not in this checkout (aozora/ is gitignored)")
         source = (ROOT / work.source_html).read_text(encoding="shift_jis")
         chapters = split_aozora_chapters(work, source)
         self.assertEqual(len(chapters), 1)
@@ -46,6 +48,8 @@ class RashomonSplitTests(unittest.TestCase):
         from japanese_analyzer import SudachiAnalyzer
 
         work = get_work("rashomon")
+        if not (ROOT / "aozora" / "127_15260.html").is_file():
+            self.skipTest("Aozora source aozora/" + (ROOT / "aozora" / "127_15260.html").name + " is not in this checkout (aozora/ is gitignored)")
         source = (ROOT / "aozora" / "127_15260.html").read_text(encoding="shift_jis")
         chapter = split_aozora_chapters(work, source)[0]
         chapter["paragraphs"] = chapter["paragraphs"][:2]

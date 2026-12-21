@@ -33,7 +33,10 @@ class PublicSiteTests(unittest.TestCase):
                     continue
                 match = re.search(r"const TTS_STATIC_AUDIO = '([^']+)';", html)
                 self.assertIsNotNone(match, "voice is on but no recorded clips are set")
-                manifest = json.loads((SITE / match.group(1) / "manifest.json").read_text())
+                manifest_path = SITE / match.group(1) / "manifest.json"
+                if not manifest_path.is_file():
+                    self.skipTest(f"recorded clips {match.group(1)} are not in this checkout (site/audio/ is gitignored)")
+                manifest = json.loads(manifest_path.read_text())
                 for sentence_id in re.findall(r'class="tts-sentence" id="(L\d+)"', html):
                     self.assertIn(sentence_id, manifest)
 

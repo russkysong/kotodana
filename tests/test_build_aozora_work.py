@@ -28,6 +28,8 @@ def split(work_id: str):
     from build_aozora_work import get_work, split_aozora_chapters
 
     work = get_work(work_id)
+    if not (ROOT / work.source_html).is_file():
+        raise unittest.SkipTest(f"Aozora source {work.source_html} is not in this checkout (aozora/ is gitignored)")
     source = (ROOT / work.source_html).read_text(encoding="shift_jis")
     return work, split_aozora_chapters(work, source)
 

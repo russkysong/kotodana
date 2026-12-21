@@ -21,6 +21,8 @@ class WagahaiSplitTests(unittest.TestCase):
     def test_aozora_html_splits_into_eleven_chapters(self):
         from build_wagahai import CHAPTER_TITLES, SOURCE_HTML, split_aozora_chapters
 
+        if not (ROOT / SOURCE_HTML).is_file():
+            self.skipTest("Aozora source aozora/" + (ROOT / SOURCE_HTML).name + " is not in this checkout (aozora/ is gitignored)")
         source = (ROOT / SOURCE_HTML).read_text(encoding="utf-8")
         chapters = split_aozora_chapters(source)
         self.assertEqual([chapter["title"] for chapter in chapters], list(CHAPTER_TITLES))
@@ -56,6 +58,8 @@ class WagahaiSplitTests(unittest.TestCase):
         from character_names import character_name_notes, default_character_names
         from japanese_analyzer import SudachiAnalyzer
 
+        if not (ROOT / "aozora" / "789_14547.html").is_file():
+            self.skipTest("Aozora source aozora/" + (ROOT / "aozora" / "789_14547.html").name + " is not in this checkout (aozora/ is gitignored)")
         source = (ROOT / "aozora" / "789_14547.html").read_text(encoding="utf-8")
         chapter = split_aozora_chapters(source)[0]
         chapter["paragraphs"] = chapter["paragraphs"][:2]

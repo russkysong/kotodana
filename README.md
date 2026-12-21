@@ -27,6 +27,24 @@ python scripts/publish_site.py
 
 `build_aozora_work.py` also builds yabunonaka, rondonto, inei-raisan, cha-no-hon, botchan, and kokoro. Builds land in `output/` with the word notebook and local read-aloud. `publish_site.py` copies them into `site/`, hides the notebook, and keeps Wagahai's recorded clips in `site/audio/`. Aozora source HTML stays in `aozora/`, which git ignores.
 
+The recorded read-aloud clips in `site/audio/` are not included in this
+repository, so Wagahai's recorded read-aloud is silent when you serve a fresh
+clone's `site/` folder.
+
+## Use with an AI assistant
+
+Kotodana is set up so you can open this folder in an AI coding assistant
+(Claude Code, Cursor, Codex, or similar) and ask it to build reader pages from
+your own Japanese text. [AGENTS.md](AGENTS.md) gives the assistant the chapter
+file format, where your files go, the conversion steps, and the build and
+check commands.
+
+For example, ask: "Read AGENTS.md, convert the chapters in my `sources/`
+folder into Kotodana chapter files, build them, and check the result."
+
+Your files, converted chapters, and built pages stay on your computer.
+`sources/` and `output/` are ignored by git, so they are not committed.
+
 ## How to use it on your computer
 
 ![Two paths. Your own chapter HTML goes through scripts/build_reader.py and becomes a reader page with furigana and tap-for-meaning word cards; an optional voice reads it aloud in the browser. Listed Aozora books go through scripts/build_aozora_work.py and become chapter pages with a 目次 (contents) page.](docs/bring-your-own-text.svg)
@@ -48,10 +66,15 @@ pip install -r requirements.txt
 
 On Windows, activate with `.venv\Scripts\activate` instead.
 
-### 2. Put your text in a chapter file
+### 2. Bring your own files
 
-Save each chapter as an HTML file, anywhere you like (for example a `sources/`
-folder, which git ignores). The file needs three things:
+Kotodana reads one chapter per HTML file. If your text is plain text, another
+HTML format, or script files extracted from a game you own, convert each
+chapter into this format first (an AI assistant can do this; see
+[AGENTS.md](AGENTS.md)).
+
+Save each chapter as a UTF-8 HTML file in `sources/`, which git ignores. The
+file needs three things:
 
 - the chapter title in an element with class `p-novel__title`
 - a source link in `<meta property="og:url" content="...">`
@@ -59,7 +82,8 @@ folder, which git ignores). The file needs three things:
 
 `examples/sample-chapter.html` is a complete made-up example. Copy it and
 replace the title, link and paragraphs with your own text. An empty paragraph
-(`<p><br></p>`) becomes a blank line.
+(`<p><br></p>`) becomes a blank line. If your text has no source link, put a
+local placeholder in the `og:url` tag, such as `file:///sources/my-story/01`.
 
 ### 3. Build a reader page
 
@@ -73,6 +97,17 @@ This writes `output/sample-chapter-reader.html`. For your own file:
 python scripts/build_reader.py sources/my-chapter.html
 python scripts/build_reader.py sources/my-chapter.html --out output/chapter-1.html
 ```
+
+For several chapters, build each file into `output/`:
+
+```sh
+for f in sources/my-story/*.html; do
+  python scripts/build_reader.py "$f" --out "output/my-story-$(basename "$f" .html)-reader.html"
+done
+```
+
+The header's 目次 (contents) link appears only when a library page
+is in the same output folder; otherwise it is left out.
 
 The page layout comes from `examples/reader-template.html`. Use
 `--template your-template.html` to try a different one.
@@ -101,5 +136,9 @@ credits are in `data/JMDICT-LICENSE.txt`.
 
 ```sh
 pip install pytest
-python -m pytest tests/test_build_reader_cli.py
+python -m pytest -q tests
 ```
+
+On a fresh clone, tests that need the Aozora source files in `aozora/` or the
+recorded clips in `site/audio/` are skipped, because those files are not in
+the repository.
