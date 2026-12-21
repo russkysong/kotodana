@@ -4,16 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>学習リーダー</title>
+  <script>
+    (() => {
+      const applyTheme = () => {
+        try { document.documentElement.dataset.theme = localStorage.getItem('study-theme-v1') === 'dark' ? 'dark' : 'light'; } catch (error) {}
+      };
+      applyTheme();
+      // A choice made in another frame or tab, and a page restored by the back button.
+      window.addEventListener('storage', applyTheme);
+      window.addEventListener('pageshow', (event) => { if (event.persisted) applyTheme(); });
+    })();
+  </script>
   <style>
     :root {
-      color-scheme: light dark;
-      --paper: #f5f1e8;
-      --surface: #fffdf8;
-      --ink: #24211d;
-      --muted: #6b655b;
-      --line: #ddd4c5;
-      --accent: #9a4938;
-      --shadow: rgb(58 43 25 / 14%);
+      color-scheme: light;
+      --paper: #e9e4d8;
+      --surface: #f2eee5;
+      --ink: #26231f;
+      --muted: #6d675d;
+      /* --muted is 4.42:1 on --paper; text there needs 4.5:1. */
+      --muted-on-paper: #6b655b;
+      --line: #d6cfc0;
+      --accent: #2f4f8f;
+      --shadow: rgb(40 30 20 / 14%);
       --reading-scale: 1;
       --reading-line-height: 2.05;
       --ruby-slot: 0;
@@ -53,7 +66,7 @@
       min-width: 0;
     }
     .brand strong { font-family: "Yu Mincho", "Hiragino Mincho ProN", serif; font-weight: 600; }
-    .brand span { color: var(--muted); font-size: .75rem; letter-spacing: .08em; }
+    .brand span { color: var(--muted-on-paper); font-size: .75rem; letter-spacing: .08em; }
     .header-actions { display: flex; align-items: center; gap: .55rem; }
     .font-controls,
     .tts-rate-controls { display: inline-flex; align-items: center; gap: .22rem; }
@@ -87,8 +100,8 @@
       gap: .55rem;
     }
     .settings-label { color: var(--muted); font-size: .75rem; }
-    .furigana-levels { display: inline-flex; align-items: center; gap: .22rem; }
-    .furigana-levels button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+    .furigana-levels, .theme-choices { display: inline-flex; align-items: center; gap: .22rem; }
+    :is(.furigana-levels, .theme-choices) button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
     /* furigana-level: always show readings on words at the chosen level and harder.
        Words without a JLPT level count as hard. Tapping still opens every card. */
     html[data-furigana="tough"] :is(.study-word, .reference-word):not([data-jlpt="N5"], [data-jlpt="N4"], [data-jlpt="N3"]) rt,
@@ -426,7 +439,7 @@
       max-width: 46rem;
       margin: 0 auto 2.5rem;
       padding: 0 1.5rem;
-      color: var(--muted);
+      color: var(--muted-on-paper);
       font-size: .72rem;
       line-height: 1.5;
     }
@@ -436,18 +449,18 @@
       font-size: .8rem;
     }
     .glossary-credit a { color: inherit; }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --paper: #171714;
-        --surface: #24231f;
-        --ink: #f1ede3;
-        --muted: #aaa397;
-        --line: #454139;
-        --accent: #ea9982;
-        --shadow: rgb(0 0 0 / 40%);
-      }
-      #storage-warning { color: #ffc7b5; background: #4b271f; }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #171714;
+      --surface: #24231f;
+      --ink: #f1ede3;
+      --muted: #aaa397;
+      --muted-on-paper: #aaa397;
+      --line: #454139;
+      --accent: #ea9982;
+      --shadow: rgb(0 0 0 / 40%);
     }
+    :root[data-theme="dark"] #storage-warning { color: #ffc7b5; background: #4b271f; }
     @media (max-width: 700px) {
       /* mobile-v2 */ /* mobile-v2.1 */
       .reader-header {
@@ -600,6 +613,13 @@
               <button type="button" data-furigana="tough" aria-pressed="false" title="N1・N2の語だけ">難</button>
               <button type="button" data-furigana="medium" aria-pressed="false" title="N3以上の語">中</button>
               <button type="button" data-furigana="okay" aria-pressed="false" title="N4以上の語">易</button>
+            </div>
+          </div>
+          <div class="settings-row theme-settings">
+            <span class="settings-label">画面</span>
+            <div class="theme-choices" role="group" aria-label="画面">
+              <button type="button" data-theme-choice="light" aria-pressed="false">明</button>
+              <button type="button" data-theme-choice="dark" aria-pressed="false">暗</button>
             </div>
           </div>
           <div class="settings-row tts-settings">
@@ -1198,6 +1218,20 @@
       try { furiganaLevel = localStorage.getItem(FURIGANA_KEY) || 'medium'; } catch (error) { storageAvailable = false; }
       setFuriganaLevel(furiganaLevel);
       furiganaButtons.forEach((button) => button.addEventListener('click', () => setFuriganaLevel(button.dataset.furigana)));
+
+      const themeButtons = [...document.querySelectorAll('.theme-choices [data-theme-choice]')];
+      const showTheme = () => {
+        const current = document.documentElement.dataset.theme || 'light';
+        themeButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === current)));
+      };
+      themeButtons.forEach((button) => button.addEventListener('click', () => {
+        document.documentElement.dataset.theme = button.dataset.themeChoice;
+        try { localStorage.setItem('study-theme-v1', button.dataset.themeChoice); } catch (error) { storageAvailable = false; }
+        showTheme();
+      }));
+      window.addEventListener('storage', showTheme);
+      window.addEventListener('pageshow', showTheme);
+      showTheme();
 
       const ttsControls = document.querySelector('.tts-controls');
       const ttsPlayButton = document.getElementById('tts-play');

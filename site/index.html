@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Kotodana is a free Japanese reader for the browser. Read public-domain books by Sōseki, Akutagawa and others with furigana and tap a word for its reading and Korean meaning. No account needed.">
-  <meta name="theme-color" content="#F5F2EB">
+  <meta name="theme-color" content="#E9E4D8">
   <title>Kotodana: Japanese Reader with Furigana and Word Lookup</title>
   <link rel="canonical" href="https://kotodana.russkysong.com/">
   <meta property="og:type" content="website">
@@ -59,11 +59,11 @@
   <style>
     :root {
       color-scheme: light;
-      --paper: #f5f2eb;
-      --ink: #242923;
-      --muted: #62665b;
-      --olive: #59634b;
-      --line: #d3d2c7;
+      --paper: #e9e4d8;
+      --ink: #26231f;
+      --muted: #6b655b;
+      --accent: #2f4f8f;
+      --line: #d6cfc0;
       --wash: #ebe9df;
       --cover: #fbf8f0;
       --serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif CJK JP", serif;
@@ -74,16 +74,16 @@
     * { box-sizing: border-box; }
     html { scrollbar-color: #969b89 var(--paper); }
     body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); font-size: 1rem; line-height: 1.7; -webkit-font-smoothing: antialiased; }
-    ::selection { color: var(--paper); background: var(--olive); }
+    ::selection { color: var(--paper); background: var(--accent); }
     a { color: inherit; text-underline-offset: .25em; }
-    a:focus-visible, summary:focus-visible { outline: 2px solid var(--olive); outline-offset: 6px; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
     svg { display: block; flex-shrink: 0; }
     h1, h2, h3, h4, p { margin: 0; }
     .wrap { width: min(72.5rem, calc(100% - 5rem)); margin-inline: auto; }
     .skip-link { position: absolute; top: .5rem; left: 1rem; z-index: 2; padding: .7rem 1rem; background: var(--ink); color: var(--paper); transform: translateY(-180%); }
     .skip-link:focus { transform: translateY(0); }
     .masthead { display: flex; align-items: center; min-height: 6rem; border-bottom: 1px solid var(--line); }
-    .identity { display: flex; align-items: center; gap: .7rem; color: var(--olive); font-size: .8rem; font-weight: 600; letter-spacing: .1em; }
+    .identity { display: flex; align-items: center; gap: .7rem; color: var(--accent); font-size: .8rem; font-weight: 600; letter-spacing: .1em; }
     .identity svg { width: 1.55rem; height: 1.55rem; }
     .identity small { color: var(--muted); font-size: .7rem; font-weight: 400; letter-spacing: .08em; }
     .intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; padding: 3.2rem 0 3.15rem; }
@@ -97,7 +97,7 @@
     .category + .category { margin-top: 5.5rem; }
     .category-head { display: flex; align-items: baseline; gap: 1rem; border-top: 1px solid var(--ink); padding: 1.5rem 0 1.4rem; }
     .category-head h2 { font-family: var(--serif); font-size: clamp(1.75rem, 3vw, 2.2rem); font-weight: 500; letter-spacing: .08em; }
-    .category-head p { color: var(--olive); font-size: .75rem; font-weight: 600; letter-spacing: .05em; }
+    .category-head p { color: var(--accent); font-size: .75rem; font-weight: 600; letter-spacing: .05em; }
     .category-head + .author .section-head { border-top: 0; padding-top: .2rem; }
     /* Authors with one book each share a row on wide screens instead of leaving half of it empty. */
     @media (min-width: 801px) {
@@ -125,7 +125,7 @@
     .cover { display: flex; flex-direction: row-reverse; justify-content: space-between; gap: .6rem; height: 16.4rem; aspect-ratio: 422 / 600; padding: 1.4rem 1.1rem; background: var(--cover); border: 1px solid #d9d2bf; box-shadow: var(--cover-shadow); font-family: var(--serif); transition: transform 260ms var(--ease), box-shadow 260ms var(--ease); }
     .cover-title, .cover-author { writing-mode: vertical-rl; white-space: nowrap; }
     .cover-title { font-size: 1.45rem; font-weight: 600; letter-spacing: .22em; }
-    .cover-author { align-self: flex-end; color: var(--muted); font-size: .8rem; letter-spacing: .3em; }
+    .cover-author { align-self: flex-end; color: #62665b; font-size: .8rem; letter-spacing: .3em; }
     /* Cover emblems: original line drawings, one per book (site/covers/). */
     .cover { position: relative; }
     .cover-art { position: absolute; left: 9%; top: 11%; width: 58%; height: auto; pointer-events: none; }
@@ -142,7 +142,7 @@
     .work h4 { font-family: var(--serif); font-weight: 600; font-size: 1.4rem; line-height: 1.65; letter-spacing: .015em; overflow-wrap: anywhere; text-wrap: pretty; }
     .byline { margin-top: .85rem; color: var(--muted); font-size: .75rem; }
     .description { margin-top: 1.35rem; color: var(--muted); font-size: .8rem; line-height: 1.9; text-wrap: pretty; max-width: 38ch; }
-    .open-work { display: inline-flex; gap: 1.2rem; align-items: center; min-height: 44px; margin-top: auto; padding-top: 1.5rem; color: var(--olive); font-size: .75rem; font-weight: 600; }
+    .open-work { display: inline-flex; gap: 1.2rem; align-items: center; min-height: 44px; margin-top: auto; padding-top: 1.5rem; color: var(--accent); font-size: .75rem; font-weight: 600; }
     .arrow { width: 1.2rem; height: 1.2rem; transition: transform 220ms var(--ease); }
     .work:active .arrow { transform: translateX(2px); }
     .footer { margin-top: 4.5rem; padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .75rem; }
@@ -162,7 +162,7 @@
     @media (hover: hover) {
       .work:hover .cover { transform: translateY(-4px); box-shadow: 0 13px 22px rgb(36 41 35 / 17%); }
       .work:hover .arrow { transform: translateX(5px); }
-      .work:hover h4 { color: var(--olive); }
+      .work:hover h4 { color: var(--accent); }
     }
     @media (max-width: 1050px) {
       .novel-grid { gap: 1.5rem; }

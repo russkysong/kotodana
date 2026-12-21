@@ -6,18 +6,18 @@ from pathlib import Path
 
 
 GROUPED_KINDS = frozenset({"episode", "case"})
-DEFAULT_THEME = {
-    "scheme": "dark",
-    "rail": "#181b2c",
-    "rail_raised": "#22263b",
-    "ink": "#f2f3fb",
-    "muted": "#9ea5bd",
-    "line": "#353a55",
-    "bookmark": "#9898ef",
-    "iframe_bg": "#111",
-    "radius": ".55rem",
-    "toggle_bg": "rgb(24 27 44 / 94%)",
-}
+# Runs before the page paints, so a reader who chose dark never sees a light flash.
+THEME_SCRIPT = """<script>
+    (() => {
+      const applyTheme = () => {
+        try { document.documentElement.dataset.theme = localStorage.getItem('study-theme-v1') === 'dark' ? 'dark' : 'light'; } catch (error) {}
+      };
+      applyTheme();
+      // A choice made in another frame or tab, and a page restored by the back button.
+      window.addEventListener('storage', applyTheme);
+      window.addEventListener('pageshow', (event) => { if (event.persisted) applyTheme(); });
+    })();
+  </script>"""
 
 
 def load_parts(path: Path) -> list[dict]:
@@ -45,11 +45,9 @@ def render_game_library(
     loaded_part_id: str,
     scenes_by_part: dict[str, list[dict]] | None = None,
     grouped_kinds: frozenset[str] | None = None,
-    theme: dict[str, str] | None = None,
 ) -> str:
     scenes_by_part = scenes_by_part or {}
     grouped_kinds = grouped_kinds or GROUPED_KINDS
-    colors = DEFAULT_THEME | (theme or {})
     items: list[str] = []
     loaded_href = ""
     for part in parts:
@@ -97,18 +95,32 @@ def render_game_library(
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{escaped_title}</title>
+  {THEME_SCRIPT}
   <style>
     :root {{
-      color-scheme: {colors["scheme"]};
+      color-scheme: light;
       --rail-width: 19rem;
-      --rail: {colors["rail"]};
-      --rail-raised: {colors["rail_raised"]};
-      --ink: {colors["ink"]};
-      --muted: {colors["muted"]};
-      --line: {colors["line"]};
-      --bookmark: {colors["bookmark"]};
-      --control-radius: {colors["radius"]};
+      --rail: #e9e4d8;
+      --rail-raised: #f2eee5;
+      --ink: #26231f;
+      --muted: #6b655b;
+      --line: #d6cfc0;
+      --bookmark: #2f4f8f;
+      --frame: #e9e4d8;
+      --rail-shadow: rgb(40 30 20 / 14%);
+      --control-radius: .55rem;
       --header-offset: 4.15rem;
+    }}
+    :root[data-theme="dark"] {{
+      color-scheme: dark;
+      --rail: #181b2c;
+      --rail-raised: #22263b;
+      --ink: #f2f3fb;
+      --muted: #9ea5bd;
+      --line: #353a55;
+      --bookmark: #9898ef;
+      --frame: #111;
+      --rail-shadow: rgb(0 0 0 / 28%);
     }}
     * {{ box-sizing: border-box; }}
     html, body {{ width: 100%; height: 100%; margin: 0; overflow: hidden; }}
@@ -151,7 +163,7 @@ def render_game_library(
       border-right: 1px solid var(--line);
       background: color-mix(in srgb, var(--rail) 72%, transparent);
       backdrop-filter: blur(18px);
-      box-shadow: 12px 0 40px rgb(0 0 0 / 28%);
+      box-shadow: 12px 0 40px var(--rail-shadow);
       transform: translateX(0);
       transition: transform 180ms ease;
     }}
@@ -191,7 +203,7 @@ def render_game_library(
       cursor: pointer;
     }}
     .adv-group.is-collapsed > ol {{ display: none; }}
-    iframe {{ position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: {colors["iframe_bg"]}; }}
+    iframe {{ position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--frame); }}
   </style>
 </head>
 <body class="sidebar-closed">

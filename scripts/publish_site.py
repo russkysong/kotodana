@@ -99,6 +99,10 @@ UI_ENGLISH = (
     ("ttsEngineLabel.textContent = engine ? 'VOICEVOX' : '未接続';", "ttsEngineLabel.textContent = engine ? 'VOICEVOX' : 'Off';"),
     ("? `VOICEVOX (${engine})`", "? 'VOICEVOX:青山龍星'"),
     (": 'VOICEVOXを起動し、http://127.0.0.1:18768 のローカルリーダーを開いてください';", ": 'Read-aloud is off for this chapter.';"),
+    ('<span class="settings-label">画面</span>', '<span class="settings-label">Theme</span>'),
+    ('<div class="theme-choices" role="group" aria-label="画面">', '<div class="theme-choices" role="group" aria-label="Theme">'),
+    ('aria-pressed="false">明</button>', 'aria-pressed="false">Light</button>'),
+    ('aria-pressed="false">暗</button>', 'aria-pressed="false">Dark</button>'),
     ('<div class="furigana-levels" role="group" aria-label="ふりがな">', '<div class="furigana-levels" role="group" aria-label="Furigana">'),
     ('aria-pressed="false" title="N1・N2の語だけ">難</button>', 'aria-pressed="false" title="N1–N2 words only">Tough</button>'),
     ('aria-pressed="false" title="N3以上の語">中</button>', 'aria-pressed="false" title="N3 and harder">Medium</button>'),
@@ -135,7 +139,7 @@ def publish_page(source: Path, dest: Path) -> Path:
         text = text.replace(STATIC_AUDIO_OFF, f"const TTS_STATIC_AUDIO = '{audio_folder}';", 1)
     elif VOICE_ON in text:
         text = strip_tts_chrome(text.replace(VOICE_ON, VOICE_OFF, 1))
-        if 'id="tts-play"' in text or "tts-settings" in text.split("<script", 1)[0].split("</style>", 1)[-1]:
+        if 'id="tts-play"' in text or 'class="settings-row tts-settings"' in text:
             raise ValueError(f"{source.name} still shows read-aloud controls")
     if 'id="open-notebook"' in text and NO_NOTEBOOK_STYLE not in text:
         text = text.replace("</head>", NO_NOTEBOOK_STYLE + "</head>", 1)
