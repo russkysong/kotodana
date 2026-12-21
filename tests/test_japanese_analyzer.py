@@ -199,20 +199,20 @@ class LearningSpanSelectionTests(unittest.TestCase):
         self.assertIn("その", surfaces)
         self.assertIn("場", surfaces)
 
-    def test_dragon_carriage_phrase_is_one_span(self):
+    def test_two_kanji_phrase_is_one_span(self):
         from japanese_analyzer import SudachiAnalyzer, select_learning_spans
 
         phrases = {
-            "馬車": {
-                "lemma": "馬車",
-                "reading": "ばしゃ",
-                "lemma_reading": "ばしゃ",
+            "砂車": {
+                "lemma": "砂車",
+                "reading": "すなぐるま",
+                "lemma_reading": "すなぐるま",
             }
         }
-        spans = select_learning_spans("馬車", SudachiAnalyzer(), phrases)
+        spans = select_learning_spans("砂車", SudachiAnalyzer(), phrases)
         self.assertEqual(
             [(span.surface, span.reading, span.lemma_reading) for span in spans],
-            [("馬車", "ばしゃ", "ばしゃ")],
+            [("砂車", "すなぐるま", "すなぐるま")],
         )
 
     def test_election_committee_stays_three_spans(self):

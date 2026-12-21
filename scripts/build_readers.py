@@ -967,7 +967,7 @@ LIBRARY_SCRIPT = """<script>
         links.forEach((item) => item.removeAttribute('aria-current'));
         link.setAttribute('aria-current', 'page');
         frame.src = link.getAttribute('href');
-        document.title = `${link.textContent.trim()} · Re:ゼロ`;
+        document.title = `${link.textContent.trim()} · Kotodana`;
         try { localStorage.setItem(LAST_READER_KEY, link.getAttribute('href')); } catch (error) {}
         if (window.innerWidth <= 760) {
           body.classList.add('sidebar-closed');

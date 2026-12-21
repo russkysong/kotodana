@@ -715,17 +715,18 @@ class GlossaryCoverageTests(unittest.TestCase):
 
 
 class PrologueMigrationTests(unittest.TestCase):
-    def test_prologue_migration_recovers_reusable_entries_and_normalizes_contextual_forms(self):
+    def test_verified_glossary_holds_nothing_from_private_texts(self):
         from glossary_store import known_word_key
 
-        entries = json.loads(
+        verified = json.loads(
             (ROOT / "scripts" / "glossary_verified_ko.json").read_text(encoding="utf-8")
-        )["entries"]
-        prologue_entries = [
-            entry for entry in entries.values() if entry["source"] == "prologue-reader"
-        ]
-
-        self.assertGreaterEqual(len(prologue_entries), 195)
+        )
+        entries = verified["entries"]
+        private = {"prologue-reader", "legacy-phrase-glossary", "vocabulary-review", "sakana-verify"}
+        for section in ("entries", "surface_overrides"):
+            self.assertEqual(
+                [key for key, entry in verified[section].items() if entry["source"] in private], []
+            )
         self.assertEqual(
             entries[known_word_key("倒れる", "たおれる")]["meanings_ko"], ["쓰러지다"]
         )
@@ -779,10 +780,9 @@ class PrologueMigrationTests(unittest.TestCase):
         )["entries"]
 
         for lemma, reading in (
-            ("あり得ない", "ありえない"),
-            ("振り向かせる", "ふりむかせる"),
+            ("通り抜ける", "とおりぬける"),
             ("焼き尽くす", "やきつくす"),
-            ("連れていく", "つれていく"),
+            ("吐き出す", "はきだす"),
         ):
             self.assertEqual(entries[known_word_key(lemma, reading)]["reading"], reading)
 
