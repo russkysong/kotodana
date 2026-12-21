@@ -39,7 +39,7 @@ The steps below follow the left path. The diagram's source is
 You need Python 3.12 or newer and git.
 
 ```sh
-git clone https://codeberg.org/russkysong/kotodana.git
+git clone https://github.com/russkysong/kotodana.git
 cd kotodana
 python3 -m venv .venv
 . .venv/bin/activate

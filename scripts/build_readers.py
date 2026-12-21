@@ -9,7 +9,9 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup, NavigableString
 
+from book_layer import join_noted_runs, phrase_entries_for, split_noted_runs
 from glossary_models import GlossaryEntry, LearningSpan
+from vocal_sounds import is_vocal_sound
 from kana_neighbor import neighbor_match, promoted_spans
 from reading_overrides import (
     SOURCE_RUBY_CLOSE,
@@ -35,6 +37,8 @@ from character_names import (
 )
 
 
+# Work id of a chapter built on its own; a "reader" group in character_names.json supplies its names.
+DEFAULT_WORK_ID = "reader"
 PROLOGUE_CHAPTER_KEY = "prologue"
 PROLOGUE_SOURCE_DIRECTORY = Path("sources") / "main-story"
 COVERAGE_REPORT_PATH = Path("output") / "glossary-coverage.json"
@@ -326,6 +330,8 @@ def study_word_html(
         attributes["data-hanja-ko"] = hanja
     if old_note:
         attributes["data-old-ko"] = old_note
+    if entry.kana_spelling_of:
+        attributes["data-kana-for"] = entry.kana_spelling_of
     serialized = " ".join(
         f'{name}="{html.escape(value, quote=True)}"'
         for name, value in attributes.items()
@@ -350,11 +356,42 @@ def old_spelling_note(surface: str, old_spellings: dict) -> str:
     )
 
 
-def load_old_spellings(work_id: str) -> dict:
-    path = Path(__file__).with_name("old_spellings_ko.json")
+BOOK_GLOSS_SOURCE = "book-review"
+
+
+def load_book_glosses(work_id: str) -> dict:
+    """Meanings and readings checked against one book's own sentences."""
+    path = Path(__file__).with_name("book_glosses_ko.json")
     if not path.is_file():
         return {}
     return json.loads(path.read_text(encoding="utf-8")).get(work_id, {})
+
+
+def book_gloss(
+    book_glosses: dict, chapter_key: str, paragraph_id: str, surface: str, lemma: str = "",
+) -> dict | None:
+    """The note for this word in this sentence, else for the word, the phrase or any form of it in the book."""
+    in_sentence = book_glosses.get("sentences", {}).get(f"{chapter_key}:{paragraph_id}", {})
+    return (
+        in_sentence.get(surface)
+        or book_glosses.get("words", {}).get(surface)
+        or book_glosses.get("phrases", {}).get(surface)
+        or book_glosses.get("lemmas", {}).get(lemma)
+    )
+
+
+def load_old_spellings(work_id: str) -> dict:
+    """The notes every book shares, plus the ones written for this book."""
+    path = Path(__file__).with_name("old_spellings_ko.json")
+    if not path.is_file():
+        return {}
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    shared, own = payload.get("shared", {}), payload.get(work_id, {})
+    return {
+        "exact": {**shared.get("exact", {}), **own.get("exact", {})},
+        "prefix": {**shared.get("prefix", {}), **own.get("prefix", {})},
+        "keep_level": [*shared.get("keep_level", ()), *own.get("keep_level", ())],
+    }
 
 
 def is_obvious_study_entry(span: LearningSpan, entry: GlossaryEntry) -> bool:
@@ -371,6 +408,37 @@ def is_obvious_study_entry(span: LearningSpan, entry: GlossaryEntry) -> bool:
     return bool(lemmas & OBVIOUS_LEMMAS)
 
 
+def printed_reading(
+    text: str, span: LearningSpan, tokens: tuple, source_readings: list[tuple[int, int, str]],
+) -> str:
+    """The span's reading with the furigana the author printed on any part of it put in."""
+    inside = [source for source in source_readings if span.start <= source[0] and source[1] <= span.end]
+    printed = apply_source_readings(text, [span], tokens, inside)
+    whole = len(printed) == 1 and (printed[0].start, printed[0].end) == (span.start, span.end)
+    return printed[0].reading if whole else span.reading
+
+
+def left_over_spans(
+    before: list[LearningSpan], after: list[LearningSpan], text: str, cut,
+) -> list[LearningSpan]:
+    """The kanji of a word that printed furigana cut short, read on their own.
+
+    大分骨 comes out of the analyzer as 大 + 分骨; the book marks 大分《だいぶ》, which leaves 骨.
+    """
+    found: list[LearningSpan] = []
+    for span in before:
+        position = span.start
+        covered = [(other.start, other.end) for other in after if other.start < span.end and span.start < other.end]
+        for start, end in (*covered, (span.end, span.end)):
+            piece = text[position:start]
+            if KANJI_PATTERN.search(piece):
+                found.extend(
+                    replace(part, start=part.start + position, end=part.end + position) for part in cut(piece)
+                )
+            position = max(position, end)
+    return found
+
+
 def annotate_text(
     text: str,
     analyzer: SudachiAnalyzer,
@@ -381,7 +449,7 @@ def annotate_text(
     paragraph_id: str = "",
     keep_source_ruby: bool = False,
 ) -> str:
-    names = default_character_names("library") if names is None else names
+    names = default_character_names(DEFAULT_WORK_ID) if names is None else names
     source_readings: list[tuple[int, int, str]] = []
     if keep_source_ruby:
         text, source_readings = split_source_ruby(text)
@@ -395,9 +463,9 @@ def annotate_text(
         boundaries.add(token.end)
     name_hits = character_name_spans(text, names, boundaries)
     selected_spans = select_learning_spans(
-        text, analyzer, store.phrase_entries, compound_entries=store.compound_entries,
+        text, analyzer, phrase_entries_for(store), compound_entries=store.compound_entries,
     )
-    # Prefer the complete story term (ルグニカ王国) over a shorter name within it.
+    # Prefer the complete story term (a kingdom's full name) over a shorter name within it.
     name_hits = [
         hit for hit in name_hits
         if not any(
@@ -417,9 +485,26 @@ def annotate_text(
         )
     ]
     spans.extend(promoted_spans(text, tokens, [(span.start, span.end) for span in spans]))
-    spans = apply_reading_overrides(text, spans, tokens, claimed)
+    sentence_notes = store.book_glosses.get("sentences", {}).get(f"{chapter_key}:{paragraph_id}", {})
+
+    def cut(piece: str) -> tuple[LearningSpan, ...]:
+        return select_learning_spans(
+            piece, analyzer, phrase_entries_for(store), compound_entries=store.compound_entries,
+        )
+
+    for notes in (store.book_glosses.get("words", {}), sentence_notes):
+        if any("split" in note for note in notes.values()):
+            spans = split_noted_runs(text, spans, tokens, notes, cut, claimed)
+    joined: list[tuple[int, int]] = []
+    if sentence_notes:
+        before = {(span.start, span.end) for span in spans}
+        spans = join_noted_runs(text, spans, tokens, sentence_notes, claimed)
+        joined = [(span.start, span.end) for span in spans if (span.start, span.end) not in before]
+    spans = apply_reading_overrides(text, spans, tokens, [*claimed, *joined])
     if source_readings:
-        spans = apply_source_readings(text, spans, tokens, source_readings, claimed)
+        whole = spans
+        spans = apply_source_readings(text, whole, tokens, source_readings, claimed)
+        spans = sorted((*spans, *left_over_spans(whole, spans, text, cut)), key=lambda span: span.start)
     name_placeholders = tuple(
         LearningSpan(
             surface=surface,
@@ -431,6 +516,10 @@ def annotate_text(
         )
         for start, end, surface, reading in name_hits
     )
+    name_hits = [
+        (span.start, span.end, span.surface, printed_reading(text, span, tokens, source_readings))
+        for span in name_placeholders
+    ]
     coverage.add_filtered_fragments(text, analyzer, (*spans, *name_placeholders))
     events: list[tuple[int, str, object]] = []
     for start, end, surface, reading in name_hits:
@@ -455,9 +544,12 @@ def annotate_text(
             cursor = end
             continue
         span = payload
-        if "※" in span.surface:
+        if "※" in span.surface and not book_gloss(
+            store.book_glosses, chapter_key, paragraph_id, span.surface, span.lemma,
+        ):
             # ※ stands for a kanji Aozora shows as an image: keep the book's
-            # reading, but there is no word to look up, so it is not tappable.
+            # reading, but there is no word to look up, so it is not tappable
+            # unless a book note names the word (※具 = 表具).
             pieces.append(
                 f"<ruby>{html.escape(span.surface)}<rt>{html.escape(span.reading)}</rt></ruby>"
                 if span.reading and span.reading != span.surface else html.escape(span.surface)
@@ -491,7 +583,26 @@ def annotate_text(
             forced_category = match.category
             if match.reading is not None:
                 span = replace(span, reading=match.reading, lemma_reading=match.reading)
-        if is_obvious_study_entry(span, entry):
+        note = book_gloss(store.book_glosses, chapter_key, paragraph_id, span.surface, span.lemma)
+        if note and "split" not in note:
+            if note.get("plain"):
+                pieces.append(html.escape(span.surface))
+                cursor = span.end
+                continue
+            entry = GlossaryEntry(
+                note["lemma"], note["reading"], note["pos_ko"], tuple(note["meanings_ko"]),
+                "verified", BOOK_GLOSS_SOURCE, chapter_key,
+            )
+            forced_category = "study"
+            # A note on the word as written (間 = けん) names its reading; one on an inflected form needs surface_reading.
+            surface_reading = note.get("surface_reading") or (note["reading"] if note["lemma"] == span.surface else "")
+            if surface_reading:
+                span = replace(span, reading=surface_reading, lemma_reading=entry.reading)
+                # The furigana the author printed (宅《うち》) stays, even when the note names the usual reading.
+                span = replace(span, reading=printed_reading(text, span, tokens, source_readings))
+        if is_obvious_study_entry(span, entry) or is_vocal_sound(
+            span.surface, span.pos[0] if span.pos else "", text[span.end:span.end + 1]
+        ):
             pieces.append(html.escape(span.surface))
             cursor = span.end
             continue
@@ -605,7 +716,7 @@ def load_manifest(root: Path) -> dict:
     )
 
 
-def load_glossary_store(root: Path, work_id: str = "library") -> GlossaryStore:
+def load_glossary_store(root: Path, work_id: str = DEFAULT_WORK_ID) -> GlossaryStore:
     return GlossaryStore.from_files(
         root / "scripts" / "glossary_verified_ko.json",
         root / "scripts" / "glossary_auto_ko.json",
@@ -695,7 +806,7 @@ def build_all(root: Path) -> list[Path]:
     store = load_glossary_store(root)
     analyzer = SudachiAnalyzer()
     coverage = CoverageReport()
-    template = (root / "library-prologue-reader.html").read_text(encoding="utf-8")
+    template = (root / "prologue-reader.html").read_text(encoding="utf-8")
     output_directory = root / "output"
     output_directory.mkdir(parents=True, exist_ok=True)
 
@@ -758,11 +869,21 @@ def write_coverage_report(root: Path, coverage: CoverageReport) -> Path:
 
 
 CHAPTER_GROUP_PATTERN = re.compile(r"^(第[一二三四五六七八九十]+章)")
-PROLOGUE_LIBRARY_ENTRY = {
-    "chapter_key": "prologue",
-    "output_file": "library-prologue-reader.html",
-    "title": "プロローグ　『始まりの余熱』",
-}
+
+
+def prologue_source(root: Path) -> Path:
+    source_paths = sorted((root / PROLOGUE_SOURCE_DIRECTORY).glob("*.html"))
+    if len(source_paths) != 1:
+        raise ValueError("Expected exactly one original prologue source")
+    return source_paths[0]
+
+
+def prologue_library_entry(root: Path) -> dict:
+    return {
+        "chapter_key": PROLOGUE_CHAPTER_KEY,
+        "output_file": "prologue-reader.html",
+        "title": extract_chapter(prologue_source(root)).title,
+    }
 
 
 def main_story_group_name(title: str) -> str:
@@ -775,10 +896,6 @@ def main_story_group_name(title: str) -> str:
         return "番外編"
     if title.startswith("特別編"):
         return "特別編"
-    if title.startswith("外伝ＥＸ") and "学園" in title:
-        return "学園"
-    if title.startswith("外伝ＥＸ"):
-        return "外伝ＥＸ"
     raise ValueError(f"Unsupported main-story title for sidebar grouping: {title}")
 
 
@@ -829,7 +946,7 @@ def render_route_group(
 
 LIBRARY_SCRIPT = """<script>
     (() => {
-      const LAST_READER_KEY = 'library-last-reader-v1';
+      const LAST_READER_KEY = 'reader-last-reader-v1';
       const body = document.body;
       const toggle = document.getElementById('library-toggle');
       const frame = document.getElementById('reader-frame');
@@ -905,7 +1022,7 @@ def build_main_library(root: Path) -> Path:
         if entry.get("category") == "main-story"
     ]
     main_groups: dict[str, list[dict]] = {}
-    for entry in (PROLOGUE_LIBRARY_ENTRY, *main_story_entries):
+    for entry in (prologue_library_entry(root), *main_story_entries):
         main_groups.setdefault(main_story_group_name(entry["title"]), []).append(entry)
     route_groups: dict[str, list[dict]] = {}
     for entry in manifest["readers"]:
@@ -996,11 +1113,8 @@ def build_enhanced_prologue(
     store: GlossaryStore | None = None,
     coverage: CoverageReport | None = None,
 ) -> Path:
-    source_paths = sorted((root / PROLOGUE_SOURCE_DIRECTORY).glob("*.html"))
-    if len(source_paths) != 1:
-        raise ValueError("Expected exactly one original prologue source")
-    chapter = extract_chapter(source_paths[0])
-    template = (root / "library-prologue-reader.html").read_text(encoding="utf-8")
+    chapter = extract_chapter(prologue_source(root))
+    template = (root / "prologue-reader.html").read_text(encoding="utf-8")
     chapter_entry = {
         "chapter_key": PROLOGUE_CHAPTER_KEY,
         "source_url": chapter.source_url,
@@ -1015,7 +1129,7 @@ def build_enhanced_prologue(
         store or load_glossary_store(root),
         coverage or CoverageReport(),
     )
-    output_path = root / "output" / "library-prologue-reader.html"
+    output_path = root / "output" / "prologue-reader.html"
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(result, encoding="utf-8")
     return output_path

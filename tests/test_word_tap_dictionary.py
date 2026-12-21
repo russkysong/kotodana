@@ -13,7 +13,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TEMPLATES = [ROOT / "examples" / "reader-template.html", ROOT / "library-prologue-reader.html"]
+TEMPLATES = [ROOT / "examples" / "reader-template.html", ROOT / "prologue-reader.html"]
 
 
 def handler_body(html: str, target: str, event: str) -> str:

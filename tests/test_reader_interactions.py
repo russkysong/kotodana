@@ -6,11 +6,11 @@ from bs4 import BeautifulSoup
 
 
 ROOT = Path(__file__).resolve().parents[1]
-READER_PATH = ROOT / "library-prologue-reader.html"
+READER_PATH = ROOT / "prologue-reader.html"
 sys.path.insert(0, str(ROOT / "scripts"))
 
 
-@unittest.skipUnless((ROOT / "library-prologue-reader.html").is_file(), "local-only reader template (gitignored) missing")
+@unittest.skipUnless((ROOT / "prologue-reader.html").is_file(), "local-only reader template (gitignored) missing")
 class ReaderInteractionContractTests(unittest.TestCase):
     def test_reference_actions_stay_hidden_despite_action_display_styles(self):
         html = READER_PATH.read_text(encoding="utf-8")
@@ -89,14 +89,12 @@ class ReaderInteractionContractTests(unittest.TestCase):
         self.assertIn("closingWord.blur()", html)
         self.assertIn("closingWord.classList.remove('is-reading-visible')", html)
 
-    def test_known_words_use_shared_key_and_keep_library_notebook(self):
+    def test_known_words_use_shared_key_and_keep_their_own_notebook(self):
         html = READER_PATH.read_text(encoding="utf-8")
 
-        self.assertIn("const STORAGE_KEY = 'library-forgetful-words-v1'", html)
+        self.assertIn("const STORAGE_KEY = 'reader-forgetful-words-v1'", html)
         self.assertIn("const KNOWN_STORAGE_KEY = 'study-known-words-v1'", html)
-        self.assertIn("const LEGACY_KNOWN_STORAGE_KEY = 'library-known-words-v1'", html)
-        self.assertIn("migrateSharedKnownWords()", html)
-        self.assertIn("library-word-notebook.json", html)
+        self.assertIn("reader-word-notebook.json", html)
 
     def test_glossary_actions_confirm_without_closing(self):
         html = READER_PATH.read_text(encoding="utf-8")
@@ -167,7 +165,7 @@ class ReaderInteractionContractTests(unittest.TestCase):
         self.assertIn("/* tts */", html)
         self.assertIn("speechSynthesis", html)
         self.assertIn("utterance.lang = 'ja-JP'", html)
-        self.assertIn("const TTS_RATE_KEY = 'library-tts-rate-v1'", html)
+        self.assertIn("const TTS_RATE_KEY = 'reader-tts-rate-v1'", html)
         self.assertIn("copy.querySelectorAll('rt, rp')", html)
         self.assertIn("#novel-body .tts-sentence", html)
         self.assertIn("is-tts-current", html)
@@ -227,7 +225,7 @@ class LibraryInteractionContractTests(unittest.TestCase):
 
         html = build_main_library(ROOT).read_text(encoding="utf-8")
 
-        self.assertIn("const LAST_READER_KEY = 'library-last-reader-v1'", html)
+        self.assertIn("const LAST_READER_KEY = 'reader-last-reader-v1'", html)
         self.assertIn("localStorage.setItem(LAST_READER_KEY, link.getAttribute('href'))", html)
         self.assertIn("localStorage.getItem(LAST_READER_KEY)", html)
         self.assertIn("link.getAttribute('href') === saved", html)

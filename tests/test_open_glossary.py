@@ -33,10 +33,11 @@ class PosLabelTest(unittest.TestCase):
 
 
 class GaijiPlaceholderTest(unittest.TestCase):
-    def test_placeholder_is_never_a_tappable_word(self):
+    def test_placeholder_is_tappable_only_where_a_book_note_names_the_word(self):
         for page in site_pages():
             with self.subTest(page=page.name):
-                self.assertNotIn('data-word="※', page.read_text(encoding="utf-8"))
+                for tag in re.findall(r'<span[^>]*data-word="※[^>]*>', page.read_text(encoding="utf-8")):
+                    self.assertIn('data-source="book-review"', tag)
 
 
 class OpenGlossaryBuilderTest(unittest.TestCase):

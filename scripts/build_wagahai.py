@@ -7,7 +7,7 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup, NavigableString, Tag
 
-from build_readers import CoverageReport, annotate_fragment, load_glossary_store, load_old_spellings
+from build_readers import CoverageReport, annotate_fragment, load_book_glosses, load_glossary_store, load_old_spellings
 from character_names import character_name_notes, default_character_names
 from game_library import render_game_library, write_game_library
 from game_reader import hidden_surfaces_for_work, write_game_html
@@ -31,6 +31,11 @@ def chapter_id(index: int) -> str:
 
 def output_file(index: int) -> str:
     return f"{WORK_ID}-{chapter_id(index)}-reader.html"
+
+
+def chapter_key(chapter: dict[str, object]) -> str:
+    """The page's name without its ending (wagahai-01): chapter numbers alone repeat across books."""
+    return str(chapter["output_file"]).removesuffix("-reader.html")
 
 
 def heading_wrapper(node: Tag) -> Tag:
@@ -210,13 +215,13 @@ def render_chapter(
             sentence_id = f"L{sentence_n}"
             spans.append(
                 f'<span class="tts-sentence" id="{html.escape(sentence_id, quote=True)}">'
-                f"{annotate_fragment(inner_html, analyzer, store, coverage, str(chapter['id']), names, paragraph_id=sentence_id, keep_source_ruby=True)}"
+                f"{annotate_fragment(inner_html, analyzer, store, coverage, chapter_key(chapter), names, paragraph_id=sentence_id, keep_source_ruby=True)}"
                 "</span>"
             )
         rendered.append(f'<p id="P{index}">' + "".join(spans) + "</p>")
     title = str(chapter["title"])
     annotated_title = annotate_fragment(
-        title, analyzer, store, coverage, str(chapter["id"]), names, keep_source_ruby=True,
+        title, analyzer, store, coverage, chapter_key(chapter), names, keep_source_ruby=True,
     )
     next_attrs = ""
     if next_chapter:
@@ -240,7 +245,7 @@ def render_chapter(
         count=1,
         flags=re.DOTALL,
     )
-    for template_brand in ("<strong>物語</strong>", "<strong>学習リーダー</strong>"):
+    for template_brand in ("<strong>学習リーダー</strong>",):
         if template_brand in result:
             result = result.replace(template_brand, f"<strong>{html.escape(WORK_TITLE)}</strong>", 1)
             break
@@ -301,6 +306,7 @@ def build_wagahai(root: Path) -> list[Path]:
     store.name_notes = character_name_notes(WORK_ID)
     store.curated_names = True
     store.old_spellings = load_old_spellings(WORK_ID)
+    store.book_glosses = load_book_glosses(WORK_ID)
     coverage = CoverageReport()
     names = default_character_names(WORK_ID)
     generated = [write_library(root, chapters)]

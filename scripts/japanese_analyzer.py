@@ -15,6 +15,7 @@ from glossary_models import JapaneseToken, LearningSpan
 
 
 EXCLUDED_MAJOR_POS = {"助詞", "助動詞", "補助記号", "空白", "記号", "接尾辞"}
+NEVER_WORDS = {"補助記号", "空白", "記号"}
 EXCLUDED_SUBPOS = {"接尾辞"}
 AUXILIARY_LEMMAS = {"いる", "おる", "れる", "られる", "せる", "させる"}
 DAI_COUNTERS = frozenset({"章"})
@@ -99,7 +100,13 @@ class SudachiAnalyzer:
 
 
 def is_eligible(token: JapaneseToken, whitelist: frozenset[str]) -> bool:
-    if not token.pos or token.pos[0] in EXCLUDED_MAJOR_POS:
+    if not token.pos or token.pos[0] in NEVER_WORDS:
+        return False
+    # 可き, 如く, 等, 君, the 人 of 三人: grammar and endings written in kanji
+    # still need a reading and a meaning, or the reader meets a bare kanji.
+    if KANJI_PATTERN.search(token.surface):
+        return True
+    if token.pos[0] in EXCLUDED_MAJOR_POS:
         return False
     if any(part in EXCLUDED_SUBPOS for part in token.pos[1:3]):
         return False

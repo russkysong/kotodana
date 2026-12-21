@@ -9,6 +9,7 @@ Two sources of corrections:
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import replace
 from functools import lru_cache
 from pathlib import Path
@@ -35,6 +36,8 @@ def _context_ok(text: str, start: int, end: int, rule: dict) -> bool:
         return False
     before = rule.get("before")
     if before is not None and not any(text[:start].endswith(item) for item in before):
+        return False
+    if any(text[:start].endswith(item) for item in rule.get("not_before", ())):
         return False
     not_after = rule.get("not_after", ())
     return not any(text.startswith(item, end) for item in not_after)
@@ -108,6 +111,17 @@ def hiragana(value: str) -> str:
     return "".join(chr(ord(c) - 0x60) if "ァ" <= c <= "ヶ" else c for c in value)
 
 
+def expand_repeat_marks(reading: str) -> str:
+    """Write out Aozora's vertical repeat mark, which horizontal furigana cannot show: さむ／″＼ is さむざむ."""
+    voiced = str.maketrans("かきくけこさしすせそたちつてとはひふへほ", "がぎぐげござじずぜぞだぢづでどばびぶべぼ")
+
+    def repeat(match: re.Match) -> str:
+        part = match[1]
+        return part + (part[0].translate(voiced) + part[1:] if match[2] else part)
+
+    return re.sub(r"([ぁ-ゖァ-ヺー]+)／(″?)＼", repeat, reading)
+
+
 def split_source_ruby(text: str) -> tuple[str, list[tuple[int, int, str]]]:
     """Strip ruby markers (open base separator reading close) from text; return clean text and ranges."""
     clean: list[str] = []
@@ -123,11 +137,61 @@ def split_source_ruby(text: str) -> tuple[str, list[tuple[int, int, str]]]:
         base = text[start + 1:middle]
         clean.extend((before, base))
         length += len(before)
-        readings.append((length, length + len(base), text[middle + 1:end].strip()))
+        readings.append((length, length + len(base), expand_repeat_marks(text[middle + 1:end].strip())))
         length += len(base)
         cursor = end + 1
     clean.append(text[cursor:])
     return "".join(clean), readings
+
+
+def _kana_runs(surface: str) -> list[tuple[int, int, bool]]:
+    runs: list[tuple[int, int, bool]] = []
+    for index, character in enumerate(surface):
+        kana = character in KANA
+        if runs and runs[-1][2] == kana:
+            runs[-1] = (runs[-1][0], index + 1, kana)
+        else:
+            runs.append((index, index + 1, kana))
+    return runs
+
+
+def _reading_parts(surface: str, reading: str) -> list[tuple[int, int, str]] | None:
+    """Cut a word's reading along its kana: 掻き交ぜ read かきまぜ is 掻=か, き, 交=ま, ぜ."""
+    runs = _kana_runs(surface)
+    pattern = "".join(re.escape(hiragana(surface[start:end])) if kana else "(.+?)" for start, end, kana in runs)
+    match = re.fullmatch(pattern, hiragana(reading))
+    if match is None:
+        return None
+    groups = iter(match.groups())
+    return [(start, end, hiragana(surface[start:end]) if kana else next(groups)) for start, end, kana in runs]
+
+
+def _spliced_reading(surface: str, reading: str, start: int, end: int, book_reading: str) -> str | None:
+    """The word's reading with the book's reading for surface[start:end] put in; None when they cannot be lined up."""
+    book_reading = hiragana(book_reading)
+    # 物の数《かず》 read もののかず cuts two ways along its の; the cut that agrees with the book is the right one.
+    agreeing = "".join(
+        re.escape(book_reading) if run_start == start else
+        "" if start < run_start < end else
+        re.escape(hiragana(surface[run_start:run_end])) if kana else "(?:.+?)"
+        for run_start, run_end, kana in _kana_runs(surface)
+    )
+    runs_start_and_end = {offset for run in _kana_runs(surface) for offset in run[:2]}
+    if {start, end} <= runs_start_and_end and re.fullmatch(agreeing, hiragana(reading)):
+        return hiragana(reading)
+    parts = _reading_parts(surface, reading)
+    if parts is None:
+        return None
+    covered = [index for index, (part_start, part_end, _) in enumerate(parts) if start < part_end and part_start < end]
+    first, last = covered[0], covered[-1]
+    if parts[first][0] == start and parts[last][1] == end:
+        return "".join(part[2] for part in parts[:first]) + book_reading + "".join(part[2] for part in parts[last + 1:])
+    if first == last:
+        # The marked kanji are part of a longer run (鎖帷子 with 帷子《かたびら》): fine when the readings agree.
+        part_start, part_end, part = parts[first]
+        if (part_start == start and part.startswith(book_reading)) or (part_end == end and part.endswith(book_reading)):
+            return hiragana(reading)
+    return None
 
 
 def apply_source_readings(
@@ -146,10 +210,14 @@ def apply_source_readings(
         if len(overlapping) == 1 and overlapping[0].start <= start and end <= overlapping[0].end:
             span = overlapping[0]
             prefix, suffix = text[span.start:start], text[end:span.end]
-            if hiragana(span.reading).startswith(hiragana(prefix) + hiragana(reading)) or (
-                not prefix and hiragana(span.reading) == hiragana(reading)
-            ):
-                continue  # the analyzer already agrees with the book (抛《ほう》り出し)
+            book_start = hiragana(prefix) + hiragana(reading)
+            if hiragana(span.reading).startswith(book_start):
+                # 抛《ほう》り出し: the analyzer already agrees with the book. 昔《むか》し, 蝙蝠傘《こうもり》:
+                # the same word, marked shorter. Show what the book prints; the dictionary
+                # reading stays, since that is how the meaning is found.
+                if not suffix and hiragana(span.reading) != book_start:
+                    result[result.index(span)] = replace(span, reading=book_start)
+                continue
             if is_kana(prefix) and is_kana(suffix):
                 full = hiragana(prefix) + reading + hiragana(suffix)
                 lemma_reading = span.lemma_reading
@@ -159,6 +227,23 @@ def apply_source_readings(
                 elif span.lemma.startswith(prefix + base) and is_kana(span.lemma[len(prefix + base):]):
                     lemma_reading = hiragana(prefix) + reading + hiragana(span.lemma[len(prefix + base):])
                 result[result.index(span)] = replace(span, reading=full, lemma_reading=lemma_reading)
+                continue
+            # 飛び上《あが》る, 掻き交《ま》ぜ: the marked kanji sit inside a longer word. Put the
+            # book's reading in its place; cutting the word there left 飛び with no card.
+            inside = (start - span.start, end - span.start)
+            spliced = _spliced_reading(span.surface, span.reading, *inside, reading)
+            if spliced is not None and span.phrase_key is None:
+                lemma_reading = span.lemma_reading
+                if span.lemma == span.surface:
+                    lemma_reading = spliced
+                elif span.lemma[:inside[1]] == span.surface[:inside[1]]:
+                    lemma_reading = _spliced_reading(span.lemma, span.lemma_reading, *inside, reading) or lemma_reading
+                result[result.index(span)] = replace(span, reading=spliced, lemma_reading=lemma_reading)
+                continue
+            if span.phrase_key is not None:
+                # A phrase was typed in by hand with its dictionary reading, which is how its meaning is found.
+                if spliced is not None:
+                    result[result.index(span)] = replace(span, reading=spliced)
                 continue
         rule = {"match": text[start:end], "reading": reading, "lemma": text[start:end]}
         new_span = _overridden_span(text, start, end, rule, [], tokens)

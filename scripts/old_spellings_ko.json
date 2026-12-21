@@ -1,6 +1,6 @@
 {
-  "_about": "Old or uncommon kanji spellings in Aozora texts, with a Korean note on how they are written today. 'exact' matches the word as written; 'prefix' matches any word that starts with it (all forms of a verb). Words with a note lose their JLPT level (the old spelling is the hard part), except words starting with a 'keep_level' prefix.",
-  "wagahai": {
+  "_about": "Old or uncommon kanji spellings in Aozora texts, with a Korean note on how they are written today. 'exact' matches the word as written; 'prefix' matches any word that starts with it (all forms of a verb). Words with a note lose their JLPT level (the old spelling is the hard part), except words starting with a 'keep_level' prefix. 'shared' applies to every book; a work id adds notes for that book only.",
+  "shared": {
     "keep_level": [
       "云"
     ],

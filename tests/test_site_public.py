@@ -89,3 +89,25 @@ class PublicSiteTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+ROOT = SITE.parent
+# Spelled in parts so this file passes its own check.
+GAME_NAMES = ("re" + "zero", "リゼ" + "ロ")
+
+
+class PublicKitTests(unittest.TestCase):
+    def test_kit_files_do_not_name_the_game(self):
+        paths = [
+            ROOT / "README.md",
+            ROOT / "scripts" / "glossary_verified_ko.json",
+            *sorted((ROOT / "scripts").glob("*.py")),
+            *sorted((ROOT / "examples").glob("*.html")),
+            *sorted((ROOT / "tests").glob("*.py")),
+            *site_pages(),
+        ]
+        for path in paths:
+            text = path.read_text(encoding="utf-8").lower()
+            for name in GAME_NAMES:
+                with self.subTest(file=str(path.relative_to(ROOT)), name=name):
+                    self.assertNotIn(name, text)

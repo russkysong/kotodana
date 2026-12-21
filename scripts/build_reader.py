@@ -7,7 +7,7 @@ Usage:
 The chapter file needs a `.p-novel__title` element, a
 `<meta property="og:url">` source link, and paragraphs inside
 `.p-novel__body .p-novel__text` (see examples/sample-chapter.html).
-The page template is library-prologue-reader.html at the repo root if you
+The page template is prologue-reader.html at the repo root if you
 have one, otherwise examples/reader-template.html.
 """
 from __future__ import annotations
@@ -34,7 +34,7 @@ PLACEHOLDER_TOC_LINK = re.compile(
 
 
 def default_template(root: Path) -> Path:
-    local = root / "library-prologue-reader.html"
+    local = root / "prologue-reader.html"
     return local if local.is_file() else root / "examples" / "reader-template.html"
 
 

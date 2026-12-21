@@ -350,12 +350,34 @@
     .glossary-word { margin: 0; font-family: "Yu Mincho", "Hiragino Mincho ProN", serif; font-size: 1.6rem; line-height: 1.35; }
     .glossary-reading { margin: .1rem 0 0; color: var(--accent); }
     .glossary-meta { margin: .35rem 0 0; color: var(--muted); font-size: .82rem; line-height: 1.45; }
-    #glossary-status, #glossary-source, #glossary-credit { display: inline-block; margin-right: .7rem; }
-    #glossary-source { max-width: 12rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
-    .glossary-pos { margin-top: .7rem; }
-    .glossary-meaning { margin: .25rem 0 0; padding-left: 1.4rem; font-size: 1.05rem; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+    #glossary-source { max-width: 12rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .glossary-meaning { margin: .7rem 0 0; padding-left: 1.4rem; font-size: 1.08rem; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
     .glossary-meaning li + li { margin-top: .2rem; }
-    .glossary-actions, .notebook-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1rem; }
+    .glossary-meaning li::marker { color: var(--muted); font-size: .85em; }
+    .glossary-note {
+      margin: .6rem 0 0;
+      padding: .4rem .6rem;
+      border-left: 2px solid var(--accent);
+      border-radius: 0 .3rem .3rem 0;
+      background: color-mix(in srgb, var(--accent) 9%, transparent);
+      font-size: .85rem;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+    .glossary-note[hidden] { display: none; }
+    /* The meaning comes first; what kind of word it is sits underneath, out of the way. */
+    .glossary-facts {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: .1rem .7rem;
+      margin-top: .8rem;
+      padding-top: .55rem;
+      border-top: 1px solid var(--line);
+    }
+    .glossary-facts .glossary-meta, .glossary-facts .glossary-credit { margin: 0; font-size: .76rem; }
+    .glossary-facts .glossary-meta:empty { display: none; }
+    .glossary-actions, .notebook-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .8rem; }
     .glossary-actions .save-word { border-color: var(--accent); color: var(--accent); }
     .glossary-actions .mark-known { color: var(--muted); }
     .glossary-actions button:disabled {
@@ -619,15 +641,19 @@
       <div>
         <h2 id="glossary-word" class="glossary-word"></h2>
         <p id="glossary-reading" class="glossary-reading"></p>
-        <p id="glossary-lemma" class="glossary-meta"></p>
       </div>
       <button id="close-glossary" class="icon-button" type="button" aria-label="単語の意味を閉じる">×</button>
     </div>
-    <p id="glossary-status" class="glossary-meta"></p>
-    <p id="glossary-source" class="glossary-meta"></p>
-    <p id="glossary-credit" class="glossary-credit" hidden></p>
-    <p id="glossary-pos" class="glossary-meta glossary-pos"></p>
     <ol id="glossary-meaning" class="glossary-meaning" lang="ko"></ol>
+    <p id="glossary-old" class="glossary-note" lang="ko" hidden></p>
+    <p id="glossary-kana-note" class="glossary-note" lang="ko" hidden></p>
+    <div class="glossary-facts">
+      <p id="glossary-pos" class="glossary-meta glossary-pos"></p>
+      <p id="glossary-lemma" class="glossary-meta"></p>
+      <p id="glossary-status" class="glossary-meta"></p>
+      <p id="glossary-source" class="glossary-meta"></p>
+      <p id="glossary-credit" class="glossary-credit" hidden></p>
+    </div>
     <div class="glossary-actions">
       <button id="save-word" class="save-word" type="button">＋ 단어장에 추가</button>
       <button id="mark-known" class="mark-known" type="button">✓ 이미 알아요</button>
@@ -664,13 +690,12 @@
 
   <script>
     (() => {
-      const STORAGE_KEY = 'library-forgetful-words-v1';
+      const STORAGE_KEY = 'reader-forgetful-words-v1';
       const KNOWN_STORAGE_KEY = 'study-known-words-v1';
-      const LEGACY_KNOWN_STORAGE_KEY = 'library-known-words-v1';
       const HIDDEN_NOTEBOOK_SURFACES = [];
       const HIDDEN_REFERENCE_KEYS = [];
-      const SCALE_KEY = 'library-reading-scale-v1';
-      const TTS_RATE_KEY = 'library-tts-rate-v1';
+      const SCALE_KEY = 'reader-reading-scale-v1';
+      const TTS_RATE_KEY = 'reader-tts-rate-v1';
       const TTS_RATES = [0.7, 0.85, 1];
       const TTS_ENGINE_URLS = ['http://127.0.0.1:50021', 'http://127.0.0.1:10101', 'http://localhost:50021', 'http://localhost:10101'];
       const TTS_SPEAKER_MALE = 13;
@@ -755,20 +780,6 @@
         || `${word.dataset.lemma || word.dataset.word || ''}␟${word.dataset.reading || ''}`
       );
       const meaningsFor = word => JSON.parse(word.dataset.meaningsKo || '[]');
-
-      const migrateSharedKnownWords = () => {
-        try {
-          const shared = JSON.parse(localStorage.getItem(KNOWN_STORAGE_KEY) || '{}');
-          const legacy = JSON.parse(localStorage.getItem(LEGACY_KNOWN_STORAGE_KEY) || '{}');
-          const merged = { ...legacy, ...shared };
-          if (JSON.stringify(merged) !== JSON.stringify(shared)) {
-            localStorage.setItem(KNOWN_STORAGE_KEY, JSON.stringify(merged));
-          }
-        } catch (error) {
-          storageAvailable = false;
-          storageWarning.hidden = false;
-        }
-      };
 
       const migrateLegacyKeys = (readStoredWords, writeStoredWords) => {
         const words = readStoredWords();
@@ -906,6 +917,15 @@
         document.getElementById('glossary-pos').textContent = isReference
           ? (word.dataset.category === 'name' ? '고유명사' : '세계관 용어')
           : word.dataset.pos;
+        // Old spellings (這入る, 容子 …): what they are written as today.
+        const oldNote = document.getElementById('glossary-old');
+        oldNote.textContent = word.dataset.oldKo || '';
+        oldNote.hidden = !word.dataset.oldKo;
+        const kanaNote = document.getElementById('glossary-kana-note');
+        kanaNote.textContent = word.dataset.kanaFor
+          ? `원래 표기 ${word.dataset.kanaFor} · 가타카나로 써서 강조하거나 말투를 살린 것`
+          : '';
+        kanaNote.hidden = !word.dataset.kanaFor;
         const meaningList = document.getElementById('glossary-meaning');
         meaningList.replaceChildren();
         if (!meanings.length) {
@@ -1146,7 +1166,7 @@
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
-        link.download = 'library-word-notebook.json';
+        link.download = 'reader-word-notebook.json';
         link.click();
         URL.revokeObjectURL(url);
       };
@@ -1219,7 +1239,7 @@
       };
       const ttsCast = () => TTS_CAST || {};
       const ttsCastCharacters = () => ttsCast().characters || {};
-      const ttsNarrationId = () => ttsCast().narration || 'subaru';
+      const ttsNarrationId = () => ttsCast().narration || 'narrator';
       const ttsFallbacks = () => ttsCast().fallbacks || {};
       const isDialogueText = (text) => text.trim().replace(/^　+/, '').startsWith('「');
       const quotedText = (text) => {
@@ -1271,7 +1291,7 @@
       const genderFallback = (text) => {
         const fallbacks = ttsFallbacks();
         if (/わよ|ですわ|なの[。！？」]|のよ|でしょ|よね[。！？」]/.test(text)) {
-          return fallbacks.female || 'emilia';
+          return fallbacks.female || 'female';
         }
         return fallbacks.youngMale || ttsNarrationId();
       };
@@ -1902,7 +1922,6 @@
         }, { passive: true });
       }
 
-      migrateSharedKnownWords();
       migrateLegacyKeys(readWords, writeWords);
       migrateLegacyKeys(readKnownWords, writeKnownWords);
       applyKnownWords();

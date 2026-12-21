@@ -9,17 +9,16 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 SAMPLE = """
 <script>
-  const STORAGE_KEY = 'library-forgetful-words-v1';
+  const STORAGE_KEY = 'reader-forgetful-words-v1';
   const KNOWN_STORAGE_KEY = 'study-known-words-v1';
-  const LEGACY_KNOWN_STORAGE_KEY = 'library-known-words-v1';
   const HIDDEN_NOTEBOOK_SURFACES = [];
   const HIDDEN_REFERENCE_KEYS = [];
-  const SCALE_KEY = 'library-reading-scale-v1';
-  const TTS_RATE_KEY = 'library-tts-rate-v1';
+  const SCALE_KEY = 'reader-reading-scale-v1';
+  const TTS_RATE_KEY = 'reader-tts-rate-v1';
   const TTS_ENABLED = true;
   const TTS_SINGLE_SPEAKER = false;
   const TTS_CAST = null;
-  link.download = 'library-word-notebook.json';
+  link.download = 'reader-word-notebook.json';
 </script>
 <a class="source-link" href="library-reader.html" target="_parent">目次</a>
 """

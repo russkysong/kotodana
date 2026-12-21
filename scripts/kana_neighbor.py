@@ -17,7 +17,6 @@ SOURCE = "kana-neighbor"
 SOURCE_ID = "fugu-2026-09-30"
 _EDGE = frozenset(" \t\n\r\u3000「」『』（）()【】〈〉《》［］[]\"'")
 _PERSON_COUNT = re.compile(r"(?:[0-9０-９]+|[一二三四五六七八九十百千両数何]+)人$")
-_SUBARU_NAME = re.compile(r"菜月[・･]?$")
 _TEAR_LEMMAS = frozenset({"泣く", "こぼれる", "あふれる"})
 _STOP_IT = ("にしろ", "にしなさい", "にしないと")
 _ROYAL_AFTER = ("の", "は", "が", "を", "へ", "に", "も")
@@ -114,11 +113,6 @@ def neighbor_match(
         return _gloss(span, "대명사", "짐", reading="よ")
     if "呪" in forms and after[:1] and KANJI_PATTERN.match(after):
         return _gloss(span, "명사", "주술·주문·저주", reading="じゅ")
-    if "昴" in forms and _SUBARU_NAME.search(before):
-        return NeighborMatch(
-            GlossaryEntry("昴", "すばる", "고유명사", (), "lookup", SOURCE, SOURCE_ID),
-            category="name",
-        )
     return None
 
 

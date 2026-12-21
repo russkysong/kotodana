@@ -29,14 +29,14 @@ def apply_work_reader_settings(
     scale_key: str | None = None,
 ) -> str:
     html = html.replace(
-        "const STORAGE_KEY = 'library-forgetful-words-v1';",
+        "const STORAGE_KEY = 'reader-forgetful-words-v1';",
         f"const STORAGE_KEY = '{notebook_key}';",
     )
-    html = html.replace("library-word-notebook.json", export_name)
+    html = html.replace("reader-word-notebook.json", export_name)
     html = html.replace('href="library-reader.html"', f'href="{library_href}"')
     work_id = Path(library_href).name.removesuffix("-reader.html")
     html = html.replace(
-        "const TTS_RATE_KEY = 'library-tts-rate-v1';",
+        "const TTS_RATE_KEY = 'reader-tts-rate-v1';",
         f"const TTS_RATE_KEY = '{work_id}-tts-rate-v1';",
     )
     html = html.replace(
@@ -65,7 +65,7 @@ def apply_work_reader_settings(
     )
     if scale_key:
         html = html.replace(
-            "const SCALE_KEY = 'library-reading-scale-v1';",
+            "const SCALE_KEY = 'reader-reading-scale-v1';",
             f"const SCALE_KEY = '{scale_key}';",
         )
     if hidden_surfaces is not None:

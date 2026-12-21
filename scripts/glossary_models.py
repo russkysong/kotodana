@@ -37,6 +37,8 @@ class GlossaryEntry:
     source: str
     source_id: str | None
     jlpt_level: str | None = None
+    # The usual spelling of a word written in katakana for effect (エンリョ → 遠慮).
+    kana_spelling_of: str | None = None
 
     def __post_init__(self):
         if self.status not in {"verified", "auto", "lookup", "jlpt"}:

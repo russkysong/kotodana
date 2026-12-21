@@ -412,7 +412,7 @@ class GlossaryStoreTests(unittest.TestCase):
     def test_worldview_beats_jlpt_and_loses_to_verified(self):
         from glossary_store import GlossaryStore, known_word_key
 
-        identity = known_word_key("死に戻り", "しに戻り")
+        identity = known_word_key("星渡り", "ほし渡り")
         verified_identity = known_word_key("見つける", "みつける")
         store = GlossaryStore(
             {
@@ -431,10 +431,10 @@ class GlossaryStoreTests(unittest.TestCase):
             jlpt={
                 "entries": {
                     identity: {
-                        "lemma": "死に戻り",
-                        "reading": "しに戻り",
+                        "lemma": "星渡り",
+                        "reading": "ほし渡り",
                         "pos_ko": "명사",
-                        "meanings_ko": ["죽어서 돌아가다"],
+                        "meanings_ko": ["별을 건너다"],
                         "status": "jlpt",
                         "source": "jlpt-anki",
                         "jlpt_level": "N1",
@@ -444,29 +444,29 @@ class GlossaryStoreTests(unittest.TestCase):
             worldview={
                 "entries": {
                     identity: {
-                        "lemma": "死に戻り",
-                        "reading": "しに戻り",
+                        "lemma": "星渡り",
+                        "reading": "ほし渡り",
                         "pos_ko": "명사",
-                        "meanings_ko": ["죽음 회귀"],
+                        "meanings_ko": ["별 건너기"],
                         "status": "verified",
                         "source": "worldview",
                     }
                 },
                 "phrase_entries": {
-                    "死に戻り": {
-                        "lemma": "死に戻り",
-                        "reading": "しに戻り",
-                        "lemma_reading": "しに戻り",
+                    "星渡り": {
+                        "lemma": "星渡り",
+                        "reading": "ほし渡り",
+                        "lemma_reading": "ほし渡り",
                         "pos": ["句"],
                     }
                 },
             },
         )
-        entry = store.resolve(span("死に戻り", "死に戻り", "しに戻り", "しに戻り"))
+        entry = store.resolve(span("星渡り", "星渡り", "ほし渡り", "ほし渡り"))
         self.assertEqual(entry.status, "verified")
         self.assertEqual(entry.source, "worldview")
-        self.assertEqual(entry.meanings_ko, ("죽음 회귀",))
-        self.assertIn("死に戻り", store.phrase_entries)
+        self.assertEqual(entry.meanings_ko, ("별 건너기",))
+        self.assertIn("星渡り", store.phrase_entries)
         self.assertEqual(
             store.resolve(span("見つけて", "見つける", "みつけて", "みつける")).status,
             "verified",
@@ -733,11 +733,11 @@ class PrologueMigrationTests(unittest.TestCase):
             entries[known_word_key("殺す", "ころす")]["meanings_ko"], ["죽이다"]
         )
 
-    @unittest.skipUnless((ROOT / "library-prologue-reader.html").is_file(), "local-only reader template (gitignored) missing")
+    @unittest.skipUnless((ROOT / "prologue-reader.html").is_file(), "local-only reader template (gitignored) missing")
     def test_migration_reads_prologue_without_rewriting_it(self):
         from migrate_prologue_glossary import migrate
 
-        source_path = ROOT / "library-prologue-reader.html"
+        source_path = ROOT / "prologue-reader.html"
         original = source_path.read_bytes()
         with tempfile.TemporaryDirectory() as temporary_directory:
             output_path = Path(temporary_directory) / "verified.json"
@@ -746,7 +746,7 @@ class PrologueMigrationTests(unittest.TestCase):
 
         self.assertEqual(source_path.read_bytes(), original)
 
-    @unittest.skipUnless((ROOT / "library-prologue-reader.html").is_file(), "local-only reader template (gitignored) missing")
+    @unittest.skipUnless((ROOT / "prologue-reader.html").is_file(), "local-only reader template (gitignored) missing")
     def test_migration_keeps_legacy_phrase_readings_resolvable(self):
         from glossary_models import LearningSpan
         from glossary_store import GlossaryStore
@@ -798,7 +798,7 @@ class PrologueMigrationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)
             (root / "scripts").mkdir()
-            (root / "library-prologue-reader.html").write_text(prologue, encoding="utf-8")
+            (root / "prologue-reader.html").write_text(prologue, encoding="utf-8")
             (root / "scripts" / "glossary_ko.json").write_text("{}\n", encoding="utf-8")
             payload = migrate(root, root / "verified.json")
 

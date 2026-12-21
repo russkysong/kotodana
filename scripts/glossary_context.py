@@ -13,7 +13,7 @@ from glossary_store import CONTEXT_LAYER_NAME, known_word_key, occurrence_key
 
 CONTEXT_SOURCE = "jlpt-context"
 MAX_SAMPLES_PER_IDENTITY = 8
-GAME4_SCENE_HTML = re.compile(r"-(adv|bad|trial)(\d{2})\.html$")
+CHAPTER_PAGE = re.compile(r"^(?P<work>.+)-\d{2}-reader\.html$")
 QUEUE_NAME = "jlpt-context-queue.json"
 REVIEWS_NAME = "jlpt-context-reviews.json"
 DEMONSTRATIVE_LEMMAS = {
@@ -67,7 +67,9 @@ def build_queue(
         if body is None:
             continue
         for paragraph in body.find_all("p", recursive=False):
-            _collect_paragraph(items, chapter_key, paragraph, jlpt_entries)
+            # The book builders annotate sentence by sentence, so a word is counted within its sentence.
+            for unit in paragraph.select(".tts-sentence[id]") or [paragraph]:
+                _collect_paragraph(items, chapter_key, unit, jlpt_entries)
     queue = []
     for item in items.values():
         item.pop("_seen_paragraphs", None)
@@ -149,16 +151,12 @@ def review_queue(queue: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
 
 
 def reader_html_paths(root: Path) -> list[tuple[str, Path]]:
-    paths: list[tuple[str, Path]] = [
-        ("prologue", root / "library-prologue-reader.html"),
+    """Every built chapter page, keyed as the builders key it (rashomon-01)."""
+    return [
+        (path.name.removesuffix("-reader.html"), path)
+        for path in sorted((root / "output").glob("*-reader.html"))
+        if CHAPTER_PAGE.match(path.name)
     ]
-    manifest = json.loads((root / "scripts" / "reader_sources.json").read_text(encoding="utf-8"))
-    for entry in manifest["readers"]:
-        paths.append((str(entry["chapter_key"]), root / str(entry["output_file"])))
-    for path in sorted(root.glob("game4-*.html")):
-        if GAME4_SCENE_HTML.search(path.name):
-            paths.append((path.stem, path))
-    return [(chapter_key, path) for chapter_key, path in paths if path.is_file()]
 
 
 def load_reader_html(root: Path) -> list[tuple[str, str]]:
@@ -336,11 +334,11 @@ def _require_subsequence(chosen: list[str], candidates: list[str], identity: str
 
 
 def default_queue_path(root: Path) -> Path:
-    return root / "scripts" / "translation-batches" / QUEUE_NAME
+    return root / "output" / QUEUE_NAME
 
 
 def default_reviews_path(root: Path) -> Path:
-    return root / "scripts" / "translation-batches" / REVIEWS_NAME
+    return root / "output" / REVIEWS_NAME
 
 
 def default_context_path(root: Path) -> Path:

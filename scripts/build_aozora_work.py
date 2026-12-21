@@ -28,9 +28,9 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup, Tag
 
-from build_readers import CoverageReport, annotate_fragment, load_glossary_store
-from build_wagahai import heading_wrapper, paragraphs_from, refine_paragraphs, split_sentences, unwrap_aozora_markup
-from character_names import default_character_names
+from build_readers import CoverageReport, annotate_fragment, load_book_glosses, load_glossary_store, load_old_spellings
+from build_wagahai import chapter_key, heading_wrapper, paragraphs_from, refine_paragraphs, split_sentences, unwrap_aozora_markup
+from character_names import character_name_notes, default_character_names
 from game_library import render_game_library, write_game_library
 from game_reader import hidden_surfaces_for_work, write_game_html
 from japanese_analyzer import SudachiAnalyzer
@@ -381,7 +381,7 @@ def render_chapter(
         if isinstance(paragraph, dict) and "heading" in paragraph:
             rendered.append(
                 '<h2 class="section-heading">'
-                f"{annotate_fragment(str(paragraph['heading']), analyzer, store, coverage, str(chapter['id']), names, keep_source_ruby=True)}"
+                f"{annotate_fragment(str(paragraph['heading']), analyzer, store, coverage, chapter_key(chapter), names, keep_source_ruby=True)}"
                 "</h2>"
             )
             continue
@@ -393,12 +393,12 @@ def render_chapter(
             sentence_id = f"L{sentence_n}"
             spans.append(
                 f'<span class="tts-sentence" id="{html.escape(sentence_id, quote=True)}">'
-                f"{annotate_fragment(inner_html, analyzer, store, coverage, str(chapter['id']), names, paragraph_id=sentence_id, keep_source_ruby=True)}"
+                f"{annotate_fragment(inner_html, analyzer, store, coverage, chapter_key(chapter), names, paragraph_id=sentence_id, keep_source_ruby=True)}"
                 "</span>"
             )
         rendered.append(f'<p id="P{paragraph_n}">' + "".join(spans) + "</p>")
     title = str(chapter["title"])
-    annotated_title = annotate_fragment(title, analyzer, store, coverage, str(chapter["id"]), names, keep_source_ruby=True)
+    annotated_title = annotate_fragment(title, analyzer, store, coverage, chapter_key(chapter), names, keep_source_ruby=True)
     next_attrs = ""
     if next_chapter:
         next_attrs = (
@@ -424,7 +424,7 @@ def render_chapter(
         count=1,
         flags=re.DOTALL,
     )
-    for template_brand in ("<strong>物語</strong>", "<strong>学習リーダー</strong>"):
+    for template_brand in ("<strong>学習リーダー</strong>",):
         if template_brand in result:
             result = result.replace(template_brand, f"<strong>{html.escape(work.title)}</strong>", 1)
             break
@@ -484,6 +484,9 @@ def build_work(root: Path, work: AozoraWork | str) -> list[Path]:
     chapters = split_aozora_chapters(work, source)
     analyzer = SudachiAnalyzer()
     store = load_glossary_store(root, work.work_id)
+    store.old_spellings = load_old_spellings(work.work_id)
+    store.book_glosses = load_book_glosses(work.work_id)
+    store.name_notes = character_name_notes(work.work_id)
     coverage = CoverageReport()
     names = default_character_names(work.work_id)
     generated = [write_library(root, work, chapters)]

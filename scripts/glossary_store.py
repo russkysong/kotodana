@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import json
+import re
 import unicodedata
+from dataclasses import replace
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
@@ -12,6 +14,7 @@ from glossary_models import GlossaryEntry, LearningSpan
 RECORDS_KEY = "entries"
 SURFACE_OVERRIDES_KEY = "surface_overrides"
 PHRASE_ENTRIES_KEY = "phrase_entries"
+ENDING_ENTRIES_KEY = "ending_entries"
 COMPOUND_ALLOWLIST_NAME = "jmdict_compound_allowlist.json"
 JLPT_LAYER_NAME = "jlpt_ko.json"
 CONTEXT_LAYER_NAME = "glossary_context_ko.json"
@@ -37,6 +40,46 @@ POS_KO = {
     "補助記号": "기호",
     "記号": "기호",
 }
+
+
+KATAKANA_LETTER = re.compile(r"[\u30a1-\u30fa]")
+HIRAGANA_ONLY = re.compile(r"[\u3041-\u309f]+")
+# Sudachi's normalized forms for function words; nobody spells these in kanji.
+KANJI_FOR_GRAMMAR = {"為る", "居る", "有る", "成る", "出来る"}
+VOWEL_ROWS = {
+    "a": "あかさたなはまやらわがざだばぱぁゃゎ",
+    "i": "いきしちにひみりぎじぢびぴぃ",
+    "u": "うくすつぬふむゆるぐずづぶぷぅゅ",
+    "e": "えけせてねへめれげぜでべぺぇ",
+    "o": "おこそとのほもよろをごぞどぼぽぉょ",
+}
+LONG_VOWEL_SPELLINGS = {"a": "あ", "i": "い", "u": "う", "e": "いえ", "o": "うお"}
+
+
+def is_katakana_spelling(span: LearningSpan) -> bool:
+    """A word that starts in katakana and has no kanji: either a loanword or a native word spelled for effect."""
+    from japanese_analyzer import KANJI_PATTERN
+    surface = normalized_word(span.surface)
+    return (
+        bool(surface)
+        and bool(KATAKANA_LETTER.match(surface))
+        and not KANJI_PATTERN.search(surface)
+        and "固有名詞" not in span.pos
+    )
+
+
+def long_vowel_readings(kana: str) -> list[str]:
+    """Hiragana spellings of a katakana word: キンチョー → きんちょう, きんちょお."""
+    from japanese_analyzer import katakana_to_hiragana
+    readings = [""]
+    for char in katakana_to_hiragana(kana):
+        if char != "ー":
+            readings = [reading + char for reading in readings]
+            continue
+        vowel = next((name for name, row in VOWEL_ROWS.items() if readings[0][-1:] in row), "")
+        spellings = LONG_VOWEL_SPELLINGS.get(vowel, "ー")
+        readings = [reading + spelling for reading in readings for spelling in spellings][:8]
+    return readings
 
 
 def pos_label_ko(pos_ko: str) -> str:
@@ -88,9 +131,11 @@ class GlossaryStore:
     # name_notes: surface → (Korean note, kind) for the name list,
     # curated_names: drop the analyzer's own proper-noun guesses,
     # old_spellings: {"exact": {...}, "prefix": {...}} Korean notes.
+    # book_glosses: {"words", "sentences", "lemmas", "phrases"} checked against that book's text.
     name_notes: dict[str, tuple[str, str]] = {}
     curated_names: bool = False
     old_spellings: dict = {}
+    book_glosses: dict = {}
 
     def __init__(
         self,
@@ -109,6 +154,9 @@ class GlossaryStore:
             worldview or {}
         )
         self._verified_by_key = {**worldview_entries, **self._verified_by_key}
+        # 君 as くん, 本 as a counter, 等 as ら: an ending shares its dictionary form with
+        # a full word (きみ, 책, 등급), so it is found by what is written and how it is read.
+        self._endings = _load_records(verified.get(ENDING_ENTRIES_KEY, {}), expected_status="verified")
         self._verified_by_surface = {
             **worldview_surfaces,
             **self._verified_by_surface,
@@ -128,6 +176,14 @@ class GlossaryStore:
         self._unique_readings = {
             reading: next(iter(entries.values()))
             for reading, entries in grouped_readings.items() if len(entries) == 1
+        }
+        from japanese_analyzer import KANJI_PATTERN
+        kanji_readings = {
+            reading: [entry for lemma, entry in entries.items() if KANJI_PATTERN.search(lemma)]
+            for reading, entries in grouped_readings.items()
+        }
+        self._kanji_by_reading = {
+            reading: entries[0] for reading, entries in kanji_readings.items() if len(entries) == 1
         }
         self._jlpt_by_unique_lemma = _unique_lemma_index(jlpt_entries)
         context_entries, context_overrides = _load_context(context or {})
@@ -193,7 +249,45 @@ class GlossaryStore:
     def resolve(
         self, span: LearningSpan, occurrence_key: str | None = None
     ) -> GlossaryEntry:
+        entry = self._resolve(span, occurrence_key)
+        if not is_katakana_spelling(span):
+            return entry
+        from japanese_analyzer import KANJI_PATTERN
+        if KANJI_PATTERN.search(entry.lemma) or HIRAGANA_ONLY.fullmatch(entry.lemma):
+            return replace(entry, kana_spelling_of=entry.lemma)
+        normalized = normalized_word(span.normalized or "")
+        if entry.status != "lookup":
+            if KANJI_PATTERN.search(normalized) and normalized not in KANJI_FOR_GRAMMAR:
+                return replace(entry, kana_spelling_of=normalized)
+            return entry
+        lemma = normalized_word(span.lemma)
+        suru = bool(span.pos) and span.pos[0] == "動詞" and lemma.endswith("する")
+        stem = lemma[:-2] if suru else lemma
+        expected_pos = "명사" if suru else POS_KO.get(span.pos[0], "") if span.pos else ""
+        for reading in long_vowel_readings(stem):
+            found = self._kanji_by_reading.get(reading)
+            if found and expected_pos and expected_pos in found.pos_ko:
+                return replace(found, kana_spelling_of=found.lemma)
+        return entry
+
+    def _potential_base(self, span: LearningSpan, canonical_reading: str) -> GlossaryEntry | None:
+        if not span.pos or span.pos[0] != "動詞":
+            return None
+        for lemma, reading in _potential_bases(normalized_word(span.lemma), canonical_reading):
+            identity = known_word_key(lemma, reading)
+            for layer in (self._verified_by_key, self._jlpt_by_key, self._automatic_by_key, self._open_by_key):
+                if entry := layer.get(identity):
+                    return entry
+        return None
+
+    def _resolve(
+        self, span: LearningSpan, occurrence_key: str | None = None
+    ) -> GlossaryEntry:
         if entry := self._verified_by_surface.get(span.surface):
+            return entry
+        if span.pos[:1] == ("接尾辞",) and (
+            entry := self._endings.get(known_word_key(span.surface, span.reading))
+        ):
             return entry
 
         canonical_reading = span.lemma_reading or span.reading
@@ -230,6 +324,9 @@ class GlossaryStore:
             if entry := self._open_by_key.get(identity):
                 return entry
 
+        if base := self._potential_base(span, canonical_reading):
+            return base
+
         pos = span.pos[0] if span.pos else ""
         return GlossaryEntry(
             lemma=span.lemma,
@@ -240,6 +337,19 @@ class GlossaryStore:
             source="dictionary-lookup",
             source_id=None,
         )
+
+
+POTENTIAL_TO_BASE = dict(zip("えけげせてねべめれ", "うくぐすつぬぶむる"))
+
+
+def _potential_bases(lemma: str, reading: str) -> list[tuple[str, str]]:
+    """殺せる → 殺す: a godan verb's potential form ends in e-row + る."""
+    if not (lemma.endswith("る") and reading.endswith("る") and len(lemma) > 2):
+        return []
+    tail = lemma[-2]
+    if tail not in POTENTIAL_TO_BASE or reading[-2] != tail:
+        return []
+    return [(lemma[:-2] + POTENTIAL_TO_BASE[tail], reading[:-2] + POTENTIAL_TO_BASE[tail])]
 
 
 def _open_entries(verified_path: Path) -> Mapping[str, Any]:
