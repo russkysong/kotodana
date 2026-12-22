@@ -2,3 +2,9 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
+
+/audio/*
+  Cache-Control: public, max-age=604800
+
+/covers/*
+  Cache-Control: public, max-age=604800

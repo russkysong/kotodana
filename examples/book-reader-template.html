@@ -77,6 +77,20 @@
     .tts-controls { display: inline-flex; align-items: center; gap: .22rem; }
     .tts-controls[hidden] { display: none; }
     .tts-controls button { min-width: 2.4rem; padding-inline: .55rem; }
+    /* Drawn, not typed: phones show the pause character as a colour emoji. */
+    .tts-controls button::before {
+      content: "";
+      width: .8rem;
+      height: .8rem;
+      background: currentColor;
+      forced-color-adjust: none;
+    }
+    #tts-play::before { clip-path: polygon(16% 2%, 96% 50%, 16% 98%); }
+    #tts-play.is-playing::before {
+      clip-path: none;
+      background: linear-gradient(to right, transparent 8%, currentColor 0 36%, transparent 0 64%, currentColor 0 92%, transparent 0);
+    }
+    #tts-stop::before { clip-path: inset(8% round 1px); }
     .reader-settings { position: relative; }
     .settings-panel {
       position: absolute;
@@ -230,6 +244,8 @@
     .novel ruby {
       ruby-position: over;
     }
+    /* A positioned word is a layer of its own; with thousands of them, iPhone Safari froze for most of a second on every tap. */
+    .novel :is(.study-word, .reference-word, .character-name, ruby) { position: static; }
     .novel .study-word rt,
     .novel .reference-word rt,
     .novel .character-name rt {
@@ -358,7 +374,8 @@
       background: var(--surface);
       box-shadow: 0 1.25rem 3rem var(--shadow);
     }
-    .glossary-card[hidden] { display: none; }
+    /* Not display: none: showing the card would then lay the whole chapter out again. */
+    .glossary-card[hidden] { display: block; visibility: hidden; }
     .glossary-head { display: flex; justify-content: space-between; gap: .75rem; }
     .glossary-word { margin: 0; font-family: "Yu Mincho", "Hiragino Mincho ProN", serif; font-size: 1.6rem; line-height: 1.35; }
     .glossary-reading { margin: .1rem 0 0; color: var(--accent); }
@@ -593,8 +610,8 @@
     <div class="header-actions">
       <!-- reader-toolbar -->
       <div class="tts-controls" aria-label="読み上げ">
-        <button id="tts-play" type="button" aria-label="読み上げ開始">▶</button>
-        <button id="tts-stop" type="button" aria-label="読み上げ停止">■</button>
+        <button id="tts-play" type="button" aria-label="読み上げ開始"></button>
+        <button id="tts-stop" type="button" aria-label="読み上げ停止"></button>
       </div>
       <div class="reader-settings">
         <button id="open-settings" type="button" aria-expanded="false" aria-controls="reader-settings-panel">設定</button>
@@ -1251,7 +1268,6 @@
       let ttsEngine = null;
       let ttsAudio = null;
       let ttsPrefetch = new Map();
-      let ttsWordTick = 0;
       let ttsSpeakerIds = {
         male: TTS_SPEAKER_MALE,
         female: TTS_SPEAKER_FEMALE,
@@ -1516,6 +1532,7 @@
       };
       const clipForBlock = async (block, text) => {
         if (ttsEngine === 'static') {
+          // The host ignores Range requests, which Apple requires for streamed media, so fetch the whole clip.
           const response = await fetch(`${TTS_STATIC_AUDIO}${block.id}.m4a`);
           if (!response.ok) throw new Error('recorded clip missing');
           return response.blob();
@@ -1547,26 +1564,12 @@
         }
       };
       const stopTtsAudio = () => {
-        if (ttsWordTick) {
-          cancelAnimationFrame(ttsWordTick);
-          ttsWordTick = 0;
-        }
         if (!ttsAudio) return;
-        ttsAudio.pause();
-        ttsAudio.removeAttribute('src');
-        ttsAudio.load();
-        ttsAudio = null;
-      };
-      const watchAudioStop = (audio, generation, onStop) => {
-        const tick = () => {
-          if (generation !== ttsGeneration || !ttsPlaying) {
-            onStop();
-            return;
-          }
-          if (audio.ended) return;
-          ttsWordTick = requestAnimationFrame(tick);
-        };
-        ttsWordTick = requestAnimationFrame(tick);
+        const audio = ttsAudio;
+        ttsClipDone();
+        audio.pause();
+        audio.removeAttribute('src');
+        audio.load();
       };
       const playClip = (block, blob, generation) => new Promise((resolve, reject) => {
         if (generation !== ttsGeneration) {
@@ -1574,7 +1577,8 @@
           return;
         }
         const url = URL.createObjectURL(blob);
-        const audio = new Audio(url);
+        const audio = ttsPlayer || new Audio();
+        audio.src = url;
         if (ttsEngine === 'static') {
           audio.preservesPitch = true;
           audio.playbackRate = ttsRate;
@@ -1585,11 +1589,13 @@
           if (settled) return;
           settled = true;
           URL.revokeObjectURL(url);
-          if (ttsAudio === audio) ttsAudio = null;
+          audio.onended = null;
+          audio.onerror = null;
+          ttsAudio = null;
           if (error) reject(error);
           else resolve();
         };
-        watchAudioStop(audio, generation, finish);
+        ttsClipDone = finish;
         audio.onended = () => finish();
         audio.onerror = () => finish(new Error('audio playback failed'));
         audio.play().catch(finish);
@@ -1637,7 +1643,7 @@
       };
       const updateTtsButtons = () => {
         if (!ttsPlayButton) return;
-        ttsPlayButton.textContent = ttsPlaying ? '⏸' : '▶';
+        ttsPlayButton.classList.toggle('is-playing', ttsPlaying);
         ttsPlayButton.setAttribute('aria-label', ttsPlaying ? '読み上げ一時停止' : '読み上げ開始');
       };
       const stopTtsKeepAlive = () => {
@@ -1681,6 +1687,21 @@
         };
         speechSynthesis.speak(utterance);
       };
+      let ttsClipDone = null;
+      // One element for every clip: Safari lets it keep playing once a tap has started it.
+      let ttsPlayer = null;
+      const SILENT_WAV = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+      const unlockTtsPlayer = () => {
+        if (ttsPlayer) return;
+        ttsPlayer = new Audio(SILENT_WAV);
+        ttsPlayer.play().catch(() => {});
+      };
+      const showTtsError = (error) => {
+        console.error('Read-aloud failed', error);
+        if (!ttsEngineLabel) return;
+        ttsEngineLabel.textContent = 'Audio error';
+        ttsEngineLabel.title = String((error && error.message) || error);
+      };
       const speakNeuralBlock = async (block, text, generation) => {
         prefetchTtsClips(ttsIndex + 1, generation);
         let blob = ttsPrefetch.has(ttsIndex) ? await ttsPrefetch.get(ttsIndex) : null;
@@ -1710,6 +1731,11 @@
             return;
           } catch (error) {
             if (generation !== ttsGeneration) return;
+            if (ttsEngine === 'static') {
+              showTtsError(error);
+              stopTts({ pause: true });
+              return;
+            }
             setTtsEngineStatus(null);
             finishTts();
             return;
@@ -1729,11 +1755,12 @@
       };
       const playTts = async (fromIndex = ttsIndex) => {
         if (!TTS_ENABLED) return;
+        unlockTtsPlayer();
         cancelTts();
         ttsIndex = fromIndex;
         ttsPlaying = true;
         updateTtsButtons();
-        if (!ttsEngine && TTS_STATIC_AUDIO) setTtsEngineStatus('static');
+        if (TTS_STATIC_AUDIO) setTtsEngineStatus('static');
         if (!ttsEngine) {
           const engine = await probeTtsEngine();
           await resolveTtsSpeakers(engine);
@@ -1760,7 +1787,8 @@
         });
         if (ttsSupported) {
           pickJapaneseVoice();
-          speechSynthesis.addEventListener('voiceschanged', pickJapaneseVoice);
+          // Not addEventListener: some Safari versions lack it here, and a throw stops every handler below.
+          speechSynthesis.onvoiceschanged = pickJapaneseVoice;
         }
       }
       window.addEventListener('pagehide', () => stopTts());
