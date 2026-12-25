@@ -1,4 +1,4 @@
 beautifulsoup4==4.14.3
 SudachiPy==0.6.10
 sudachidict_core==20260116
-lxml==6.0.1
+lxml==6.1.0
