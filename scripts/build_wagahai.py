@@ -9,8 +9,8 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 
 from build_readers import CoverageReport, annotate_fragment, load_book_glosses, load_glossary_store, load_old_spellings
 from character_names import character_name_notes, default_character_names
-from game_library import render_game_library, write_game_library
-from game_reader import hidden_surfaces_for_work, write_game_html
+from library_page import render_game_library, write_game_library
+from reader_page import hidden_surfaces_for_work, write_game_html
 from japanese_analyzer import SudachiAnalyzer
 from reader_work import apply_work_reader_settings
 
@@ -237,7 +237,7 @@ def render_chapter(
         + "\n".join(rendered)
         + "\n  </div>\n</article>"
     )
-    template = (root / "examples" / "book-reader-template.html").read_text(encoding="utf-8")
+    template = (root / "examples" / "reader-template.html").read_text(encoding="utf-8")
     result, title_count = re.subn(
         r"<title>.*?</title>",
         f"<title>{html.escape(WORK_TITLE)}　{html.escape(title)} · 学習リーダー</title>",

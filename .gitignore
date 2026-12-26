@@ -24,6 +24,7 @@ __pycache__/
 /site/audio/
 
 # Local agent notes stay local.
+AGENTS.md
 CLAUDE.md
 .claude/
 
@@ -34,4 +35,3 @@ tools/daijirin_check
 # Local agent and design-tool files (kept out of the public repo)
 .cursor/
 .impeccable/
-/program.md

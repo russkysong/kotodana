@@ -79,7 +79,6 @@ def apply_work_reader_settings(
     return html
 
 
-TTS_STYLE = re.compile(r"    /\* tts \*/.*?    /\* /tts \*/", re.S)
 TTS_CONTROLS = re.compile(
     r"      <div class=\"tts-controls\" aria-label=\"読み上げ\">.*?</div>\n",
     re.S,
@@ -91,32 +90,9 @@ TTS_SETTINGS = re.compile(
     r"          </div>\n",
     re.S,
 )
-TOOLBAR = re.compile(r"      <!-- reader-toolbar -->.*?<!-- /reader-toolbar -->\n", re.S)
-OLD_HEADER_CONTROLS = re.compile(
-    r"      <div class=\"font-controls\".*?</div>\n"
-    r"(?:      <div class=\"tts-controls\".*?</div>\n)?",
-    re.S,
-)
-FONT_CONTROLS = re.compile(r"(      <div class=\"font-controls\".*?</div>\n)", re.S)
 
 
 def strip_tts_chrome(html: str) -> str:
     html = TTS_CONTROLS.sub("", html, count=1)
     html = TTS_SETTINGS.sub("", html, count=1)
     return html
-
-
-def inject_tts_shell(page: str, template: str) -> str:
-    tts_style = TTS_STYLE.search(template).group()
-    if "/* tts */" in page:
-        page = TTS_STYLE.sub(lambda _: tts_style, page, count=1)
-    else:
-        page = page.replace("    .font-controls {", tts_style + "\n    .font-controls {", 1)
-    toolbar = TOOLBAR.search(template).group()
-    if "<!-- reader-toolbar -->" in page:
-        page = TOOLBAR.sub(lambda _: toolbar, page, count=1)
-    elif OLD_HEADER_CONTROLS.search(page):
-        page = OLD_HEADER_CONTROLS.sub(lambda _: toolbar, page, count=1)
-    else:
-        page = FONT_CONTROLS.sub(lambda match: match.group(1) + toolbar, page, count=1)
-    return page

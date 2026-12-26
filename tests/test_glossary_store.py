@@ -365,68 +365,6 @@ class GlossaryStoreTests(unittest.TestCase):
         entry = store.resolve(span("いつ", "いつ", "いつ", "いつ", "いつ"))
         self.assertEqual(entry.status, "lookup")
 
-    def test_occurrence_key_joins_stable_fields(self):
-        from glossary_store import occurrence_key
-
-        self.assertEqual(
-            occurrence_key("prologue", "L1", "これ", "これ", 0),
-            "prologue\u241fL1\u241fこれ\u241fこれ\u241f0",
-        )
-
-    def test_context_occurrence_beats_context_lemma_and_jlpt(self):
-        from glossary_store import GlossaryStore, known_word_key
-
-        identity = known_word_key("これ", "これ")
-        store = GlossaryStore(
-            {"entries": {}},
-            {},
-            jlpt={
-                "entries": {
-                    identity: {
-                        "lemma": "これ",
-                        "reading": "これ",
-                        "pos_ko": "대명사",
-                        "meanings_ko": ["이것", "이 사람", "지금"],
-                        "status": "jlpt",
-                        "source": "jmdict",
-                        "jlpt_level": "N5",
-                    }
-                }
-            },
-            context={
-                "entries": {
-                    identity: {
-                        "lemma": "これ",
-                        "reading": "これ",
-                        "pos_ko": "대명사",
-                        "meanings_ko": ["이것"],
-                        "status": "jlpt",
-                        "source": "kotodana-context",
-                        "jlpt_level": "N5",
-                    }
-                },
-                "occurrence_overrides": {
-                    "prologue\u241fL1\u241fこれ\u241fこれ\u241f0": {
-                        "lemma": "これ",
-                        "reading": "これ",
-                        "pos_ko": "대명사",
-                        "meanings_ko": ["이 사람"],
-                        "status": "jlpt",
-                        "source": "kotodana-context",
-                        "jlpt_level": "N5",
-                    }
-                },
-            },
-        )
-        default = store.resolve(span("これ", "これ", "これ", "これ"))
-        self.assertEqual(default.meanings_ko, ("이것",))
-        self.assertEqual(default.source, "kotodana-context")
-        person = store.resolve(
-            span("これ", "これ", "これ", "これ"),
-            occurrence_key="prologue\u241fL1\u241fこれ\u241fこれ\u241f0",
-        )
-        self.assertEqual(person.meanings_ko, ("이 사람",))
-
     def test_worldview_beats_jlpt_and_loses_to_verified(self):
         from glossary_store import GlossaryStore, known_word_key
 
@@ -489,41 +427,6 @@ class GlossaryStoreTests(unittest.TestCase):
             store.resolve(span("見つけて", "見つける", "みつけて", "みつける")).status,
             "verified",
         )
-
-    def test_verified_still_beats_context(self):
-        from glossary_store import GlossaryStore, known_word_key
-
-        identity = known_word_key("見つける", "みつける")
-        store = GlossaryStore(
-            {
-                "entries": {
-                    identity: {
-                        "lemma": "見つける",
-                        "reading": "みつける",
-                        "pos_ko": "동사",
-                        "meanings_ko": ["찾다"],
-                        "status": "verified",
-                        "source": "manual",
-                    }
-                }
-            },
-            {},
-            context={
-                "entries": {
-                    identity: {
-                        "lemma": "見つける",
-                        "reading": "みつける",
-                        "pos_ko": "동사",
-                        "meanings_ko": ["발견하다"],
-                        "status": "jlpt",
-                        "source": "kotodana-context",
-                    }
-                }
-            },
-        )
-        entry = store.resolve(span("見つけて", "見つける", "みつけて", "みつける"))
-        self.assertEqual(entry.status, "verified")
-        self.assertEqual(entry.meanings_ko, ("찾다",))
 
     def test_lookup_with_empty_pos_is_meaning_free(self):
         from glossary_store import GlossaryStore
@@ -698,38 +601,6 @@ class GlossaryCoverageTests(unittest.TestCase):
         )
 
         self.assertNotIn("문득", automatic["ふっ␟ふっ"]["meanings_ko"])
-
-    @unittest.skipUnless(
-        (ROOT / "scripts" / "reader_sources.json").is_file()
-        and (ROOT / "output" / "glossary-coverage.json").is_file(),
-        "local coverage report",
-    )
-    def test_verified_plus_auto_cover_honest_percentage_of_eligible_occurrences(self):
-        manifest = json.loads((ROOT / "scripts" / "reader_sources.json").read_text(encoding="utf-8"))
-        report = json.loads(
-            (ROOT / "output" / "glossary-coverage.json").read_text(encoding="utf-8")
-        )
-
-        self.assertEqual(len(report["chapters"]), 1 + len(manifest["readers"]))
-        self.assertGreater(report["eligible_occurrences"], 0)
-        self.assertGreaterEqual(
-            report["korean_coverage_percentage"],
-            88.51,
-        )
-
-    @unittest.skipUnless(
-        (ROOT / "output" / "glossary-coverage.json").is_file(),
-        "local coverage report",
-    )
-    def test_empty_automatic_glossary_keeps_coverage_below_ninety_percent(self):
-        report = json.loads(
-            (ROOT / "output" / "glossary-coverage.json").read_text(encoding="utf-8")
-        )
-
-        self.assertLess(
-            report["verified_occurrences"] / report["eligible_occurrences"],
-            0.90,
-        )
 
 
 class PrologueMigrationTests(unittest.TestCase):

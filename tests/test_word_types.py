@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TEMPLATES = (ROOT / "examples" / "book-reader-template.html", ROOT / "examples" / "reader-template.html")
+TEMPLATE = ROOT / "examples" / "reader-template.html"
 # Shown as nothing: "other", bare affixes and auxiliaries have no agreed label.
 BLANK = {"기타", "접사", "조동사", "助動詞", "記号", "補助記号", "세계관", "보조", "접속", "연체", "관용"}
 
@@ -16,17 +16,16 @@ def known_types(template: str) -> set[str]:
 
 
 class WordTypeTests(unittest.TestCase):
-    def test_templates_share_one_table_and_keep_the_saved_value_korean(self):
-        pages = [path.read_text(encoding="utf-8") for path in TEMPLATES]
-        self.assertEqual(known_types(pages[0]), known_types(pages[1]))
-        for page in pages:
-            self.assertIn("pos: word.dataset.pos,", page)
+    def test_the_saved_value_stays_korean(self):
+        page = TEMPLATE.read_text(encoding="utf-8")
+        self.assertTrue(known_types(page))
+        self.assertIn("pos: word.dataset.pos,", page)
 
     def test_every_type_in_the_built_pages_is_labelled_or_left_blank_on_purpose(self):
         pages = sorted((ROOT / "site").glob("*.html"))
         if not pages:
             self.skipTest("no built pages")
-        known = known_types(TEMPLATES[0].read_text(encoding="utf-8"))
+        known = known_types(TEMPLATE.read_text(encoding="utf-8"))
         unknown = set()
         for page in pages:
             for tag in set(re.findall(r'<[^>]*\bdata-pos="[^>]*>', page.read_text(encoding="utf-8"))):

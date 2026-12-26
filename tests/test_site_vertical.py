@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
-TEMPLATES = (ROOT / "examples" / "book-reader-template.html", ROOT / "examples" / "reader-template.html")
+TEMPLATES = (ROOT / "examples" / "reader-template.html",)
 sys.path.insert(0, str(ROOT / "scripts"))
 
 NOVEL_RULE = re.compile(r"(?<![\w.#-])\.novel\s*\{([^}]*)\}")

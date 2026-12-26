@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import html
-import json
 from pathlib import Path
 
 
@@ -18,14 +17,6 @@ THEME_SCRIPT = """<script>
       window.addEventListener('pageshow', (event) => { if (event.persisted) applyTheme(); });
     })();
   </script>"""
-
-
-def load_parts(path: Path) -> list[dict]:
-    return json.loads(Path(path).read_text(encoding="utf-8"))
-
-
-def load_loaded_part_id(path: Path) -> str:
-    return json.loads(Path(path).read_text(encoding="utf-8"))["loaded_part_id"]
 
 
 def _part_link(label: str, href: str, current: bool) -> str:

@@ -27,3 +27,16 @@ The N1 to N5 levels come from:
 - Jonathan Waller's JLPT Resources (CC BY), http://www.tanos.co.uk/jlpt/
   matched to JMdict entries by https://github.com/stephenmk/yomitan-jlpt-vocab
   (CC BY-SA 4.0)
+
+site/ holds eight books whose text comes from:
+- Aozora Bunko, https://www.aozora.gr.jp/
+  Each chapter links to its Aozora Bunko file, which names the volunteers
+  who typed and proofread it.
+
+Furigana and word boundaries come from:
+- SudachiPy and SudachiDict, Works Applications Co., Ltd. (Apache License 2.0),
+  https://github.com/WorksApplications/SudachiPy
+  https://github.com/WorksApplications/SudachiDict
+
+The read-aloud recordings were made with:
+- VOICEVOX, voice "VOICEVOX:青山龍星", https://voicevox.hiroshiba.jp/

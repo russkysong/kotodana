@@ -93,6 +93,8 @@ def apply_reading_overrides(
                 continue
             if any(start < p_end and p_start < end for p_start, p_end in protected):
                 continue
+            if rule.get("whole_word") and not any((span.start, span.end) == (start, end) for span in result):
+                continue
             new_span = _overridden_span(text, start, end, rule, result, tokens)
             result = [span for span in result if not (span.start < end and start < span.end)]
             result.append(new_span)

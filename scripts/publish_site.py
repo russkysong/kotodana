@@ -27,7 +27,6 @@ PUBLIC_WORKS = ("wagahai", "rashomon", "yabunonaka", "rondonto", "inei-raisan", 
 VOICE_ON = "const TTS_ENABLED = true;"
 VOICE_OFF = "const TTS_ENABLED = false;"
 STATIC_AUDIO_OFF = "const TTS_STATIC_AUDIO = null;"
-VOICE_CREDIT = "VOICEVOX:青山龍星"
 
 
 def recorded_audio_folder(source: Path, dest: Path) -> str | None:
@@ -188,11 +187,13 @@ def publish_page(source: Path, dest: Path, markers: tuple[str, ...]) -> Path:
 def publish(root: Path, dest: Path) -> list[Path]:
     markers = private_markers()
     dest.mkdir(parents=True, exist_ok=True)
+    # Look up every book first: a missing one must stop us while the old pages are still there.
+    built = {work_id: public_pages(root / "output", work_id) for work_id in PUBLIC_WORKS}
     written = []
-    for work_id in PUBLIC_WORKS:
+    for work_id, pages in built.items():
         for stale in dest.glob(f"{work_id}-*reader.html"):
             stale.unlink()
-        written += [publish_page(path, dest, markers) for path in public_pages(root / "output", work_id)]
+        written += [publish_page(path, dest, markers) for path in pages]
     (dest / "data").mkdir(exist_ok=True)
     shutil.copy2(root / "data" / "JMDICT-LICENSE.txt", dest / "data" / "JMDICT-LICENSE.txt")
     return written

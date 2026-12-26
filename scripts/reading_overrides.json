@@ -1,5 +1,5 @@
 {
-  "about": "Furigana fixes by context. match = text to find (must start and end on a word boundary); after / before = allowed neighbours; not_after / not_before = blocked neighbours; lemma / pos replace the word when match spans several words.",
+  "about": "Furigana fixes by context. match = text to find (must start and end on a word boundary); after / before = allowed neighbours; not_after / not_before = blocked neighbours; lemma / pos replace the word when match spans several words; whole_word = leave longer words (西洋人) as they are.",
   "rules": [
     {
       "match": "表",
@@ -91,6 +91,73 @@
         "ヶ月",
         "カ月"
       ]
+    },
+    {
+      "match": "人",
+      "reading": "じん",
+      "before": [
+        "西洋",
+        "支那",
+        "欧洲",
+        "エジプト",
+        "県",
+        "ひま"
+      ],
+      "whole_word": true
+    },
+    {
+      "match": "御",
+      "reading": "お",
+      "after": [
+        "三",
+        "師匠",
+        "化粧",
+        "仏壇",
+        "医者",
+        "正月",
+        "約束",
+        "経",
+        "線香",
+        "説",
+        "雑煮",
+        "茶",
+        "金",
+        "奉行",
+        "願",
+        "大事",
+        "気"
+      ],
+      "not_after": [
+        "三人",
+        "三家",
+        "経験",
+        "説明",
+        "気分"
+      ],
+      "whole_word": true
+    },
+    {
+      "match": "何",
+      "reading": "なに",
+      "after": [
+        "一つ",
+        "喰わ",
+        "致せ",
+        "に致せ",
+        "冷かす",
+        "ひどい",
+        "すこぶる"
+      ],
+      "whole_word": true
+    },
+    {
+      "match": "等",
+      "reading": "ら",
+      "before": [
+        "僕",
+        "君"
+      ],
+      "whole_word": true
     }
   ]
 }

@@ -16,7 +16,7 @@ FILES = ["book-01-reader.html", "book-02-reader.html", "book-03-reader.html"]
 
 
 def pages() -> dict[str, str]:
-    from game_library import render_game_library
+    from library_page import render_game_library
 
     shell = render_game_library(
         title="本", last_reader_key="last", loaded_part_id="1",

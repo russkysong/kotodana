@@ -6,10 +6,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
-TEMPLATES = (ROOT / "examples" / "book-reader-template.html", ROOT / "examples" / "reader-template.html")
+TEMPLATES = (ROOT / "examples" / "reader-template.html",)
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from game_library import THEME_SCRIPT, render_game_library  # noqa: E402
+from library_page import THEME_SCRIPT, render_game_library  # noqa: E402
 
 DAYLIGHT = {
     "paper": "#e9e4d8", "surface": "#f2eee5", "ink": "#26231f",

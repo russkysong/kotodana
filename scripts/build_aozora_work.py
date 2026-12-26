@@ -31,8 +31,8 @@ from bs4 import BeautifulSoup, Tag
 from build_readers import CoverageReport, annotate_fragment, load_book_glosses, load_glossary_store, load_old_spellings
 from build_wagahai import chapter_key, heading_wrapper, paragraphs_from, refine_paragraphs, split_sentences, unwrap_aozora_markup
 from character_names import character_name_notes, default_character_names
-from game_library import render_game_library, write_game_library
-from game_reader import hidden_surfaces_for_work, write_game_html
+from library_page import render_game_library, write_game_library
+from reader_page import hidden_surfaces_for_work, write_game_html
 from japanese_analyzer import SudachiAnalyzer
 from reader_work import apply_work_reader_settings
 
@@ -415,7 +415,7 @@ def render_chapter(
     )
     if has_headings:
         article = _SECTION_HEADING_STYLE + article
-    template = (root / "examples" / "book-reader-template.html").read_text(encoding="utf-8")
+    template = (root / "examples" / "reader-template.html").read_text(encoding="utf-8")
     document_title = work.title if title == work.title else f"{work.title}　{title}"
     result, title_count = re.subn(
         r"<title>.*?</title>",

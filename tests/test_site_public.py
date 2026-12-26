@@ -46,6 +46,22 @@ class PrivateNamesTests(unittest.TestCase):
                     publish(root, root / "site")
             self.assertTrue(old.is_file())
 
+    def test_a_book_that_is_not_built_stops_publishing_before_pages_are_removed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "site").mkdir()
+            (root / "output").mkdir()
+            published = [root / "site" / f"{work}-reader.html" for work in ("first", "second")]
+            for page in published:
+                page.write_text("published", encoding="utf-8")
+            (root / "output" / "first-reader.html").write_text(
+                "<html><head><title>a</title></head><body></body></html>", encoding="utf-8")
+            with mock.patch("publish_site.PUBLIC_WORKS", ("first", "second")), \
+                    mock.patch("publish_site.private_markers", return_value=PRIVATE_LINKS):
+                with self.assertRaisesRegex(FileNotFoundError, "second-reader.html"):
+                    publish(root, root / "site")
+            self.assertEqual([page.read_text(encoding="utf-8") for page in published], ["published"] * 2)
+
 
 class PublicSiteTests(unittest.TestCase):
     def setUp(self):

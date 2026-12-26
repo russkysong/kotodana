@@ -469,7 +469,7 @@
           "meanings_ko": [
             "분 (시간)"
           ],
-          "surface_reading": "ふん"
+          "surface_reading": "ぷん"
         },
         "後": {
           "lemma": "後",
@@ -5168,6 +5168,15 @@
             "세월"
           ],
           "surface_reading": "とし"
+        },
+        "後": {
+          "lemma": "後",
+          "reading": "ご",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "후",
+            "뒤"
+          ]
         }
       },
       "cha-no-hon-02:L134": {
@@ -5321,6 +5330,15 @@
             "참됨과 선함"
           ],
           "surface_reading": "しんぜん"
+        },
+        "入っ": {
+          "lemma": "入る",
+          "reading": "いる",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "(…경지에) 들다"
+          ],
+          "surface_reading": "いっ"
         }
       },
       "cha-no-hon-03:L74": {
@@ -5451,6 +5469,14 @@
             "육바라밀 (여섯 가지 수행)"
           ],
           "surface_reading": "ろっぱらみつ"
+        },
+        "入る": {
+          "lemma": "入る",
+          "reading": "いる",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "(…경지에) 들다"
+          ]
         }
       },
       "cha-no-hon-03:L126": {
@@ -5503,6 +5529,14 @@
             "나오다"
           ],
           "surface_reading": "いで"
+        },
+        "魚": {
+          "lemma": "魚",
+          "reading": "うお",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "물고기"
+          ]
         }
       },
       "cha-no-hon-03:L147": {
@@ -5514,6 +5548,14 @@
             "그대 (2인칭 존칭)"
           ],
           "surface_reading": "し"
+        },
+        "魚": {
+          "lemma": "魚",
+          "reading": "うお",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "물고기"
+          ]
         }
       },
       "cha-no-hon-03:L148": {
@@ -5536,6 +5578,14 @@
         },
         "ぞわ": {
           "plain": true
+        },
+        "魚": {
+          "lemma": "魚",
+          "reading": "うお",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "물고기"
+          ]
         }
       },
       "cha-no-hon-03:L157": {
@@ -5722,6 +5772,15 @@
           "pos_ko": "동사",
           "meanings_ko": [
             "뿌리다"
+          ]
+        },
+        "者": {
+          "lemma": "者",
+          "reading": "もの",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "사람",
+            "자"
           ]
         }
       },
@@ -6549,6 +6608,14 @@
             "뜨다"
           ],
           "surface_reading": "うく"
+        },
+        "沫": {
+          "lemma": "沫",
+          "reading": "あわ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "거품"
+          ]
         }
       },
       "cha-no-hon-08:L43": {
@@ -6789,6 +6856,14 @@
       "cha-no-hon-08:L80": {
         "きの": {
           "plain": true
+        },
+        "七事": {
+          "lemma": "七事",
+          "reading": "しちじ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "칠사 (다도의 일곱 가지 수련법)"
+          ]
         }
       },
       "cha-no-hon-08:L86": {
@@ -6871,6 +6946,78 @@
             "노 (일본 전통 가면극)"
           ],
           "surface_reading": "のう"
+        }
+      },
+      "cha-no-hon-03:L124": {
+        "第一祖": {
+          "lemma": "第一祖",
+          "reading": "だいいっそ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "초대 조사"
+          ]
+        }
+      },
+      "cha-no-hon-03:L132": {
+        "入る": {
+          "lemma": "入る",
+          "reading": "いる",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "(…경지에) 들다"
+          ]
+        }
+      },
+      "cha-no-hon-04:L11": {
+        "後": {
+          "lemma": "後",
+          "reading": "のち",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "뒤",
+            "나중"
+          ]
+        }
+      },
+      "cha-no-hon-03:L75": {
+        "後": {
+          "lemma": "後",
+          "reading": "のち",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "뒤",
+            "나중"
+          ]
+        }
+      },
+      "cha-no-hon-07:L28": {
+        "大": {
+          "lemma": "大",
+          "reading": "だい",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "큼"
+          ]
+        }
+      },
+      "cha-no-hon-08:L29": {
+        "魚": {
+          "lemma": "魚",
+          "reading": "うお",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "물고기"
+          ]
+        }
+      },
+      "cha-no-hon-04:L35": {
+        "競い": {
+          "lemma": "競い",
+          "reading": "きそい",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "겨룸"
+          ]
         }
       }
     },
@@ -10239,21 +10386,20 @@
             "…와 같이"
           ]
         },
-        "分": {
-          "lemma": "分",
-          "reading": "ぶ",
-          "pos_ko": "명사",
-          "meanings_ko": [
-            "푼 (길이 단위, 약 3mm)"
-          ],
-          "surface_reading": "ぶ"
-        },
         "刃": {
           "lemma": "刃",
           "reading": "は",
           "pos_ko": "명사",
           "meanings_ko": [
             "칼날"
+          ]
+        },
+        "一分": {
+          "lemma": "一分",
+          "reading": "いちぶ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "한 푼 (길이 단위, 약 3mm)"
           ]
         }
       },
@@ -11366,6 +11512,16 @@
           "pos_ko": "접미사",
           "meanings_ko": [
             "…인 (그곳 사람)"
+          ]
+        }
+      },
+      "rondonto-01:L165": {
+        "御": {
+          "lemma": "御",
+          "reading": "お",
+          "pos_ko": "접두사",
+          "meanings_ko": [
+            "높임을 나타내는 접두사"
           ]
         }
       }
@@ -16707,12 +16863,6 @@
         }
       },
       "botchan-06:L117": {
-        "中一": {
-          "split": [
-            "中",
-            "一"
-          ]
-        },
         "見巡わし": {
           "lemma": "見回す",
           "reading": "みまわす",
@@ -16721,6 +16871,30 @@
             "둘러보다"
           ],
           "surface_reading": "みまわし"
+        },
+        "一通り": {
+          "lemma": "一通り",
+          "reading": "ひととおり",
+          "pos_ko": "부사",
+          "meanings_ko": [
+            "한 차례",
+            "죽"
+          ]
+        },
+        "中": {
+          "lemma": "中",
+          "reading": "じゅう",
+          "pos_ko": "접미사",
+          "meanings_ko": [
+            "온 …",
+            "… 내내"
+          ]
+        },
+        "中一通り": {
+          "split": [
+            "中",
+            "一通り"
+          ]
         }
       },
       "botchan-06:L119": {
@@ -19525,6 +19699,15 @@
             "덩어리",
             "구슬"
           ]
+        },
+        "何": {
+          "lemma": "何",
+          "reading": "なに",
+          "pos_ko": "감탄사",
+          "meanings_ko": [
+            "아니",
+            "뭐"
+          ]
         }
       },
       "botchan-09:L57": {
@@ -19537,6 +19720,15 @@
             "이 고장"
           ],
           "surface_reading": "ここ"
+        },
+        "第一等": {
+          "lemma": "第一等",
+          "reading": "だいいっとう",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "일류",
+            "최고"
+          ]
         }
       },
       "botchan-09:L58": {
@@ -20386,6 +20578,15 @@
             "모양",
             "꼴"
           ]
+        },
+        "間": {
+          "lemma": "間",
+          "reading": "あいだ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "동안",
+            "사이"
+          ]
         }
       },
       "botchan-09:L210": {
@@ -20427,6 +20628,14 @@
             "비우다"
           ],
           "surface_reading": "あけ"
+        },
+        "一組": {
+          "lemma": "一組",
+          "reading": "ひとくみ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "한 조"
+          ]
         }
       },
       "botchan-10:L12": {
@@ -21199,7 +21408,8 @@
           "pos_ko": "동사",
           "meanings_ko": [
             "필요하다"
-          ]
+          ],
+          "surface_reading": "いる"
         },
         "風": {
           "lemma": "風",
@@ -22991,6 +23201,58 @@
           "pos_ko": "동사",
           "meanings_ko": [
             "(소리를) 지르다"
+          ]
+        }
+      },
+      "botchan-03:L141": {
+        "二皿": {
+          "lemma": "二皿",
+          "reading": "ふたさら",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "두 접시"
+          ]
+        }
+      },
+      "botchan-03:L142": {
+        "二皿": {
+          "lemma": "二皿",
+          "reading": "ふたさら",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "두 접시"
+          ]
+        }
+      },
+      "botchan-04:L227": {
+        "中": {
+          "lemma": "中",
+          "reading": "じゅう",
+          "pos_ko": "접미사",
+          "meanings_ko": [
+            "온 …",
+            "… 내내"
+          ]
+        }
+      },
+      "botchan-11:L103": {
+        "今日": {
+          "lemma": "今日",
+          "reading": "きょう",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "오늘"
+          ]
+        }
+      },
+      "botchan-06:L145": {
+        "頭数": {
+          "lemma": "頭数",
+          "reading": "あたまかず",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "머릿수",
+            "인원수"
           ]
         }
       }
@@ -28424,6 +28686,38 @@
           "pos_ko": "부사",
           "meanings_ko": [
             "그럭저럭"
+          ]
+        }
+      },
+      "inei-raisan-01:L386": {
+        "止め": {
+          "lemma": "止める",
+          "reading": "やめる",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "그만두다"
+          ],
+          "surface_reading": "やめ"
+        }
+      },
+      "inei-raisan-01:L196": {
+        "床": {
+          "lemma": "床",
+          "reading": "とこ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "도코노마 (객실 벽 쪽의 장식 공간)"
+          ]
+        }
+      },
+      "inei-raisan-01:L66": {
+        "紙質": {
+          "lemma": "紙質",
+          "reading": "ししつ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "지질",
+            "종이 질"
           ]
         }
       }
@@ -34706,6 +35000,14 @@
             "자기 뜻"
           ],
           "surface_reading": "が"
+        },
+        "従妹": {
+          "lemma": "従妹",
+          "reading": "いとこ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "사촌 여동생"
+          ]
         }
       },
       "kokoro-06:L293": {
@@ -35011,6 +35313,16 @@
             "게다가",
             "더구나"
           ]
+        },
+        "通っ": {
+          "lemma": "通る",
+          "reading": "とおる",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "지나가다",
+            "통하다"
+          ],
+          "surface_reading": "とおっ"
         }
       },
       "kokoro-06:L175": {
@@ -35552,6 +35864,15 @@
           "meanings_ko": [
             "막 …하려고 하다"
           ]
+        },
+        "抱い": {
+          "lemma": "抱く",
+          "reading": "だく",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "안다"
+          ],
+          "surface_reading": "だい"
         }
       },
       "kokoro-07:L406": {
@@ -35648,6 +35969,14 @@
           "meanings_ko": [
             "게다가",
             "더구나"
+          ]
+        },
+        "入る": {
+          "lemma": "入る",
+          "reading": "いる",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "(마음에) 들다"
           ]
         }
       },
@@ -37589,6 +37918,23 @@
             "너",
             "자네"
           ]
+        },
+        "止める": {
+          "lemma": "止める",
+          "reading": "やめる",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "그만두다"
+          ]
+        },
+        "止め": {
+          "lemma": "止める",
+          "reading": "やめる",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "그만두다"
+          ],
+          "surface_reading": "やめ"
         }
       },
       "kokoro-09:L302": {
@@ -38989,6 +39335,15 @@
           "meanings_ko": [
             "…할 수 있다"
           ]
+        },
+        "外": {
+          "lemma": "外",
+          "reading": "ほか",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "그 외",
+            "밖"
+          ]
         }
       },
       "kokoro-10:L414": {
@@ -39105,6 +39460,15 @@
             "も",
             "この間"
           ]
+        },
+        "間": {
+          "lemma": "間",
+          "reading": "あいだ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "동안",
+            "사이"
+          ]
         }
       },
       "kokoro-10:L238": {
@@ -39114,6 +39478,253 @@
           "pos_ko": "동사",
           "meanings_ko": [
             "(식을) 올리다"
+          ]
+        }
+      },
+      "kokoro-10:L284": {
+        "止め": {
+          "lemma": "止める",
+          "reading": "やめる",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "그만두다"
+          ],
+          "surface_reading": "やめ"
+        }
+      },
+      "kokoro-10:L285": {
+        "止め": {
+          "lemma": "止める",
+          "reading": "やめる",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "그만두다"
+          ],
+          "surface_reading": "やめ"
+        }
+      },
+      "kokoro-02:L150": {
+        "人": {
+          "lemma": "人",
+          "reading": "ひと",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "사람",
+            "남"
+          ]
+        }
+      },
+      "kokoro-04:L103": {
+        "中": {
+          "lemma": "中",
+          "reading": "じゅう",
+          "pos_ko": "접미사",
+          "meanings_ko": [
+            "온 …",
+            "… 내내"
+          ]
+        }
+      },
+      "kokoro-05:L45": {
+        "中": {
+          "lemma": "中",
+          "reading": "じゅう",
+          "pos_ko": "접미사",
+          "meanings_ko": [
+            "온 …",
+            "… 내내"
+          ]
+        }
+      },
+      "kokoro-01:L317": {
+        "前": {
+          "lemma": "前",
+          "reading": "まえ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "전",
+            "이전"
+          ]
+        }
+      },
+      "kokoro-04:L39": {
+        "前": {
+          "lemma": "前",
+          "reading": "まえ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "전",
+            "이전"
+          ]
+        }
+      },
+      "kokoro-05:L40": {
+        "前": {
+          "lemma": "前",
+          "reading": "まえ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "전",
+            "이전"
+          ]
+        }
+      },
+      "kokoro-02:L125": {
+        "行っ": {
+          "lemma": "行く",
+          "reading": "いく",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "가다"
+          ],
+          "surface_reading": "いっ"
+        }
+      },
+      "kokoro-04:L130": {
+        "行っ": {
+          "lemma": "行く",
+          "reading": "いく",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "가다"
+          ],
+          "surface_reading": "いっ"
+        }
+      },
+      "kokoro-08:L38": {
+        "通っ": {
+          "lemma": "通る",
+          "reading": "とおる",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "지나가다",
+            "통하다"
+          ],
+          "surface_reading": "とおっ"
+        }
+      },
+      "kokoro-10:L195": {
+        "入っ": {
+          "lemma": "入る",
+          "reading": "いる",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "(마음에) 들다"
+          ],
+          "surface_reading": "いっ"
+        }
+      },
+      "kokoro-08:L226": {
+        "入る": {
+          "lemma": "入る",
+          "reading": "いる",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "(마음에) 들다"
+          ]
+        }
+      },
+      "kokoro-06:L108": {
+        "外": {
+          "lemma": "外",
+          "reading": "ほか",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "그 외",
+            "밖"
+          ]
+        }
+      },
+      "kokoro-06:L257": {
+        "外": {
+          "lemma": "外",
+          "reading": "ほか",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "그 외",
+            "밖"
+          ]
+        }
+      },
+      "kokoro-10:L357": {
+        "外": {
+          "lemma": "外",
+          "reading": "ほか",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "그 외",
+            "밖"
+          ]
+        }
+      },
+      "kokoro-08:L329": {
+        "内": {
+          "lemma": "内",
+          "reading": "うち",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "안"
+          ]
+        }
+      },
+      "kokoro-10:L172": {
+        "後始末": {
+          "lemma": "後始末",
+          "reading": "あとしまつ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "뒤처리"
+          ]
+        }
+      },
+      "kokoro-09:L406": {
+        "下": {
+          "lemma": "下",
+          "reading": "した",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "아래"
+          ]
+        }
+      },
+      "kokoro-06:L191": {
+        "従妹": {
+          "lemma": "従妹",
+          "reading": "いとこ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "사촌 여동생"
+          ]
+        }
+      },
+      "kokoro-06:L202": {
+        "従妹": {
+          "lemma": "従妹",
+          "reading": "いとこ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "사촌 여동생"
+          ]
+        }
+      },
+      "kokoro-07:L274": {
+        "書物": {
+          "lemma": "書物",
+          "reading": "しょもつ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "책"
+          ]
+        }
+      },
+      "kokoro-03:L375": {
+        "何": {
+          "lemma": "何",
+          "reading": "なに",
+          "pos_ko": "감탄사",
+          "meanings_ko": [
+            "아니",
+            "뭐"
           ]
         }
       }
@@ -41499,15 +42110,6 @@
         "meanings_ko": [
           "…해 버리다",
           "끝내다"
-        ]
-      },
-      "日": {
-        "lemma": "日",
-        "reading": "ひ",
-        "pos_ko": "명사",
-        "meanings_ko": [
-          "날",
-          "해"
         ]
       },
       "考": {
@@ -44332,12 +44934,20 @@
         }
       },
       "wagahai-01:L126": {
-        "一": {
-          "lemma": "一",
-          "reading": "ひと",
-          "pos_ko": "수사",
+        "一月": {
+          "lemma": "一月",
+          "reading": "ひとつき",
+          "pos_ko": "명사",
           "meanings_ko": [
-            "한"
+            "한 달"
+          ]
+        },
+        "日": {
+          "lemma": "日",
+          "reading": "び",
+          "pos_ko": "접미사",
+          "meanings_ko": [
+            "…날"
           ]
         }
       },
@@ -44860,6 +45470,15 @@
             "이 빌어먹을 놈"
           ],
           "surface_reading": "こんちきしょう"
+        },
+        "何": {
+          "lemma": "何",
+          "reading": "なに",
+          "pos_ko": "감탄사",
+          "meanings_ko": [
+            "아니",
+            "뭐"
+          ]
         }
       },
       "wagahai-01:L224": {
@@ -45111,6 +45730,15 @@
             "좋다"
           ],
           "surface_reading": "よい"
+        },
+        "人": {
+          "lemma": "人",
+          "reading": "ひと",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "사람",
+            "남"
+          ]
         }
       },
       "wagahai-01:L272": {
@@ -45243,6 +45871,14 @@
             "옷"
           ],
           "surface_reading": "もの"
+        },
+        "分": {
+          "lemma": "分",
+          "reading": "ぶ",
+          "pos_ko": "접미사",
+          "meanings_ko": [
+            "푼 (길이 단위, 약 3mm)"
+          ]
         }
       },
       "wagahai-02:L79": {
@@ -46361,6 +46997,14 @@
           "meanings_ko": [
             "판 메밀국수"
           ]
+        },
+        "何等": {
+          "lemma": "何等",
+          "reading": "なんら",
+          "pos_ko": "부사",
+          "meanings_ko": [
+            "아무런"
+          ]
         }
       },
       "wagahai-02:L180": {
@@ -47159,6 +47803,15 @@
           "meanings_ko": [
             "낯짝"
           ]
+        },
+        "何": {
+          "lemma": "何",
+          "reading": "なに",
+          "pos_ko": "감탄사",
+          "meanings_ko": [
+            "아니",
+            "뭐"
+          ]
         }
       },
       "wagahai-02:L346": {
@@ -47935,6 +48588,14 @@
             "준비하고 있습니다"
           ],
           "surface_reading": "こころがけおりそろ"
+        },
+        "節": {
+          "lemma": "節",
+          "reading": "せつ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "때"
+          ]
         }
       },
       "wagahai-02:L451": {
@@ -47980,6 +48641,14 @@
           "pos_ko": "관용구",
           "meanings_ko": [
             "…하겠습니다"
+          ]
+        },
+        "節": {
+          "lemma": "節",
+          "reading": "せつ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "때"
           ]
         }
       },
@@ -48639,6 +49308,15 @@
           "meanings_ko": [
             "…을 위함"
           ]
+        },
+        "上": {
+          "lemma": "上げる",
+          "reading": "あげる",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "(말씀을) 올리다"
+          ],
+          "surface_reading": "あげ"
         }
       },
       "wagahai-02:L468": {
@@ -49193,6 +49871,15 @@
             "연말",
             "섣달 대목"
           ]
+        },
+        "者": {
+          "lemma": "者",
+          "reading": "もの",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "사람",
+            "자"
+          ]
         }
       },
       "wagahai-02:L550": {
@@ -49545,14 +50232,6 @@
             "겉"
           ]
         },
-        "足": {
-          "lemma": "足",
-          "reading": "そく",
-          "pos_ko": "접미사",
-          "meanings_ko": [
-            "…걸음"
-          ]
-        },
         "悸え": {
           "lemma": "震える",
           "reading": "ふるえる",
@@ -49569,6 +50248,23 @@
           "meanings_ko": [
             "마음",
             "기분"
+          ]
+        },
+        "一足二足": {
+          "lemma": "一足二足",
+          "reading": "ひとあしふたあし",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "한 걸음 두 걸음"
+          ]
+        },
+        "人": {
+          "lemma": "人",
+          "reading": "ひと",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "사람",
+            "남"
           ]
         }
       },
@@ -49806,6 +50502,14 @@
             "뚫리다",
             "열리다"
           ]
+        },
+        "風船玉": {
+          "lemma": "風船玉",
+          "reading": "ふうせんだま",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "풍선"
+          ]
         }
       },
       "wagahai-02:L596": {
@@ -49919,6 +50623,14 @@
             "드리다",
             "(남에게) 주다"
           ]
+        },
+        "今": {
+          "lemma": "今",
+          "reading": "いま",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "지금"
+          ]
         }
       },
       "wagahai-02:L599": {
@@ -50026,6 +50738,14 @@
             "드리다",
             "(남에게) 주다"
           ]
+        },
+        "三十分": {
+          "lemma": "三十分",
+          "reading": "さんじっぷん",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "30분"
+          ]
         }
       },
       "wagahai-02:L602": {
@@ -50099,6 +50819,14 @@
             "…시"
           ],
           "surface_reading": "じ"
+        },
+        "分": {
+          "lemma": "分",
+          "reading": "ふん",
+          "pos_ko": "접미사",
+          "meanings_ko": [
+            "…분 (시간)"
+          ]
         }
       },
       "wagahai-02:L620": {
@@ -50138,6 +50866,14 @@
           "meanings_ko": [
             "깊은"
           ]
+        },
+        "一流れ": {
+          "lemma": "一流れ",
+          "reading": "ひとながれ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "한 줄기"
+          ]
         }
       },
       "wagahai-02:L623": {
@@ -50147,7 +50883,8 @@
           "pos_ko": "동사",
           "meanings_ko": [
             "가다"
-          ]
+          ],
+          "surface_reading": "いっ"
         },
         "一": {
           "lemma": "一つ",
@@ -50317,13 +51054,12 @@
           ],
           "surface_reading": "ふたり"
         },
-        "二": {
-          "lemma": "二",
-          "reading": "ふた",
-          "pos_ko": "수사",
+        "二匹": {
+          "lemma": "二匹",
+          "reading": "にひき",
+          "pos_ko": "명사",
           "meanings_ko": [
-            "두",
-            "둘"
+            "두 마리"
           ]
         }
       },
@@ -50469,6 +51205,15 @@
             "호언장담"
           ],
           "surface_reading": "だいきえん"
+        },
+        "何": {
+          "lemma": "何",
+          "reading": "なに",
+          "pos_ko": "감탄사",
+          "meanings_ko": [
+            "아니",
+            "뭐"
+          ]
         }
       },
       "wagahai-02:L474": {
@@ -50610,6 +51355,15 @@
             "요전"
           ],
           "surface_reading": "あいだ"
+        },
+        "抱い": {
+          "lemma": "抱く",
+          "reading": "だく",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "안다"
+          ],
+          "surface_reading": "だい"
         }
       },
       "wagahai-03:L110": {
@@ -50949,14 +51703,23 @@
             "끝나다"
           ]
         },
-        "本引き": {
-          "lemma": "引く",
-          "reading": "ひく",
+        "二本引き": {
+          "lemma": "二本引く",
+          "reading": "にほんひく",
           "pos_ko": "동사",
           "meanings_ko": [
-            "(두) 줄을 긋다"
+            "두 줄 긋다"
           ],
-          "surface_reading": "ほんびき"
+          "surface_reading": "にほんびき"
+        },
+        "三本引き": {
+          "lemma": "三本引く",
+          "reading": "さんぼんひく",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "세 줄 긋다"
+          ],
+          "surface_reading": "さんぼんびき"
         }
       },
       "wagahai-03:L34": {
@@ -51094,6 +51857,15 @@
           "meanings_ko": [
             "명 (비석에 새긴 글)"
           ]
+        },
+        "十文字": {
+          "lemma": "十文字",
+          "reading": "じゅうもんじ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "십자",
+            "열십자 모양"
+          ]
         }
       },
       "wagahai-03:L61": {
@@ -51102,8 +51874,10 @@
           "reading": "あがる",
           "pos_ko": "동사",
           "meanings_ko": [
+            "들어오다",
             "올라오다"
-          ]
+          ],
+          "surface_reading": "あがっ"
         }
       },
       "wagahai-03:L66": {
@@ -51252,7 +52026,8 @@
           "pos_ko": "동사",
           "meanings_ko": [
             "가다"
-          ]
+          ],
+          "surface_reading": "いっ"
         },
         "大方": {
           "lemma": "大方",
@@ -51420,6 +52195,14 @@
           "pos_ko": "명사",
           "meanings_ko": [
             "…대로"
+          ]
+        },
+        "文": {
+          "lemma": "文",
+          "reading": "もん",
+          "pos_ko": "접미사",
+          "meanings_ko": [
+            "푼 (옛 화폐 단위)"
           ]
         }
       },
@@ -51630,6 +52413,15 @@
           "meanings_ko": [
             "들다"
           ]
+        },
+        "何": {
+          "lemma": "何",
+          "reading": "なに",
+          "pos_ko": "감탄사",
+          "meanings_ko": [
+            "아니",
+            "뭐"
+          ]
         }
       },
       "wagahai-03:L113": {
@@ -51693,12 +52485,11 @@
         },
         "方": {
           "lemma": "方",
-          "reading": "かた",
+          "reading": "がた",
           "pos_ko": "접미사",
           "meanings_ko": [
             "…쯤"
-          ],
-          "surface_reading": "かた"
+          ]
         },
         "払っ": {
           "lemma": "払う",
@@ -52200,6 +52991,15 @@
           "meanings_ko": [
             "꾀하다"
           ]
+        },
+        "何": {
+          "lemma": "何",
+          "reading": "なに",
+          "pos_ko": "감탄사",
+          "meanings_ko": [
+            "아니",
+            "뭐"
+          ]
         }
       },
       "wagahai-03:L166": {
@@ -52210,6 +53010,15 @@
           "meanings_ko": [
             "…분"
           ]
+        },
+        "上っ": {
+          "lemma": "上がる",
+          "reading": "あがる",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "위로 올라가다"
+          ],
+          "surface_reading": "あがっ"
         }
       },
       "wagahai-03:L171": {
@@ -52277,6 +53086,15 @@
           "pos_ko": "동사",
           "meanings_ko": [
             "노려보다"
+          ]
+        },
+        "中": {
+          "lemma": "中",
+          "reading": "じゅう",
+          "pos_ko": "접미사",
+          "meanings_ko": [
+            "온 …",
+            "… 내내"
           ]
         }
       },
@@ -52593,6 +53411,15 @@
             "증거",
             "내막"
           ]
+        },
+        "上っ": {
+          "lemma": "上がる",
+          "reading": "あがる",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "(증거가) 잡히다"
+          ],
+          "surface_reading": "あがっ"
         }
       },
       "wagahai-03:L231": {
@@ -53515,6 +54342,14 @@
             "밥 짓는 하인"
           ],
           "surface_reading": "ごはんたき"
+        },
+        "二坪": {
+          "lemma": "二坪",
+          "reading": "ふたつぼ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "두 평"
+          ]
         }
       },
       "wagahai-03:L356": {
@@ -53824,15 +54659,19 @@
           ],
           "surface_reading": "ぶっさき"
         },
-        "節用": {
+        "節用い": {
+          "split": [
+            "節",
+            "用い"
+          ]
+        },
+        "節": {
           "lemma": "節",
           "reading": "せつ",
           "pos_ko": "명사",
           "meanings_ko": [
-            "때",
-            "무렵"
-          ],
-          "surface_reading": "せつもち"
+            "때"
+          ]
         }
       },
       "wagahai-03:L434": {
@@ -53898,6 +54737,14 @@
             "…뿐",
             "…밖에"
           ]
+        },
+        "第一句": {
+          "lemma": "第一句",
+          "reading": "だいいっく",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "첫 구"
+          ]
         }
       },
       "wagahai-03:L449": {
@@ -53959,14 +54806,13 @@
         }
       },
       "wagahai-03:L455": {
-        "飛": {
-          "lemma": "飛び",
-          "reading": "とび",
+        "一足飛": {
+          "lemma": "一足飛",
+          "reading": "いっそくとび",
           "pos_ko": "명사",
           "meanings_ko": [
-            "뜀"
-          ],
-          "surface_reading": "と"
+            "단번에 뛰어넘음"
+          ]
         }
       },
       "wagahai-03:L457": {
@@ -53995,6 +54841,24 @@
             "지당하심"
           ],
           "surface_reading": "ごもっとも"
+        },
+        "通っ": {
+          "lemma": "通る",
+          "reading": "とおる",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "지나가다",
+            "통하다"
+          ],
+          "surface_reading": "とおっ"
+        },
+        "骨": {
+          "lemma": "骨",
+          "reading": "ほね",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "뼈"
+          ]
         }
       },
       "wagahai-03:L458": {
@@ -54070,6 +54934,14 @@
             "부끄럽지 않은"
           ],
           "surface_reading": "はずかしからぬ"
+        },
+        "何等": {
+          "lemma": "何等",
+          "reading": "なんら",
+          "pos_ko": "부사",
+          "meanings_ko": [
+            "아무런"
+          ]
         }
       },
       "wagahai-03:L462": {
@@ -54123,6 +54995,14 @@
           "pos_ko": "동사",
           "meanings_ko": [
             "있다"
+          ]
+        },
+        "方": {
+          "lemma": "方",
+          "reading": "がた",
+          "pos_ko": "접미사",
+          "meanings_ko": [
+            "…분들"
           ]
         }
       },
@@ -54708,6 +55588,16 @@
             "조금",
             "약간"
           ]
+        },
+        "通っ": {
+          "lemma": "通る",
+          "reading": "とおる",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "지나가다",
+            "통하다"
+          ],
+          "surface_reading": "とおっ"
         }
       },
       "wagahai-04:L76": {
@@ -54987,7 +55877,8 @@
           "pos_ko": "동사",
           "meanings_ko": [
             "가다"
-          ]
+          ],
+          "surface_reading": "いっ"
         },
         "碌々": {
           "lemma": "碌々",
@@ -55827,7 +56718,8 @@
           "pos_ko": "동사",
           "meanings_ko": [
             "찾아뵙다"
-          ]
+          ],
+          "surface_reading": "あがっ"
         }
       },
       "wagahai-04:L264": {
@@ -56405,6 +57297,14 @@
             "잘못 만들어진 것"
           ],
           "surface_reading": "できそこない"
+        },
+        "一日": {
+          "lemma": "一日",
+          "reading": "いちにち",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "하루"
+          ]
         }
       },
       "wagahai-04:L357": {
@@ -58774,6 +59674,15 @@
           "meanings_ko": [
             "좋으면"
           ]
+        },
+        "風": {
+          "lemma": "風",
+          "reading": "ふう",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "모양",
+            "태도"
+          ]
         }
       },
       "wagahai-05:L249": {
@@ -58960,6 +59869,15 @@
           "pos_ko": "인물",
           "meanings_ko": [
             "슨코 (주인의 둘째 딸)"
+          ]
+        },
+        "中": {
+          "lemma": "中",
+          "reading": "じゅう",
+          "pos_ko": "접미사",
+          "meanings_ko": [
+            "온 …",
+            "… 내내"
           ]
         }
       },
@@ -60089,6 +61007,14 @@
           "meanings_ko": [
             "주문"
           ]
+        },
+        "四畳敷": {
+          "lemma": "四畳敷",
+          "reading": "よじょうじき",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "다다미 넉 장 넓이"
+          ]
         }
       },
       "wagahai-05:L481": {
@@ -60269,6 +61195,14 @@
           "pos_ko": "관용구",
           "meanings_ko": [
             "않다"
+          ]
+        },
+        "今日": {
+          "lemma": "今日",
+          "reading": "きょう",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "오늘"
           ]
         }
       },
@@ -60752,6 +61686,14 @@
             "감돌다"
           ],
           "surface_reading": "めぐる"
+        },
+        "風": {
+          "lemma": "風",
+          "reading": "かぜ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "바람"
+          ]
         }
       },
       "wagahai-05:L582": {
@@ -61383,8 +62325,10 @@
           "reading": "あがる",
           "pos_ko": "동사",
           "meanings_ko": [
-            "들어오다"
-          ]
+            "들어오다",
+            "올라오다"
+          ],
+          "surface_reading": "あがっ"
         }
       },
       "wagahai-06:L45": {
@@ -61643,6 +62587,14 @@
           "meanings_ko": [
             "소치기"
           ]
+        },
+        "節": {
+          "lemma": "節",
+          "reading": "せつ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "때"
+          ]
         }
       },
       "wagahai-06:L57": {
@@ -61705,6 +62657,14 @@
             "그런데"
           ],
           "surface_reading": "とき"
+        },
+        "今": {
+          "lemma": "今",
+          "reading": "いま",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "지금"
+          ]
         }
       },
       "wagahai-06:L59": {
@@ -62645,6 +63605,14 @@
           "meanings_ko": [
             "지나가다"
           ]
+        },
+        "今": {
+          "lemma": "今",
+          "reading": "いま",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "지금"
+          ]
         }
       },
       "wagahai-06:L128": {
@@ -62673,6 +63641,14 @@
           "meanings_ko": [
             "걸리다"
           ]
+        },
+        "一日": {
+          "lemma": "一日",
+          "reading": "いちにち",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "하루"
+          ]
         }
       },
       "wagahai-06:L130": {
@@ -62682,6 +63658,15 @@
           "pos_ko": "동사",
           "meanings_ko": [
             "귀 기울이다"
+          ]
+        },
+        "中": {
+          "lemma": "中",
+          "reading": "じゅう",
+          "pos_ko": "접미사",
+          "meanings_ko": [
+            "온 …",
+            "… 내내"
           ]
         }
       },
@@ -63111,6 +64096,14 @@
           "meanings_ko": [
             "예"
           ]
+        },
+        "一分": {
+          "lemma": "一分",
+          "reading": "いっぷん",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "1분"
+          ]
         }
       },
       "wagahai-06:L150": {
@@ -63303,6 +64296,14 @@
           "meanings_ko": [
             "끝나다"
           ]
+        },
+        "蛇飯": {
+          "lemma": "蛇飯",
+          "reading": "へびめし",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "뱀밥"
+          ]
         }
       },
       "wagahai-06:L157": {
@@ -63454,6 +64455,14 @@
           "meanings_ko": [
             "정곡을 찌르다"
           ]
+        },
+        "風": {
+          "lemma": "風",
+          "reading": "かぜ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "바람"
+          ]
         }
       },
       "wagahai-06:L166": {
@@ -63596,6 +64605,14 @@
             "스물네댓"
           ],
           "surface_reading": "にじゅうしご"
+        },
+        "十間": {
+          "lemma": "十間",
+          "reading": "じっけん",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "열 간 (약 18m)"
+          ]
         }
       },
       "wagahai-06:L173": {
@@ -65435,6 +66452,15 @@
             "집에 돌아가지 않은"
           ],
           "surface_reading": "きたくせん"
+        },
+        "間": {
+          "lemma": "間",
+          "reading": "あいだ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "동안",
+            "사이"
+          ]
         }
       },
       "wagahai-07:L37": {
@@ -65600,6 +66626,15 @@
           "pos_ko": "동사",
           "meanings_ko": [
             "비웃다"
+          ]
+        },
+        "風": {
+          "lemma": "風",
+          "reading": "ふう",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "모양",
+            "…체"
           ]
         }
       },
@@ -66167,6 +67202,14 @@
             "입에 물다"
           ],
           "surface_reading": "くわえ"
+        },
+        "三十分": {
+          "lemma": "三十分",
+          "reading": "さんじっぷん",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "30분"
+          ]
         }
       },
       "wagahai-07:L114": {
@@ -66379,6 +67422,14 @@
           "pos_ko": "형용동사",
           "meanings_ko": [
             "이러함"
+          ]
+        },
+        "今": {
+          "lemma": "今",
+          "reading": "いま",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "지금"
           ]
         }
       },
@@ -67910,8 +68961,7 @@
           "pos_ko": "명사",
           "meanings_ko": [
             "목소리"
-          ],
-          "surface_reading": "ごえ"
+          ]
         }
       },
       "wagahai-07:L295": {
@@ -68131,6 +69181,14 @@
             "엉망"
           ],
           "surface_reading": "だいなし"
+        },
+        "両眼": {
+          "lemma": "両眼",
+          "reading": "りょうがん",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "두 눈"
+          ]
         }
       },
       "wagahai-07:L316": {
@@ -68431,6 +69489,14 @@
           "meanings_ko": [
             "어른거리다"
           ]
+        },
+        "下": {
+          "lemma": "下",
+          "reading": "した",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "아래"
+          ]
         }
       },
       "wagahai-07:L354": {
@@ -68458,6 +69524,14 @@
           "pos_ko": "동사",
           "meanings_ko": [
             "지내다"
+          ]
+        },
+        "三十分": {
+          "lemma": "三十分",
+          "reading": "さんじっぷん",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "30분"
           ]
         }
       },
@@ -68602,6 +69676,14 @@
             "생각"
           ],
           "surface_reading": "かんがえ"
+        },
+        "方": {
+          "lemma": "方",
+          "reading": "がた",
+          "pos_ko": "접미사",
+          "meanings_ko": [
+            "…분들"
+          ]
         }
       },
       "wagahai-07:L370": {
@@ -69590,6 +70672,14 @@
           "pos_ko": "동사",
           "meanings_ko": [
             "…해 버리다"
+          ]
+        },
+        "下男": {
+          "lemma": "下男",
+          "reading": "げなん",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "하인"
           ]
         }
       },
@@ -70622,6 +71712,14 @@
           "meanings_ko": [
             "어묵"
           ]
+        },
+        "柔か": {
+          "lemma": "柔か",
+          "reading": "やわらか",
+          "pos_ko": "형용동사",
+          "meanings_ko": [
+            "부드러움"
+          ]
         }
       },
       "wagahai-07:L549": {
@@ -71523,12 +72621,12 @@
       },
       "wagahai-07:L673": {
         "御前": {
-          "lemma": "お前",
+          "lemma": "御前",
           "reading": "おまえ",
           "pos_ko": "대명사",
           "meanings_ko": [
-            "당신",
-            "너"
+            "너",
+            "당신"
           ]
         }
       },
@@ -72212,14 +73310,13 @@
         }
       },
       "wagahai-08:L26": {
-        "因": {
-          "lemma": "原因",
-          "reading": "いん",
+        "源因": {
+          "lemma": "源因",
+          "reading": "げんいん",
           "pos_ko": "명사",
           "meanings_ko": [
             "원인"
-          ],
-          "surface_reading": "いん"
+          ]
         }
       },
       "wagahai-08:L29": {
@@ -73847,6 +74944,14 @@
           "pos_ko": "형용사",
           "meanings_ko": [
             "빨리"
+          ]
+        },
+        "一日": {
+          "lemma": "一日",
+          "reading": "いちにち",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "하루"
           ]
         }
       },
@@ -75741,6 +76846,14 @@
           "meanings_ko": [
             "법칙"
           ]
+        },
+        "第一則": {
+          "lemma": "第一則",
+          "reading": "だいいっそく",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "제1법칙"
+          ]
         }
       },
       "wagahai-08:L407": {
@@ -76012,6 +77125,23 @@
             "타 넘다"
           ],
           "surface_reading": "のりこし"
+        },
+        "中": {
+          "lemma": "中",
+          "reading": "じゅう",
+          "pos_ko": "접미사",
+          "meanings_ko": [
+            "온 …",
+            "… 내내"
+          ]
+        },
+        "入る": {
+          "lemma": "入る",
+          "reading": "いる",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "들어가다"
+          ]
         }
       },
       "wagahai-08:L449": {
@@ -76518,6 +77648,14 @@
             "뒤"
           ],
           "surface_reading": "うえ"
+        },
+        "教育上": {
+          "lemma": "教育上",
+          "reading": "きょういくじょう",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "교육상"
+          ]
         }
       },
       "wagahai-08:L506": {
@@ -77224,6 +78362,14 @@
             "무언가"
           ],
           "surface_reading": "なに"
+        },
+        "何でも": {
+          "lemma": "何でも",
+          "reading": "なんでも",
+          "pos_ko": "부사",
+          "meanings_ko": [
+            "뭐든지"
+          ]
         }
       },
       "wagahai-08:L578": {
@@ -78997,13 +80143,14 @@
           ],
           "surface_reading": "うち"
         },
-        "施こ": {
+        "施こし": {
           "lemma": "施す",
-          "reading": "ほどこ",
+          "reading": "ほどこす",
           "pos_ko": "동사",
           "meanings_ko": [
             "베풀다"
-          ]
+          ],
+          "surface_reading": "ほどこし"
         }
       },
       "wagahai-09:L27": {
@@ -79038,6 +80185,15 @@
             "사이"
           ],
           "surface_reading": "ま"
+        },
+        "種え": {
+          "lemma": "植える",
+          "reading": "うえる",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "(종두를) 놓다"
+          ],
+          "surface_reading": "うえ"
         }
       },
       "wagahai-09:L31": {
@@ -79400,6 +80556,14 @@
           "meanings_ko": [
             "이르다",
             "맞다"
+          ]
+        },
+        "尺": {
+          "lemma": "尺",
+          "reading": "しゃく",
+          "pos_ko": "접미사",
+          "meanings_ko": [
+            "자 (길이 단위, 약 30cm)"
           ]
         }
       },
@@ -79873,6 +81037,14 @@
           "pos_ko": "동사",
           "meanings_ko": [
             "켜 세우다"
+          ]
+        },
+        "鏡": {
+          "lemma": "鏡",
+          "reading": "かがみ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "거울"
           ]
         }
       },
@@ -81716,6 +82888,14 @@
           "meanings_ko": [
             "…은"
           ]
+        },
+        "呈供": {
+          "lemma": "呈供",
+          "reading": "ていきょう",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "드림"
+          ]
         }
       },
       "wagahai-09:L210": {
@@ -81738,6 +82918,14 @@
             "신사쿠 군"
           ],
           "surface_reading": "しんさくくん"
+        },
+        "甞胆": {
+          "lemma": "甞胆",
+          "reading": "しょうたん",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "상담 (쓸개를 맛봄)"
+          ]
         }
       },
       "wagahai-09:L212": {
@@ -82969,6 +84157,15 @@
           "pos_ko": "동사",
           "meanings_ko": [
             "넙죽 엎드리다"
+          ]
+        },
+        "何分": {
+          "lemma": "何分",
+          "reading": "なにぶん",
+          "pos_ko": "부사",
+          "meanings_ko": [
+            "아무쪼록",
+            "부디"
           ]
         }
       },
@@ -84429,6 +85626,24 @@
             "매우 침착하다"
           ],
           "surface_reading": "おちつきはらっ"
+        },
+        "中": {
+          "lemma": "中",
+          "reading": "じゅう",
+          "pos_ko": "접미사",
+          "meanings_ko": [
+            "온 …",
+            "… 내내"
+          ]
+        },
+        "影裏": {
+          "lemma": "影裏",
+          "reading": "えいり",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "그림자 속",
+            "빛 속"
+          ]
         }
       },
       "wagahai-09:L431": {
@@ -86173,6 +87388,14 @@
           "meanings_ko": [
             "털옷"
           ]
+        },
+        "柔か": {
+          "lemma": "柔か",
+          "reading": "やわらか",
+          "pos_ko": "형용동사",
+          "meanings_ko": [
+            "부드러움"
+          ]
         }
       },
       "wagahai-09:L578": {
@@ -86532,6 +87755,15 @@
           "pos_ko": "동사",
           "meanings_ko": [
             "여느 때처럼"
+          ]
+        },
+        "中": {
+          "lemma": "中",
+          "reading": "じゅう",
+          "pos_ko": "접미사",
+          "meanings_ko": [
+            "온 …",
+            "… 내내"
           ]
         }
       },
@@ -87214,12 +88446,12 @@
         },
         "中": {
           "lemma": "中",
-          "reading": "じゅう",
-          "pos_ko": "접미사",
+          "reading": "なか",
+          "pos_ko": "명사",
           "meanings_ko": [
-            "온 …"
-          ],
-          "surface_reading": "じゅう"
+            "안",
+            "속"
+          ]
         }
       },
       "wagahai-10:L62": {
@@ -87501,8 +88733,10 @@
           "reading": "とおる",
           "pos_ko": "동사",
           "meanings_ko": [
-            "지나가다"
-          ]
+            "지나가다",
+            "통하다"
+          ],
+          "surface_reading": "とおっ"
         },
         "分明": {
           "lemma": "分明",
@@ -88114,6 +89348,15 @@
           "meanings_ko": [
             "버거운 상대"
           ]
+        },
+        "中": {
+          "lemma": "中",
+          "reading": "じゅう",
+          "pos_ko": "접미사",
+          "meanings_ko": [
+            "온 …",
+            "… 내내"
+          ]
         }
       },
       "wagahai-10:L129": {
@@ -88131,6 +89374,15 @@
           "pos_ko": "동사",
           "meanings_ko": [
             "벗겨지다"
+          ]
+        },
+        "中": {
+          "lemma": "中",
+          "reading": "じゅう",
+          "pos_ko": "접미사",
+          "meanings_ko": [
+            "온 …",
+            "… 내내"
           ]
         }
       },
@@ -90766,6 +92018,14 @@
             "아마",
             "분명"
           ]
+        },
+        "恐れ多い": {
+          "lemma": "恐れ多い",
+          "reading": "おそれおおい",
+          "pos_ko": "형용사",
+          "meanings_ko": [
+            "황송하다"
+          ]
         }
       },
       "wagahai-10:L403": {
@@ -90903,6 +92163,15 @@
           "pos_ko": "인명",
           "meanings_ko": [
             "슨코 (둘째 딸)"
+          ]
+        },
+        "何で": {
+          "lemma": "何で",
+          "reading": "なんで",
+          "pos_ko": "부사",
+          "meanings_ko": [
+            "왜",
+            "어째서"
           ]
         }
       },
@@ -94673,6 +95942,16 @@
             "た",
             "って"
           ]
+        },
+        "構": {
+          "lemma": "構う",
+          "reading": "かまう",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "상관하다",
+            "신경 쓰다"
+          ],
+          "surface_reading": "かま"
         }
       },
       "wagahai-10:L861": {
@@ -94702,6 +95981,16 @@
           "meanings_ko": [
             "아니"
           ]
+        },
+        "構": {
+          "lemma": "構う",
+          "reading": "かまう",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "상관하다",
+            "신경 쓰다"
+          ],
+          "surface_reading": "かま"
         }
       },
       "wagahai-10:L870": {
@@ -94721,6 +96010,14 @@
             "옛날식"
           ],
           "surface_reading": "むかしふう"
+        },
+        "何でも": {
+          "lemma": "何でも",
+          "reading": "なんでも",
+          "pos_ko": "부사",
+          "meanings_ko": [
+            "뭐든지"
+          ]
         }
       },
       "wagahai-10:L871": {
@@ -95917,6 +97214,15 @@
             "だ",
             "い"
           ]
+        },
+        "抱い": {
+          "lemma": "抱く",
+          "reading": "だく",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "안다"
+          ],
+          "surface_reading": "だい"
         }
       },
       "wagahai-11:L89": {
@@ -96357,7 +97663,7 @@
           ]
         },
         "生": {
-          "lemma": "生徒",
+          "lemma": "生",
           "reading": "せい",
           "pos_ko": "접미사",
           "meanings_ko": [
@@ -97644,6 +98950,14 @@
             "다다미 넉 장 반"
           ],
           "surface_reading": "よじょうはん"
+        },
+        "床": {
+          "lemma": "床",
+          "reading": "とこ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "도코노마 (객실 벽 쪽의 장식 공간)"
+          ]
         }
       },
       "wagahai-11:L239": {
@@ -97698,13 +99012,13 @@
           "surface_reading": "じんせき"
         },
         "人": {
-          "lemma": "人跡",
-          "reading": "じん",
+          "lemma": "人",
+          "reading": "ひと",
           "pos_ko": "명사",
           "meanings_ko": [
-            "인적"
-          ],
-          "surface_reading": "じん"
+            "사람",
+            "남"
+          ]
         },
         "すぽり": {
           "lemma": "すぽり",
@@ -97951,6 +99265,16 @@
             "삼백"
           ],
           "surface_reading": "さんびゃく"
+        },
+        "通っ": {
+          "lemma": "通る",
+          "reading": "とおる",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "지나가다",
+            "통하다"
+          ],
+          "surface_reading": "とおっ"
         }
       },
       "wagahai-11:L265": {
@@ -98788,6 +100112,15 @@
             "기대어 세우다"
           ],
           "surface_reading": "たてかけ"
+        },
+        "人": {
+          "lemma": "人",
+          "reading": "ひと",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "사람",
+            "남"
+          ]
         }
       },
       "wagahai-11:L319": {
@@ -99269,6 +100602,15 @@
           "meanings_ko": [
             "빈틈없음"
           ]
+        },
+        "上っ": {
+          "lemma": "上がる",
+          "reading": "あがる",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "온통 …하다"
+          ],
+          "surface_reading": "あがっ"
         }
       },
       "wagahai-11:L352": {
@@ -99602,7 +100944,8 @@
           "pos_ko": "접미사",
           "meanings_ko": [
             "…개비"
-          ]
+          ],
+          "surface_reading": "ぽん"
         },
         "年の功": {
           "lemma": "年の功",
@@ -101076,15 +102419,6 @@
             "사람"
           ]
         },
-        "日一日": {
-          "lemma": "日一日",
-          "reading": "ひいちにち",
-          "pos_ko": "부사",
-          "meanings_ko": [
-            "날로"
-          ],
-          "surface_reading": "ひいちにち"
-        },
         "自覚心": {
           "lemma": "自覚心",
           "reading": "じかくしん",
@@ -101142,6 +102476,15 @@
           "pos_ko": "동사",
           "meanings_ko": [
             "걸려 있다"
+          ]
+        },
+        "一日一日": {
+          "lemma": "一日一日",
+          "reading": "いちにちいちにち",
+          "pos_ko": "부사",
+          "meanings_ko": [
+            "하루하루",
+            "날로"
           ]
         }
       },
@@ -101316,6 +102659,15 @@
           "meanings_ko": [
             "나이스 (멋짐)"
           ]
+        },
+        "入っ": {
+          "lemma": "入る",
+          "reading": "いる",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "깊이 …하다"
+          ],
+          "surface_reading": "いっ"
         }
       },
       "wagahai-11:L507": {
@@ -101398,6 +102750,16 @@
           "meanings_ko": [
             "털썩"
           ]
+        },
+        "入っ": {
+          "lemma": "入る",
+          "reading": "いる",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "들다",
+            "깃들다"
+          ],
+          "surface_reading": "いっ"
         }
       },
       "wagahai-11:L511": {
@@ -102273,6 +103635,15 @@
           "meanings_ko": [
             "받다"
           ]
+        },
+        "入っ": {
+          "lemma": "入る",
+          "reading": "いる",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "(마음에) 들다"
+          ],
+          "surface_reading": "いっ"
         }
       },
       "wagahai-11:L580": {
@@ -102625,6 +103996,15 @@
           "meanings_ko": [
             "싹"
           ]
+        },
+        "風": {
+          "lemma": "風",
+          "reading": "ふう",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "모양",
+            "태도"
+          ]
         }
       },
       "wagahai-11:L600": {
@@ -102752,6 +104132,14 @@
             "몸은 둘, 한마음"
           ],
           "surface_reading": "いたいどうしん"
+        },
+        "風": {
+          "lemma": "風",
+          "reading": "ふう",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "풍습"
+          ]
         }
       },
       "wagahai-11:L602": {
@@ -103148,6 +104536,14 @@
           "meanings_ko": [
             "가장"
           ]
+        },
+        "中": {
+          "lemma": "中",
+          "reading": "ちゅう",
+          "pos_ko": "접미사",
+          "meanings_ko": [
+            "… 가운데"
+          ]
         }
       },
       "wagahai-11:L615": {
@@ -103213,6 +104609,14 @@
             "서로"
           ],
           "surface_reading": "おたがい"
+        },
+        "旗下": {
+          "lemma": "旗下",
+          "reading": "きか",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "휘하"
+          ]
         }
       },
       "wagahai-11:L617": {
@@ -105143,12 +106547,12 @@
       "wagahai-11:L827": {
         "後": {
           "lemma": "後",
-          "reading": "のち",
+          "reading": "ご",
           "pos_ko": "명사",
           "meanings_ko": [
+            "후",
             "뒤"
-          ],
-          "surface_reading": "のち"
+          ]
         },
         "勘公": {
           "lemma": "勘公",
@@ -105485,6 +106889,14 @@
           "meanings_ko": [
             "잘라 버리다"
           ]
+        },
+        "入る": {
+          "lemma": "入る",
+          "reading": "いる",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "(…경지에) 들다"
+          ]
         }
       },
       "wagahai-11:L69": {
@@ -105639,6 +107051,15 @@
             "하나"
           ],
           "surface_reading": "ひと"
+        },
+        "床": {
+          "lemma": "床",
+          "reading": "とこ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "잠자리",
+            "이부자리"
+          ]
         }
       },
       "wagahai-01:L245": {
@@ -105743,6 +107164,14 @@
             "동안"
           ],
           "surface_reading": "ま"
+        },
+        "一匙": {
+          "lemma": "一匙",
+          "reading": "ひとさじ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "한 숟가락"
+          ]
         }
       },
       "wagahai-02:L221": {
@@ -105772,6 +107201,15 @@
             "하나"
           ],
           "surface_reading": "ひと"
+        },
+        "中": {
+          "lemma": "中",
+          "reading": "じゅう",
+          "pos_ko": "접미사",
+          "meanings_ko": [
+            "온 …",
+            "… 내내"
+          ]
         }
       },
       "wagahai-02:L258": {
@@ -105813,6 +107251,15 @@
           "pos_ko": "동사",
           "meanings_ko": [
             "끝내다"
+          ]
+        },
+        "風": {
+          "lemma": "風",
+          "reading": "ふう",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "모양",
+            "태도"
           ]
         }
       },
@@ -106921,6 +108368,15 @@
             "하나"
           ],
           "surface_reading": "ひと"
+        },
+        "中": {
+          "lemma": "中",
+          "reading": "じゅう",
+          "pos_ko": "접미사",
+          "meanings_ko": [
+            "온 …",
+            "… 내내"
+          ]
         }
       },
       "wagahai-10:L822": {
@@ -107158,6 +108614,14 @@
             "좋다"
           ],
           "surface_reading": "よい"
+        },
+        "一坪": {
+          "lemma": "一坪",
+          "reading": "ひとつぼ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "한 평"
+          ]
         }
       },
       "wagahai-05:L231": {
@@ -107201,6 +108665,511 @@
           "meanings_ko": [
             "드리다",
             "(남에게) 주다"
+          ]
+        }
+      },
+      "wagahai-07:L381": {
+        "一日": {
+          "lemma": "一日",
+          "reading": "いちにち",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "하루"
+          ]
+        }
+      },
+      "wagahai-04:L50": {
+        "額": {
+          "lemma": "額",
+          "reading": "ひたい",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "이마"
+          ]
+        }
+      },
+      "wagahai-02:L127": {
+        "五六分": {
+          "lemma": "五六分",
+          "reading": "ごろっぷん",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "오륙 분",
+            "5~6분"
+          ]
+        }
+      },
+      "wagahai-07:L685": {
+        "分": {
+          "lemma": "分",
+          "reading": "ぶ",
+          "pos_ko": "접미사",
+          "meanings_ko": [
+            "푼 (길이 단위, 약 3mm)"
+          ]
+        }
+      },
+      "wagahai-07:L262": {
+        "二声": {
+          "lemma": "二声",
+          "reading": "ふたこえ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "두 마디 (외침)"
+          ]
+        }
+      },
+      "wagahai-05:L259": {
+        "一箱": {
+          "lemma": "一箱",
+          "reading": "ひとはこ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "한 상자"
+          ]
+        }
+      },
+      "wagahai-08:L16": {
+        "文": {
+          "lemma": "文",
+          "reading": "もん",
+          "pos_ko": "접미사",
+          "meanings_ko": [
+            "푼 (옛 화폐 단위)"
+          ]
+        }
+      },
+      "wagahai-08:L81": {
+        "人": {
+          "lemma": "人",
+          "reading": "ひと",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "사람",
+            "남"
+          ]
+        }
+      },
+      "wagahai-02:L266": {
+        "中": {
+          "lemma": "中",
+          "reading": "じゅう",
+          "pos_ko": "접미사",
+          "meanings_ko": [
+            "온 …",
+            "… 내내"
+          ]
+        }
+      },
+      "wagahai-06:L9": {
+        "中": {
+          "lemma": "中",
+          "reading": "じゅう",
+          "pos_ko": "접미사",
+          "meanings_ko": [
+            "온 …",
+            "… 내내"
+          ]
+        }
+      },
+      "wagahai-09:L30": {
+        "中": {
+          "lemma": "中",
+          "reading": "じゅう",
+          "pos_ko": "접미사",
+          "meanings_ko": [
+            "온 …",
+            "… 내내"
+          ]
+        }
+      },
+      "wagahai-05:L419": {
+        "今": {
+          "lemma": "今",
+          "reading": "いま",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "지금"
+          ]
+        }
+      },
+      "wagahai-07:L557": {
+        "今": {
+          "lemma": "今",
+          "reading": "いま",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "지금"
+          ]
+        }
+      },
+      "wagahai-06:L221": {
+        "前": {
+          "lemma": "前",
+          "reading": "まえ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "전",
+            "이전"
+          ]
+        }
+      },
+      "wagahai-02:L566": {
+        "気": {
+          "lemma": "気",
+          "reading": "き",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "마음",
+            "기분"
+          ]
+        }
+      },
+      "wagahai-04:L300": {
+        "気": {
+          "lemma": "気",
+          "reading": "き",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "마음",
+            "기분"
+          ]
+        }
+      },
+      "wagahai-05:L473": {
+        "風": {
+          "lemma": "風",
+          "reading": "かぜ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "바람"
+          ]
+        }
+      },
+      "wagahai-02:L70": {
+        "方": {
+          "lemma": "方",
+          "reading": "ほう",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "쪽",
+            "편"
+          ]
+        },
+        "一人物": {
+          "lemma": "一人物",
+          "reading": "いちじんぶつ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "한 인물"
+          ]
+        }
+      },
+      "wagahai-10:L448": {
+        "方": {
+          "lemma": "方",
+          "reading": "かた",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "분"
+          ]
+        }
+      },
+      "wagahai-08:L161": {
+        "方": {
+          "lemma": "方",
+          "reading": "がた",
+          "pos_ko": "접미사",
+          "meanings_ko": [
+            "… 편"
+          ]
+        }
+      },
+      "wagahai-11:L249": {
+        "方": {
+          "lemma": "方",
+          "reading": "かた",
+          "pos_ko": "접미사",
+          "meanings_ko": [
+            "…댁"
+          ]
+        }
+      },
+      "wagahai-04:L382": {
+        "者": {
+          "lemma": "者",
+          "reading": "もの",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "사람",
+            "자"
+          ]
+        }
+      },
+      "wagahai-03:L42": {
+        "入っ": {
+          "lemma": "入る",
+          "reading": "いる",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "깊이 …하다"
+          ],
+          "surface_reading": "いっ"
+        }
+      },
+      "wagahai-01:L103": {
+        "間": {
+          "lemma": "間",
+          "reading": "あいだ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "동안",
+            "사이"
+          ]
+        }
+      },
+      "wagahai-08:L86": {
+        "間": {
+          "lemma": "間",
+          "reading": "あいだ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "동안",
+            "사이"
+          ]
+        }
+      },
+      "wagahai-07:L646": {
+        "後": {
+          "lemma": "後",
+          "reading": "のち",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "뒤",
+            "나중"
+          ]
+        }
+      },
+      "wagahai-02:L159": {
+        "本色": {
+          "lemma": "本色",
+          "reading": "ほんしょく",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "본색",
+            "참모습"
+          ]
+        }
+      },
+      "wagahai-03:L440": {
+        "大違": {
+          "lemma": "大違",
+          "reading": "おおちがい",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "큰 차이",
+            "딴판"
+          ]
+        }
+      },
+      "wagahai-08:L448": {
+        "数": {
+          "lemma": "数",
+          "reading": "かず",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "수"
+          ]
+        }
+      },
+      "wagahai-11:L440": {
+        "山": {
+          "lemma": "山",
+          "reading": "やま",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "산"
+          ]
+        }
+      },
+      "wagahai-10:L858": {
+        "構": {
+          "lemma": "構う",
+          "reading": "かまう",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "상관하다",
+            "신경 쓰다"
+          ],
+          "surface_reading": "かま"
+        }
+      },
+      "wagahai-10:L860": {
+        "構": {
+          "lemma": "構う",
+          "reading": "かまう",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "상관하다",
+            "신경 쓰다"
+          ],
+          "surface_reading": "かま"
+        }
+      },
+      "wagahai-11:L86": {
+        "抱い": {
+          "lemma": "抱く",
+          "reading": "だく",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "안다"
+          ],
+          "surface_reading": "だい"
+        }
+      },
+      "wagahai-11:L87": {
+        "抱い": {
+          "lemma": "抱く",
+          "reading": "だく",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "안다"
+          ],
+          "surface_reading": "だい"
+        }
+      },
+      "wagahai-02:L544": {
+        "床": {
+          "lemma": "床",
+          "reading": "とこ",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "도코노마 (객실 벽 쪽의 장식 공간)"
+          ]
+        }
+      },
+      "wagahai-08:L142": {
+        "魚": {
+          "lemma": "魚",
+          "reading": "うお",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "물고기"
+          ]
+        }
+      },
+      "wagahai-03:L24": {
+        "下": {
+          "lemma": "下",
+          "reading": "した",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "아래"
+          ]
+        }
+      },
+      "wagahai-02:L487": {
+        "鵝鳥": {
+          "lemma": "鵝鳥",
+          "reading": "がちょう",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "거위"
+          ]
+        }
+      },
+      "wagahai-10:L576": {
+        "勧工場": {
+          "lemma": "勧工場",
+          "reading": "かんこうば",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "상점가"
+          ]
+        }
+      },
+      "wagahai-06:L109": {
+        "両眼": {
+          "lemma": "両眼",
+          "reading": "りょうがん",
+          "pos_ko": "명사",
+          "meanings_ko": [
+            "두 눈"
+          ]
+        }
+      },
+      "wagahai-02:L423": {
+        "柔か": {
+          "lemma": "柔か",
+          "reading": "やわらか",
+          "pos_ko": "형용동사",
+          "meanings_ko": [
+            "부드러움"
+          ]
+        }
+      },
+      "wagahai-02:L335": {
+        "何": {
+          "lemma": "何",
+          "reading": "なに",
+          "pos_ko": "감탄사",
+          "meanings_ko": [
+            "아니",
+            "뭐"
+          ]
+        }
+      },
+      "wagahai-03:L145": {
+        "何": {
+          "lemma": "何",
+          "reading": "なに",
+          "pos_ko": "감탄사",
+          "meanings_ko": [
+            "아니",
+            "뭐"
+          ]
+        }
+      },
+      "wagahai-04:L11": {
+        "何": {
+          "lemma": "何",
+          "reading": "なに",
+          "pos_ko": "감탄사",
+          "meanings_ko": [
+            "아니",
+            "뭐"
+          ]
+        }
+      },
+      "wagahai-08:L632": {
+        "何": {
+          "lemma": "何",
+          "reading": "なに",
+          "pos_ko": "감탄사",
+          "meanings_ko": [
+            "아니",
+            "뭐"
+          ]
+        }
+      },
+      "wagahai-10:L848": {
+        "何": {
+          "lemma": "何",
+          "reading": "なに",
+          "pos_ko": "감탄사",
+          "meanings_ko": [
+            "아니",
+            "뭐"
+          ]
+        }
+      },
+      "wagahai-02:L255": {
+        "何等": {
+          "lemma": "何等",
+          "reading": "なんら",
+          "pos_ko": "부사",
+          "meanings_ko": [
+            "아무런"
           ]
         }
       }

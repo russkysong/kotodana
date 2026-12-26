@@ -17,10 +17,8 @@ PHRASE_ENTRIES_KEY = "phrase_entries"
 ENDING_ENTRIES_KEY = "ending_entries"
 COMPOUND_ALLOWLIST_NAME = "jmdict_compound_allowlist.json"
 COMMON_LAYER_NAME = "common_words_ko.json"
-CONTEXT_LAYER_NAME = "glossary_context_ko.json"
 WORLDVIEW_LAYER_NAME = "glossary_worldview_ko.json"
 OPEN_LAYER_NAME = "glossary_open_ko.json"
-OCCURRENCE_OVERRIDES_KEY = "occurrence_overrides"
 EXISTENCE_AUTO_LEMMA = "在る"
 EXISTENCE_KANA_LEMMAS = frozenset({"ある", "有る"})
 POS_KO = {
@@ -115,17 +113,6 @@ def _span_identities(span: LearningSpan, canonical_reading: str) -> list[str]:
     return identities
 
 
-def occurrence_key(
-    chapter_key: str,
-    paragraph_id: str,
-    surface: str,
-    lemma: str,
-    index: int,
-) -> str:
-    """Return the persistent identity for one learning span inside a paragraph."""
-    return "\u241f".join((chapter_key, paragraph_id, surface, lemma, str(index)))
-
-
 class GlossaryStore:
     # Per-work extras a work's builder may set (build_wagahai does):
     # name_notes: surface → (Korean note, kind) for the name list,
@@ -143,7 +130,6 @@ class GlossaryStore:
         automatic: Mapping[str, Any],
         compound_entries: Mapping[str, Mapping[str, Any]] | None = None,
         jlpt: Mapping[str, Any] | None = None,
-        context: Mapping[str, Any] | None = None,
         worldview: Mapping[str, Any] | None = None,
         open_layer: Mapping[str, Any] | None = None,
     ):
@@ -186,10 +172,6 @@ class GlossaryStore:
             reading: entries[0] for reading, entries in kanji_readings.items() if len(entries) == 1
         }
         self._jlpt_by_unique_lemma = _unique_lemma_index(jlpt_entries)
-        context_entries, context_overrides = _load_context(context or {})
-        self._context_by_key = context_entries
-        self._context_by_occurrence = context_overrides
-        self._context_by_unique_lemma = _unique_lemma_index(context_entries)
         self._open_by_key = _load_records(open_layer or {}, expected_status="auto")
         self.phrase_entries = {**jlpt_phrases, **worldview_phrases, **verified_phrases}
         self.compound_entries = {
@@ -208,13 +190,6 @@ class GlossaryStore:
         if not isinstance(compound_entries, Mapping):
             raise ValueError("compound allowlist must be an object")
         jlpt_payload = _data_layer(verified_path, COMMON_LAYER_NAME)
-        context_path = verified_path.with_name(CONTEXT_LAYER_NAME)
-        context_payload: Mapping[str, Any] = {}
-        if context_path.exists():
-            loaded_context = json.loads(context_path.read_text(encoding="utf-8"))
-            if not isinstance(loaded_context, Mapping):
-                raise ValueError("context glossary data must be an object")
-            context_payload = loaded_context
         worldview_path = verified_path.with_name(WORLDVIEW_LAYER_NAME)
         worldview_payload: Mapping[str, Any] = {}
         if worldview_path.exists():
@@ -235,15 +210,12 @@ class GlossaryStore:
             json.loads(automatic_path.read_text(encoding="utf-8")) if automatic_path.exists() else {},
             compound_entries,
             jlpt_payload,
-            context_payload,
             worldview_payload,
             _data_layer(verified_path, OPEN_LAYER_NAME).get(RECORDS_KEY, {}),
         )
 
-    def resolve(
-        self, span: LearningSpan, occurrence_key: str | None = None
-    ) -> GlossaryEntry:
-        entry = self._resolve(span, occurrence_key)
+    def resolve(self, span: LearningSpan) -> GlossaryEntry:
+        entry = self._resolve(span)
         if not is_katakana_spelling(span):
             return entry
         from japanese_analyzer import KANJI_PATTERN
@@ -274,9 +246,7 @@ class GlossaryStore:
                     return entry
         return None
 
-    def _resolve(
-        self, span: LearningSpan, occurrence_key: str | None = None
-    ) -> GlossaryEntry:
+    def _resolve(self, span: LearningSpan) -> GlossaryEntry:
         if entry := self._verified_by_surface.get(span.surface):
             return entry
         if span.pos[:1] == ("接尾辞",) and (
@@ -289,15 +259,6 @@ class GlossaryStore:
         for identity in identities:
             if entry := self._verified_by_key.get(identity):
                 return entry
-        if occurrence_key and (
-            entry := self._context_by_occurrence.get(occurrence_key)
-        ):
-            return entry
-        for identity in identities:
-            if entry := self._context_by_key.get(identity):
-                return entry
-        if entry := self._context_by_unique_lemma.get(normalized_word(span.lemma)):
-            return entry
         for identity in identities:
             if entry := self._jlpt_by_key.get(identity):
                 return entry
@@ -424,21 +385,6 @@ def _load_jlpt(
     return (
         _load_records(entries_payload, expected_status="jlpt"),
         {str(surface): dict(record) for surface, record in phrase_payload.items()},
-    )
-
-
-def _load_context(
-    payload: Mapping[str, Any],
-) -> tuple[dict[str, GlossaryEntry], dict[str, GlossaryEntry]]:
-    entries_payload = payload.get(RECORDS_KEY, {})
-    overrides_payload = payload.get(OCCURRENCE_OVERRIDES_KEY, {})
-    if not isinstance(entries_payload, Mapping) or not isinstance(
-        overrides_payload, Mapping
-    ):
-        raise ValueError("context glossary metadata must be objects")
-    return (
-        _load_records(entries_payload, expected_status="jlpt"),
-        _load_records(overrides_payload, expected_status="jlpt"),
     )
 
 

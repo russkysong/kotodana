@@ -50,6 +50,16 @@ def test_rule_merges_words_into_one():
     assert [(s.surface, s.lemma, s.reading, s.pos) for s in result] == [("未だ", "未だ", "いまだ", ("副詞",))]
 
 
+def test_whole_word_rule_leaves_a_longer_word_alone():
+    rules = ({"match": "人", "reading": "じん", "before": ["西洋"], "whole_word": True},)
+    tokens = (token("西洋", "せいよう", 0), token("人", "にん", 2))
+    joined = apply_reading_overrides("西洋人", [span("西洋人", "せいようじん", 0)], tokens, rules=rules)
+    assert [(s.surface, s.reading) for s in joined] == [("西洋人", "せいようじん")]
+    apart = apply_reading_overrides(
+        "西洋人", [span("西洋", "せいよう", 0), span("人", "にん", 2)], tokens, rules=rules)
+    assert [(s.surface, s.reading) for s in apart] == [("西洋", "せいよう"), ("人", "じん")]
+
+
 def test_rule_skips_names():
     rules = ({"match": "表", "reading": "おもて"},)
     tokens = (token("表", "ひょう", 0),)

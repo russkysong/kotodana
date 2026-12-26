@@ -8,7 +8,7 @@ Kotodana (ことだな) is a website for reading Japanese classics with furigana
 
 ## What it is for
 
-Kotodana is for reading whole Japanese books with Korean meanings. Looking up every unknown word breaks up the reading, so the reading and meaning of each word are already on the page.
+Kotodana is for Korean speakers learning Japanese who want to read whole books. Looking up every unknown word breaks up the reading, so the reading and meaning of each word are already on the page.
 
 The shelf has eight books by four authors, all from [Aozora Bunko](https://www.aozora.gr.jp/):
 
@@ -33,7 +33,7 @@ There is no account and nothing to install. You can:
 Python scripts build every page ahead of time. The website is plain HTML files with no server program behind it.
 
 1. **Text.** The script reads the book's file from Aozora Bunko and splits it into chapters, paragraphs and sentences. Kanji that Aozora Bunko shows only as pictures appear as ※.
-2. **Words.** [SudachiPy](https://github.com/WorksApplications/SudachiPy) divides each sentence into words. Extra rules join pieces that belong together and separate pieces that do not. Across the eight books there are 145,486 words to tap, 19,504 of them different.
+2. **Words.** [SudachiPy](https://github.com/WorksApplications/SudachiPy) divides each sentence into words. Extra rules join pieces that belong together and separate pieces that do not. Across the eight books there are 145,439 words to tap, 19,520 of them different.
 3. **Readings.** Where the book prints its own furigana, that reading is used. Other readings come from SudachiPy, with corrections for words whose reading depends on the sentence, such as 表, which can be おもて or ひょう.
 4. **Meanings.** A note written for one place in one book comes first. After that the script looks in Kotodana's own word lists, and then in Korean entries made from open dictionaries.
 5. **Page.** The script writes the finished page, including the word cards. A second script copies it to the website folder.
@@ -57,6 +57,8 @@ Most of the other cards were written while going through the eight books, for wo
 Automatic tests run on the finished pages. They fail if a word in a book has no meaning, or if a card differs from the last version that was read and accepted.
 
 They do not prove that a meaning is right. A word can have a card with the wrong sense for its sentence, and old texts have many words with more than one reading.
+
+If you find a mistake, such as a wrong reading or meaning, please [open an issue on GitHub](https://github.com/russkysong/kotodana/issues) with the book, the chapter and the word.
 
 ## Sources and licences
 

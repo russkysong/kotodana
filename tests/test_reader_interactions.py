@@ -215,27 +215,5 @@ class ReaderInteractionContractTests(unittest.TestCase):
         self.assertNotIn("openGlossary", handler)
 
 
-@unittest.skipUnless(
-    (ROOT / "scripts" / "reader_sources.json").is_file() and (ROOT / "library-reader.html").is_file(),
-    "local chapter library",
-)
-class LibraryInteractionContractTests(unittest.TestCase):
-    def test_library_persists_last_reader_and_collapses_route_groups(self):
-        from build_readers import build_main_library
-
-        html = build_main_library(ROOT).read_text(encoding="utf-8")
-
-        self.assertIn("const LAST_READER_KEY = 'reader-last-reader-v1'", html)
-        self.assertIn("localStorage.setItem(LAST_READER_KEY, link.getAttribute('href'))", html)
-        self.assertIn("localStorage.getItem(LAST_READER_KEY)", html)
-        self.assertIn("link.getAttribute('href') === saved", html)
-        self.assertIn("link.dataset.readerId === saved", html)
-        self.assertIn("classList.toggle('is-collapsed'", html)
-        self.assertIn("querySelector('.route-toggle')", html)
-        self.assertIn("aria-expanded", html)
-        self.assertIn("expandOnly(restored.closest('.route-group'))", html)
-        self.assertIn("textContent === 'プロローグ'", html)
-
-
 if __name__ == "__main__":
     unittest.main()

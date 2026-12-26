@@ -12,6 +12,7 @@ from bs4 import BeautifulSoup, NavigableString
 from book_layer import join_noted_runs, phrase_entries_for, split_noted_runs
 from glossary_models import GlossaryEntry, LearningSpan
 from vocal_sounds import is_vocal_sound
+from counter_readings import apply_counter_readings
 from kana_neighbor import neighbor_match, promoted_spans
 from reading_overrides import (
     SOURCE_RUBY_CLOSE,
@@ -21,7 +22,7 @@ from reading_overrides import (
     apply_source_readings,
     split_source_ruby,
 )
-from glossary_store import GlossaryStore, known_word_key, normalized_word, occurrence_key
+from glossary_store import GlossaryStore, known_word_key, normalized_word
 from japanese_analyzer import (
     JAPANESE_PATTERN,
     KANJI_PATTERN,
@@ -31,7 +32,6 @@ from japanese_analyzer import (
     katakana_to_hiragana,
 )
 from character_names import (
-    character_name_html,
     character_name_spans,
     default_character_names,
 )
@@ -39,9 +39,6 @@ from character_names import (
 
 # Work id of a chapter built on its own; a "reader" group in character_names.json supplies its names.
 DEFAULT_WORK_ID = "reader"
-PROLOGUE_CHAPTER_KEY = "prologue"
-PROLOGUE_SOURCE_DIRECTORY = Path("sources") / "main-story"
-COVERAGE_REPORT_PATH = Path("output") / "glossary-coverage.json"
 FILTERED_FRAGMENT_EXAMPLE_LIMIT = 20
 NOVEL_BODY_TEXT_SELECTOR = ".p-novel__body .p-novel__text"
 EASY_JLPT_LEVELS = frozenset({"N5", "N4"})
@@ -455,7 +452,6 @@ def annotate_text(
         text, source_readings = split_source_ruby(text)
     pieces: list[str] = []
     cursor = 0
-    index_counts: dict[tuple[str, str], int] = {}
     tokens = analyzer.tokenize(text)
     boundaries = {0, len(text)}
     for token in tokens:
@@ -501,6 +497,7 @@ def annotate_text(
         spans = join_noted_runs(text, spans, tokens, sentence_notes, claimed)
         joined = [(span.start, span.end) for span in spans if (span.start, span.end) not in before]
     spans = apply_reading_overrides(text, spans, tokens, [*claimed, *joined])
+    spans = apply_counter_readings(text, spans)
     if source_readings:
         whole = spans
         spans = apply_source_readings(text, whole, tokens, source_readings, claimed)
@@ -556,19 +553,7 @@ def annotate_text(
             )
             cursor = span.end
             continue
-        pair = (span.surface, span.lemma)
-        index = index_counts.get(pair, 0)
-        index_counts[pair] = index + 1
-        entry = store.resolve(
-            span,
-            occurrence_key=occurrence_key(
-                chapter_key,
-                paragraph_id,
-                span.surface,
-                span.lemma,
-                index,
-            ),
-        )
+        entry = store.resolve(span)
         forced_category = None
         match = neighbor_match(text, span, tokens)
         # 余/よ is already an automatic entry, and that entry mixes “other” with “I”.
@@ -710,12 +695,6 @@ def annotate_fragment(
     return soup.decode_contents()
 
 
-def load_manifest(root: Path) -> dict:
-    return json.loads(
-        (root / "scripts" / "reader_sources.json").read_text(encoding="utf-8")
-    )
-
-
 def load_glossary_store(root: Path, work_id: str = DEFAULT_WORK_ID) -> GlossaryStore:
     return GlossaryStore.from_files(
         root / "scripts" / "glossary_verified_ko.json",
@@ -769,7 +748,7 @@ def render_reader(
     )
     article = (
         '<article id="reading-area" class="novel" aria-labelledby="chapter-title">\n'
-        f'  <p class="eyebrow">{html.escape(reader_eyebrow(entry, chapter.title))}</p>\n'
+        f'  <p class="eyebrow">{html.escape(f"{entry['route_group']} · {entry['route_note']}")}</p>\n'
         f'  <h1 id="chapter-title">{annotated_title}</h1>\n'
         '  <div id="novel-body">\n'
         + "\n".join(rendered_paragraphs)
@@ -799,349 +778,3 @@ def render_reader(
     if (title_count, source_count, article_count) != (1, 1, 1):
         raise ValueError("Reader template did not contain the expected title, source link, and article")
     return result
-
-
-def build_all(root: Path) -> list[Path]:
-    manifest = load_manifest(root)
-    store = load_glossary_store(root)
-    analyzer = SudachiAnalyzer()
-    coverage = CoverageReport()
-    template = (root / "prologue-reader.html").read_text(encoding="utf-8")
-    output_directory = root / "output"
-    output_directory.mkdir(parents=True, exist_ok=True)
-
-    generated: list[Path] = []
-    total = len(manifest["readers"])
-    for index, entry in enumerate(manifest["readers"], 1):
-        print(f"[{index}/{total}] {entry['chapter_key']}", flush=True)
-        chapter = extract_chapter(root / "sources" / entry["source_file"])
-        if chapter.title != entry["title"] or chapter.source_url != entry["source_url"]:
-            raise ValueError(f"Manifest metadata does not match source: {entry['source_file']}")
-        output_path = output_directory / entry["output_file"]
-        output_path.write_text(
-            render_reader(
-                template,
-                chapter,
-                entry,
-                analyzer,
-                store,
-                coverage,
-            ),
-            encoding="utf-8",
-        )
-        generated.append(output_path)
-    generated.append(
-        build_enhanced_prologue(
-            root,
-            analyzer=analyzer,
-            store=store,
-            coverage=coverage,
-        )
-    )
-    write_coverage_report(root, coverage)
-    return generated
-
-
-def write_coverage_report(root: Path, coverage: CoverageReport) -> Path:
-    report = coverage.to_dict()
-    if (
-        report["eligible_occurrences"]
-        != report["verified_occurrences"]
-        + report["auto_occurrences"]
-        + report["jlpt_occurrences"]
-        + report["lookup_occurrences"]
-    ):
-        raise ValueError("Coverage status occurrences do not equal eligible occurrences")
-    if report["eligible_occurrences"] != sum(
-        chapter["eligible_occurrences"]
-        for chapter in report["chapters"].values()
-    ):
-        raise ValueError("Coverage chapter occurrences do not equal eligible occurrences")
-
-    output_path = root / COVERAGE_REPORT_PATH
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    temporary_path = output_path.parent / f".{output_path.name}.tmp"
-    serialized = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
-    temporary_path.write_text(serialized, encoding="utf-8")
-    json.loads(temporary_path.read_text(encoding="utf-8"))
-    temporary_path.replace(output_path)
-    return output_path
-
-
-CHAPTER_GROUP_PATTERN = re.compile(r"^(第[一二三四五六七八九十]+章)")
-
-
-def prologue_source(root: Path) -> Path:
-    source_paths = sorted((root / PROLOGUE_SOURCE_DIRECTORY).glob("*.html"))
-    if len(source_paths) != 1:
-        raise ValueError("Expected exactly one original prologue source")
-    return source_paths[0]
-
-
-def prologue_library_entry(root: Path) -> dict:
-    return {
-        "chapter_key": PROLOGUE_CHAPTER_KEY,
-        "output_file": "prologue-reader.html",
-        "title": extract_chapter(prologue_source(root)).title,
-    }
-
-
-def main_story_group_name(title: str) -> str:
-    if title.startswith("プロローグ"):
-        return "プロローグ"
-    match = CHAPTER_GROUP_PATTERN.match(title)
-    if match:
-        return match.group(1)
-    if title.startswith("番外編"):
-        return "番外編"
-    if title.startswith("特別編"):
-        return "特別編"
-    raise ValueError(f"Unsupported main-story title for sidebar grouping: {title}")
-
-
-def reader_eyebrow(entry: dict, title: str) -> str:
-    if entry.get("category") == "main-story" or entry.get("chapter_key") == "prologue":
-        note = f"{main_story_group_name(title)} · 원문 순서"
-    else:
-        note = entry["route_note"]
-    return f"{entry['route_group']} · {note}"
-
-
-def render_route_group(
-    group_name: str,
-    entries: list[dict],
-    *,
-    kind_label: str,
-    note: str | None = None,
-    expanded: bool = False,
-) -> list[str]:
-    collapsed_class = "" if expanded else " is-collapsed"
-    aria_expanded = "true" if expanded else "false"
-    parts = [
-        f'<section class="route-group{collapsed_class}">',
-        (
-            f'<h3><button type="button" class="route-toggle" aria-expanded="{aria_expanded}">'
-            f'{html.escape(group_name)}</button></h3>'
-        ),
-    ]
-    if note:
-        parts.append(f'<p class="route-note">{note}</p>')
-    parts.append('<ol>')
-    for entry in entries:
-        current_attr = (
-            ' aria-current="page"' if entry["chapter_key"] == "prologue" else ""
-        )
-        parts.extend([
-            '<li>',
-            f'<a class="reader-link" data-reader-id="{html.escape(entry["chapter_key"], quote=True)}" '
-            f'href="{html.escape(entry["output_file"], quote=True)}" target="reader-frame"{current_attr}>',
-            f'<span class="chapter-kind">{html.escape(kind_label)}</span>',
-            f'<span class="chapter-title">{html.escape(entry["title"])}</span>',
-            '</a>',
-            '</li>',
-        ])
-    parts.extend(['</ol>', '</section>'])
-    return parts
-
-
-LIBRARY_SCRIPT = """<script>
-    (() => {
-      const LAST_READER_KEY = 'reader-last-reader-v1';
-      const body = document.body;
-      const toggle = document.getElementById('library-toggle');
-      const frame = document.getElementById('reader-frame');
-      const links = [...document.querySelectorAll('.reader-link')];
-      const groups = [...document.querySelectorAll('.route-group')];
-      if (window.location.protocol === 'file:') {
-        document.getElementById('storage-mode-warning').hidden = false;
-      }
-      const setGroupOpen = (group, open) => {
-        group.classList.toggle('is-collapsed', !open);
-        const button = group.querySelector('.route-toggle');
-        if (button) button.setAttribute('aria-expanded', String(open));
-      };
-      const expandOnly = (group) => {
-        groups.forEach((item) => setGroupOpen(item, item === group));
-      };
-      const selectReader = (link) => {
-        links.forEach((item) => item.removeAttribute('aria-current'));
-        link.setAttribute('aria-current', 'page');
-        frame.src = link.getAttribute('href');
-        document.title = `${link.textContent.trim()} · Kotodana`;
-        try { localStorage.setItem(LAST_READER_KEY, link.getAttribute('href')); } catch (error) {}
-        if (window.innerWidth <= 760) {
-          body.classList.add('sidebar-closed');
-          toggle.setAttribute('aria-expanded', 'false');
-        }
-      };
-      links.forEach((link) => link.addEventListener('click', (event) => {
-        event.preventDefault();
-        selectReader(link);
-      }));
-      groups.forEach((group) => {
-        const button = group.querySelector('.route-toggle');
-        if (!button) return;
-        button.addEventListener('click', () => {
-          setGroupOpen(group, group.classList.contains('is-collapsed'));
-        });
-      });
-      document.querySelector('.reader-stage').addEventListener('click', () => {
-        if (window.innerWidth > 760 || body.classList.contains('sidebar-closed')) return;
-        body.classList.add('sidebar-closed');
-        toggle.setAttribute('aria-expanded', 'false');
-      });
-      toggle.addEventListener('click', () => {
-        const closed = body.classList.toggle('sidebar-closed');
-        toggle.setAttribute('aria-expanded', String(!closed));
-      });
-      if (window.innerWidth <= 760) {
-        body.classList.add('sidebar-closed');
-        toggle.setAttribute('aria-expanded', 'false');
-      }
-      let saved = null;
-      try { saved = localStorage.getItem(LAST_READER_KEY); } catch (error) {}
-      const restored = saved && links.find((link) => (
-        link.getAttribute('href') === saved || link.dataset.readerId === saved
-      ));
-      if (restored) {
-        selectReader(restored);
-        expandOnly(restored.closest('.route-group'));
-      } else {
-        expandOnly(groups.find((group) => (
-          group.querySelector('.route-toggle')?.textContent === 'プロローグ'
-        )) || groups[0]);
-      }
-    })();
-  </script>"""
-
-
-def build_main_library(root: Path) -> Path:
-    manifest = load_manifest(root)
-    main_story_entries = [
-        entry for entry in manifest["readers"]
-        if entry.get("category") == "main-story"
-    ]
-    main_groups: dict[str, list[dict]] = {}
-    for entry in (prologue_library_entry(root), *main_story_entries):
-        main_groups.setdefault(main_story_group_name(entry["title"]), []).append(entry)
-    route_groups: dict[str, list[dict]] = {}
-    for entry in manifest["readers"]:
-        if entry.get("category") != "if-route-reading":
-            continue
-        route_groups.setdefault(entry["route_group"], []).append(entry)
-
-    nav_parts = [
-        '<nav class="library-nav">',
-        '<section class="library-category" data-category="main-story">',
-        '<h2>本編 / Main Story</h2>',
-    ]
-    for group_name, entries in main_groups.items():
-        nav_parts.extend(render_route_group(
-            group_name,
-            entries,
-            kind_label="本編",
-            expanded=group_name == "プロローグ",
-        ))
-    nav_parts.extend([
-        '</section>',
-        '<section class="library-category" data-category="if-route-reading">',
-        '<h2>IF Route Reading Paths</h2>',
-    ])
-    for route_name, entries in route_groups.items():
-        nav_parts.extend(render_route_group(
-            route_name,
-            entries,
-            kind_label="本編 · checkpoint",
-            note="선택한 IF 분기 관련 본편 · 원문 순서",
-        ))
-    nav_parts.extend(['</section>', '</nav>'])
-    navigation = "".join(nav_parts)
-
-    template = (root / "library-reader.html").read_text(encoding="utf-8")
-    result, nav_count = re.subn(
-        r'<nav(?:\s+class="library-nav")?>.*?</nav>',
-        navigation,
-        template,
-        count=1,
-        flags=re.DOTALL,
-    )
-    if nav_count != 1:
-        raise ValueError("Main reader template did not contain one navigation element")
-
-    extra_styles = """
-    .route-group { margin: .8rem 0 1.15rem; padding: .8rem .55rem .55rem; border: 1px solid var(--line); border-radius: .7rem; background: rgb(255 255 255 / 2%); }
-    .route-group h3 { margin: 0; color: var(--ink); font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: .82rem; font-weight: 600; line-height: 1.5; }
-    .route-note { margin: .28rem 0 .45rem; color: var(--muted); font-size: .65rem; line-height: 1.45; }
-    .chapter-kind, .chapter-title { display: block; }
-    .chapter-kind { margin-bottom: .15rem; color: var(--muted); font-family: "Avenir Next", "Hiragino Sans", sans-serif; font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; }
-    .reader-link[aria-current="page"] .chapter-kind { color: var(--focus); }
-"""
-    collapse_styles = """
-    .route-group.is-collapsed ol, .route-group.is-collapsed .route-note { display: none; }
-    .route-toggle { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-"""
-    style_marker = "    .library-category ol { margin: 0; padding: 0; list-style: none; }\n"
-    if ".route-group {" not in result:
-        if style_marker not in result:
-            raise ValueError("Main reader template did not contain the navigation style marker")
-        result = result.replace(style_marker, style_marker + extra_styles, 1)
-    collapse_marker = "    .reader-link[aria-current=\"page\"] .chapter-kind { color: var(--focus); }\n"
-    if ".route-group.is-collapsed" not in result:
-        if collapse_marker not in result:
-            raise ValueError("Main reader template did not contain the route-group style marker")
-        result = result.replace(collapse_marker, collapse_marker + collapse_styles, 1)
-    result, script_count = re.subn(
-        r"<script>.*?</script>",
-        lambda _match: LIBRARY_SCRIPT,
-        result,
-        count=1,
-        flags=re.DOTALL,
-    )
-    if script_count != 1:
-        raise ValueError("Main reader template did not contain one library script")
-
-    output_path = root / "output" / "library-reader.html"
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(result, encoding="utf-8")
-    return output_path
-
-
-def build_enhanced_prologue(
-    root: Path,
-    *,
-    analyzer: SudachiAnalyzer | None = None,
-    store: GlossaryStore | None = None,
-    coverage: CoverageReport | None = None,
-) -> Path:
-    chapter = extract_chapter(prologue_source(root))
-    template = (root / "prologue-reader.html").read_text(encoding="utf-8")
-    chapter_entry = {
-        "chapter_key": PROLOGUE_CHAPTER_KEY,
-        "source_url": chapter.source_url,
-        "route_group": "本編 / Main Story",
-        "route_note": "プロローグ · 원문 순서",
-    }
-    result = render_reader(
-        template,
-        chapter,
-        chapter_entry,
-        analyzer or SudachiAnalyzer(),
-        store or load_glossary_store(root),
-        coverage or CoverageReport(),
-    )
-    output_path = root / "output" / "prologue-reader.html"
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(result, encoding="utf-8")
-    return output_path
-
-
-if __name__ == "__main__":
-    project_root = Path(__file__).resolve().parents[1]
-    manifest = project_root / "scripts" / "reader_sources.json"
-    if not manifest.is_file():
-        raise SystemExit(
-            "Bulk library build needs a local scripts/reader_sources.json. "
-            "For one chapter, use: python scripts/build_reader.py path/to/chapter.html"
-        )
-    build_all(project_root)
-    build_main_library(project_root)

@@ -25,7 +25,6 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from glossary_context import _sense_kind  # noqa: E402
 from glossary_store import known_word_key, pos_label_ko  # noqa: E402
 
 CACHE = ROOT / "output" / "dict-cache"
@@ -479,6 +478,15 @@ def translate(jobs: list[tuple[str, str]]) -> dict[tuple[str, str], str]:
     return {pair: cache[f"{pair[0]}\n{pair[1]}"] for pair in jobs if f"{pair[0]}\n{pair[1]}" in cache}
 
 
+def _is_general_sense(meaning: str) -> bool:
+    """A plain meaning, not a grammar note (…을 나타냄), a template (~로) or a labelled special use."""
+    return not (
+        any(mark in meaning for mark in ("나타냄", "문어", "겠니", "～", "~로"))
+        or meaning == "않니"
+        or meaning.startswith(("~", "(", "（"))
+    )
+
+
 def polish(text: str) -> list[str]:
     text = text.strip().strip("。.").strip()
     text = text.replace("서양풍", "서양식").replace("지칭하는 말", "가리키는 말")
@@ -489,7 +497,7 @@ def polish(text: str) -> list[str]:
         part = part.strip().strip("。.").strip()
         if part and any("가" <= ch <= "힣" for ch in part) and part not in meanings:
             meanings.append(part)
-    general = [meaning for meaning in meanings if _sense_kind(meaning) == "general"]
+    general = [meaning for meaning in meanings if _is_general_sense(meaning)]
     return general or meanings
 
 
@@ -555,7 +563,6 @@ def patch_credit(text: str) -> str:
 def patch_pages(entries: dict[str, dict]) -> int:
     updated = 0
     pages = [
-        ROOT / "examples" / "book-reader-template.html",
         ROOT / "examples" / "reader-template.html",
         *sorted((ROOT / "site").glob("*.html")),
         *sorted((ROOT / "output").glob("*.html")),

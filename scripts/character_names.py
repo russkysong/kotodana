@@ -4,9 +4,6 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-from japanese_analyzer import KANJI_PATTERN
-import html as html_module
-
 
 def _name_groups(payload: dict, work_id: str | None) -> list:
     if work_id is None:
@@ -102,16 +99,3 @@ def _aligned_name_span(
     if prefix_reading is None:
         return None
     return (start, aligned_end, prefix, prefix_reading)
-
-
-def character_name_html(
-    surface: str,
-    reading: str,
-    css_class: str = "character-name",
-) -> str:
-    escaped = html_module.escape(surface)
-    if reading and KANJI_PATTERN.search(surface):
-        content = f"<ruby>{escaped}<rt>{html_module.escape(reading)}</rt></ruby>"
-    else:
-        content = escaped
-    return f'<span class="{css_class}">{content}</span>'
