@@ -9,6 +9,9 @@ scripts/glossary_auto_ko.json
 scripts/jlpt_ko.json
 scripts/jmdict_compound_allowlist.json
 
+# Words that must not reach the website; the list itself stays private.
+scripts/private_names.txt
+
 # Python and tooling
 .venv/
 __pycache__/

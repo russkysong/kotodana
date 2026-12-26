@@ -108,8 +108,20 @@ def english_ui(text: str, name: str) -> str:
     return text
 
 
-# Words that must never reach the public site.
-PRIVATE_MARKERS = ("library-reader", "works.html")
+# Links that must never reach the public site.
+PRIVATE_LINKS = ("library-reader", "works.html")
+PRIVATE_NAMES_PATH = Path(__file__).with_name("private_names.txt")
+
+
+def private_markers(path: Path = PRIVATE_NAMES_PATH) -> tuple[str, ...]:
+    # The names are private too, so the list is git-ignored. Without it the check
+    # could pass a page it should stop, so publishing refuses to run.
+    if not path.is_file():
+        raise FileNotFoundError(
+            f"{path} is missing: list words that must not be published, one per line (it may be empty)"
+        )
+    names = (line.strip() for line in path.read_text(encoding="utf-8").splitlines())
+    return (*PRIVATE_LINKS, *(name for name in names if name))
 
 
 def public_pages(output: Path, work_id: str) -> list[Path]:
@@ -119,7 +131,7 @@ def public_pages(output: Path, work_id: str) -> list[Path]:
     return pages
 
 
-def publish_page(source: Path, dest: Path) -> Path:
+def publish_page(source: Path, dest: Path, markers: tuple[str, ...]) -> Path:
     text = source.read_text(encoding="utf-8")
     # The library's back link points at the private works hub; on Kotodana it is the shelf.
     text = text.replace('<a class="works-link" href="works.html">Works</a>',
@@ -142,7 +154,7 @@ def publish_page(source: Path, dest: Path) -> Path:
     # Chapter titles carry the private reader's name; on the public site it is Kotodana.
     text = re.sub(r"(<title>[^<]*?) · 学習リーダー</title>", r"\1 · ことだな</title>", text, count=1)
     text = english_ui(text, source.name)
-    leaks = [marker for marker in PRIVATE_MARKERS if marker in text]
+    leaks = [marker for marker in markers if marker in text]
     if leaks:
         raise ValueError(f"{source.name} mentions private works: {leaks}")
     target = dest / source.name
@@ -151,12 +163,13 @@ def publish_page(source: Path, dest: Path) -> Path:
 
 
 def publish(root: Path, dest: Path) -> list[Path]:
+    markers = private_markers()
     dest.mkdir(parents=True, exist_ok=True)
     written = []
     for work_id in PUBLIC_WORKS:
         for stale in dest.glob(f"{work_id}-*reader.html"):
             stale.unlink()
-        written += [publish_page(path, dest) for path in public_pages(root / "output", work_id)]
+        written += [publish_page(path, dest, markers) for path in public_pages(root / "output", work_id)]
     (dest / "data").mkdir(exist_ok=True)
     shutil.copy2(root / "data" / "JMDICT-LICENSE.txt", dest / "data" / "JMDICT-LICENSE.txt")
     return written

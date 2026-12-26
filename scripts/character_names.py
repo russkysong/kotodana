@@ -8,16 +8,10 @@ from japanese_analyzer import KANJI_PATTERN
 import html as html_module
 
 
-SHARED_CHARACTER_WORKS = {
-    "game3": ("game2",),
-}
-
-
 def _name_groups(payload: dict, work_id: str | None) -> list:
     if work_id is None:
         return list(payload.values())
-    keys = [*SHARED_CHARACTER_WORKS.get(work_id, ()), work_id]
-    return [payload.get(key, []) for key in keys]
+    return [payload.get(work_id, [])]
 
 
 def load_character_names(path: Path, work_id: str | None = None) -> dict[str, str]:

@@ -3,15 +3,48 @@
 Voice stays on the offline (local) copy. The online site gets voice only if a
 voice good enough to ship exists; the browser's built-in voice is not.
 """
+import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 SITE = Path(__file__).resolve().parents[1] / "site"
-PRIVATE_MARKERS = ("library-reader", "works.html")
+ROOT = SITE.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from publish_site import PRIVATE_LINKS, PRIVATE_NAMES_PATH, private_markers, publish, publish_page  # noqa: E402
+
+# A public clone has no list of private names, so only the links are checked there.
+PRIVATE_MARKERS = private_markers() if PRIVATE_NAMES_PATH.is_file() else PRIVATE_LINKS
 
 
 def site_pages() -> list[Path]:
     return sorted(SITE.glob("*.html")) if SITE.is_dir() else []
+
+
+class PrivateNamesTests(unittest.TestCase):
+    def test_a_listed_name_stops_the_page(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            names = Path(tmp) / "names.txt"
+            names.write_text("秘密の本\n\n", encoding="utf-8")
+            markers = private_markers(names)
+            self.assertEqual(markers, (*PRIVATE_LINKS, "秘密の本"))
+            page = Path(tmp) / "a-reader.html"
+            page.write_text("<html><head><title>a</title></head><body>秘密の本</body></html>", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "秘密の本"):
+                publish_page(page, Path(tmp) / "site", markers)
+
+    def test_no_list_stops_publishing_before_pages_are_removed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            old = root / "site" / "wagahai-reader.html"
+            old.parent.mkdir()
+            old.write_text("old", encoding="utf-8")
+            with mock.patch("publish_site.private_markers", side_effect=lambda: private_markers(root / "none.txt")):
+                with self.assertRaises(FileNotFoundError):
+                    publish(root, root / "site")
+            self.assertTrue(old.is_file())
 
 
 class PublicSiteTests(unittest.TestCase):
@@ -94,7 +127,6 @@ if __name__ == "__main__":
     unittest.main()
 
 
-ROOT = SITE.parent
 # Spelled in parts so this file passes its own check.
 GAME_NAMES = ("re" + "zero", "リゼ" + "ロ")
 
