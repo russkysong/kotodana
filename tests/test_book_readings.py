@@ -33,9 +33,17 @@ READINGS = [
     ("kokoro-10", "L401", "外", ["ほか", "ほか"], "그 외"),
     ("botchan-11", "L103", "今日", ["きょう"], "오늘"),
     ("cha-no-hon-03", "L147", "魚", ["うお", "うお"], "물고기"),
+    ("wagahai-06", "L210", "入り", ["いり"], "(마음에) 들다"),
+    ("wagahai-07", "L251", "気に入れ", ["きにいれ"], "마음에 들다"),
+    ("kokoro-06", "L344", "入り", ["いり"], "(마음에) 들다"),
+    ("wagahai-02", "L598", "宜しゅう", ["よろしゅう"], "좋다"),
     ("rashomon-01", "L49", "分", ["ぷん"], "분 (시간)"),
     ("rondonto-01", "L332", "一分", ["いちぶ"], "한 푼 (길이 단위, 약 3mm)"),
 ]
+
+
+def _hiragana(text):
+    return "".join(chr(ord(c) - 0x60) if "ァ" <= c <= "ヶ" else c for c in text)
 
 
 @lru_cache(maxsize=None)
@@ -55,3 +63,17 @@ def test_furigana_and_card_agree(name, sentence, word, readings, meaning):
         # Kana already in the text (やめ over 止め) is not repeated in the furigana.
         shown = "".join(rt.get_text() for rt in span.select("rt"))
         assert shown and reading.startswith(shown)
+
+
+def test_a_reading_ends_in_the_kana_the_word_ends_in():
+    # 馳け出して once showed かけだす, the dictionary form, over 馳け出し.
+    pages = sorted(SITE.glob("*-[0-9]*-reader.html"))
+    if not pages:
+        pytest.skip("no site/ pages")
+    wrong = set()
+    for path in pages:
+        for word in BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser").select("[data-reading]"):
+            surface, reading = _hiragana(word["data-word"]), _hiragana(word["data-reading"])
+            if "ぁ" <= surface[-1] <= "ゖ" and reading and reading[-1] != surface[-1]:
+                wrong.add((path.name, word["data-word"], word["data-reading"]))
+    assert not wrong

@@ -39727,6 +39727,17 @@
             "뭐"
           ]
         }
+      },
+      "kokoro-06:L344": {
+        "入り": {
+          "lemma": "入る",
+          "reading": "いる",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "(마음에) 들다"
+          ],
+          "surface_reading": "いり"
+        }
       }
     },
     "lemmas": {
@@ -44678,6 +44689,26 @@
           "역시"
         ],
         "surface_reading": "やはり"
+      },
+      "宜しゅう": {
+        "lemma": "宜しい",
+        "reading": "よろしい",
+        "pos_ko": "형용사",
+        "meanings_ko": [
+          "좋다",
+          "괜찮다"
+        ],
+        "surface_reading": "よろしゅう"
+      },
+      "同じゅう": {
+        "lemma": "同じ",
+        "reading": "おなじ",
+        "pos_ko": "형용사",
+        "meanings_ko": [
+          "같이",
+          "똑같이"
+        ],
+        "surface_reading": "おなじゅう"
       }
     },
     "sentences": {
@@ -46332,7 +46363,7 @@
             "사모하다",
             "연모하다"
           ],
-          "surface_reading": "おもって"
+          "surface_reading": "おもっ"
         },
         "無さそう": {
           "lemma": "無い",
@@ -68593,7 +68624,8 @@
           "pos_ko": "관용구",
           "meanings_ko": [
             "마음에 들다"
-          ]
+          ],
+          "surface_reading": "きにいれ"
         }
       },
       "wagahai-07:L253": {
@@ -78213,12 +78245,12 @@
       "wagahai-08:L556": {
         "御寄り": {
           "lemma": "お寄り",
-          "reading": "および",
+          "reading": "おより",
           "pos_ko": "관용구",
           "meanings_ko": [
             "들르게"
           ],
-          "surface_reading": "および"
+          "surface_reading": "おより"
         }
       },
       "wagahai-08:L557": {
@@ -109171,6 +109203,17 @@
           "meanings_ko": [
             "아무런"
           ]
+        }
+      },
+      "wagahai-06:L210": {
+        "入り": {
+          "lemma": "入る",
+          "reading": "いる",
+          "pos_ko": "동사",
+          "meanings_ko": [
+            "(마음에) 들다"
+          ],
+          "surface_reading": "いり"
         }
       }
     },
