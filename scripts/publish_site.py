@@ -56,6 +56,27 @@ NO_NOTEBOOK_STYLE = (
 # so this style must not hide it.
 NO_SOURCE_STYLE = "  <style>/* kotodana: no internal source line */ #glossary-source { display: none !important; }</style>\n"
 FAVICON = '  <link rel="icon" type="image/svg+xml" href="favicon.svg">\n'
+SITE_URL = "https://kotodana.russkysong.com"
+TITLE = re.compile(r"<title>([^<]*)</title>")
+
+
+def link_preview(text: str, name: str) -> str:
+    """What chat apps and social sites show when a page's link is shared."""
+    title = TITLE.search(text)
+    if title is None:
+        raise ValueError(f"{name} has no <title>")
+    return (
+        '  <link rel="apple-touch-icon" href="apple-touch-icon.png">\n'
+        '  <meta property="og:type" content="article">\n'
+        '  <meta property="og:site_name" content="Kotodana">\n'
+        f'  <meta property="og:title" content="{title.group(1)}">\n'
+        f'  <meta property="og:image" content="{SITE_URL}/og.png">\n'
+        '  <meta property="og:image:width" content="1200">\n'
+        '  <meta property="og:image:height" content="630">\n'
+        '  <meta property="og:image:alt" content="Kotodana name beside its open-book icon">\n'
+        '  <meta name="twitter:card" content="summary_large_image">\n'
+    )
+
 
 # Public sites use English for menus and controls (buttons, dialog titles, links).
 # Word-card content stays Korean: meanings, part of speech, 고유명사/세계관 용어.
@@ -153,6 +174,8 @@ def publish_page(source: Path, dest: Path, markers: tuple[str, ...]) -> Path:
         text = text.replace("</head>", FAVICON + "</head>", 1)
     # Chapter titles carry the private reader's name; on the public site it is Kotodana.
     text = re.sub(r"(<title>[^<]*?) · 学習リーダー</title>", r"\1 · ことだな</title>", text, count=1)
+    if 'property="og:image"' not in text:
+        text = text.replace("</head>", link_preview(text, source.name) + "</head>", 1)
     text = english_ui(text, source.name)
     leaks = [marker for marker in markers if marker in text]
     if leaks:
