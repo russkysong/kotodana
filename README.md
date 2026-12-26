@@ -1,144 +1,77 @@
-# Kotodana（ことだな）
+# Kotodana
 
-A Japanese study reader you run on your own computer. You give it a chapter of
-Japanese text; it builds a reader page with furigana, tap-for-meaning word cards
-(Korean glosses), a word notebook, and read-aloud.
+Kotodana (ことだな) is a website for reading Japanese classics with furigana. Tap a word to see its reading and its Korean meaning.
 
-The repository has no story text. You supply your own.
+**Read here: https://kotodana.russkysong.com/**
 
-License: Apache-2.0 for the code (see LICENSE and NOTICE).
+<img src="docs/images/word-card.png" width="300" alt="The opening of I Am a Cat in vertical text with furigana. A card at the bottom shows the word 見当, its reading けんとう, two Korean meanings, and its level, N3.">
 
-## The Kotodana site
+## What it is for
 
-`site/` is the public Kotodana bookshelf: public-domain books (from Aozora
-Bunko) built with this reader, with no login. It is a plain static site; serve
-the folder as it is (for example on Cloudflare Pages with `site` as the output
-directory). Today it has 吾輩は猫である (夏目漱石), 羅生門 (芥川竜之介),
-藪の中 (芥川竜之介), 倫敦塔 (夏目漱石), 陰翳礼讃 (谷崎潤一郎), 茶の本
-(岡倉天心, 村岡博訳), 坊っちゃん (夏目漱石), and こころ (夏目漱石).
+Kotodana is for reading whole Japanese books with Korean meanings. Looking up every unknown word breaks up the reading, so the reading and meaning of each word are already on the page.
 
-`site/index.html` is the shelf page. This repository builds the books.
+The shelf has eight books by four authors, all from [Aozora Bunko](https://www.aozora.gr.jp/):
 
-```sh
-python scripts/build_wagahai.py
-python scripts/build_aozora_work.py rashomon
-python scripts/publish_site.py
-```
+| Author | Books |
+| --- | --- |
+| 夏目漱石 Natsume Sōseki | 吾輩は猫である, 坊っちゃん, こころ, 倫敦塔 |
+| 芥川竜之介 Akutagawa Ryūnosuke | 羅生門, 藪の中 |
+| 谷崎潤一郎 Tanizaki Jun'ichirō | 陰翳礼讃 |
+| 岡倉天心 Okakura Tenshin (translated by 村岡博) | 茶の本 |
 
-`build_aozora_work.py` also builds yabunonaka, rondonto, inei-raisan, cha-no-hon, botchan, and kokoro. Builds land in `output/` with the word notebook and local read-aloud. `publish_site.py` copies them into `site/`, hides the notebook, and keeps Wagahai's recorded clips in `site/audio/`. Aozora source HTML stays in `aozora/`, which git ignores.
+There is no account and nothing to install. You can:
 
-The recorded read-aloud clips in `site/audio/` are not included in this
-repository, so Wagahai's recorded read-aloud is silent when you serve a fresh
-clone's `site/` folder.
+- tap a word for its reading, meaning, part of speech and level
+- show furigana on hard words only, or on more of them
+- read the text in vertical columns, in light or dark colours
+- listen to 吾輩は猫である, which has a recorded voice
 
-## Use with an AI assistant
+![The shelf page, with drawn covers for 吾輩は猫である and 倫敦塔 and a short English description beside each.](docs/images/shelf.png)
 
-Kotodana is set up so you can open this folder in an AI coding assistant
-(Claude Code, Cursor, Codex, or similar) and ask it to build reader pages from
-your own Japanese text. [AGENTS.md](AGENTS.md) gives the assistant the chapter
-file format, where your files go, the conversion steps, and the build and
-check commands.
+## How a book becomes a page
 
-For example, ask: "Read AGENTS.md, convert the chapters in my `sources/`
-folder into Kotodana chapter files, build them, and check the result."
+Python scripts build every page ahead of time. The website is plain HTML files with no server program behind it.
 
-Your files, converted chapters, and built pages stay on your computer.
-`sources/` and `output/` are ignored by git, so they are not committed.
+1. **Text.** The script reads the book's file from Aozora Bunko and splits it into chapters, paragraphs and sentences. Kanji that Aozora Bunko shows only as pictures appear as ※.
+2. **Words.** [SudachiPy](https://github.com/WorksApplications/SudachiPy) divides each sentence into words. Extra rules join pieces that belong together and separate pieces that do not. Across the eight books there are 145,486 words to tap, 19,504 of them different.
+3. **Readings.** Where the book prints its own furigana, that reading is used. Other readings come from SudachiPy, with corrections for words whose reading depends on the sentence, such as 表, which can be おもて or ひょう.
+4. **Meanings.** A note written for one place in one book comes first. After that the script looks in Kotodana's own word lists, and then in Korean entries made from open dictionaries.
+5. **Page.** The script writes the finished page, including the word cards. A second script copies it to the website folder.
 
-## How to use it on your computer
+### Furigana levels
 
-![Two paths. Your own chapter HTML goes through scripts/build_reader.py and becomes a reader page with furigana and tap-for-meaning word cards; an optional voice reads it aloud in the browser. Listed Aozora books go through scripts/build_aozora_work.py and become chapter pages with a 目次 (contents) page.](docs/bring-your-own-text.svg)
+Each common word has a level from N5 (easiest) to N1 (hardest). You choose which words show furigana: N1–N2, N1–N3 (the starting choice) or N1–N4. A word with no level counts as hard. Tapping a word always shows its reading.
 
-The steps below follow the left path. The diagram's source is
-`docs/bring-your-own-text.html`.
+### Where the meanings come from
 
-### 1. Install
+About half of the word cards use a list of 5,167 common words. Their Korean meanings are Kotodana's own, based on JMdict's definitions and sentences from the books. Words that appear at least four times were then checked again against more sentences.
 
-You need Python 3.12 or newer and git.
+Most of the other cards were written while going through the eight books, for words whose meaning depends on the sentence. The remaining 3% come from JMdict and Japanese Wiktionary entries translated into Korean by machine.
 
-```sh
-git clone https://github.com/russkysong/kotodana.git
-cd kotodana
-python3 -m venv .venv
-. .venv/bin/activate
-pip install -r requirements.txt
-```
+### Read-aloud
 
-On Windows, activate with `.venv\Scripts\activate` instead.
+吾輩は猫である has 6,452 recorded clips, one for each sentence. They were made ahead of time with VOICEVOX. The other books have no voice.
 
-### 2. Bring your own files
+### What the checks prove
 
-Kotodana reads one chapter per HTML file. If your text is plain text, another
-HTML format, or script files extracted from a game you own, convert each
-chapter into this format first (an AI assistant can do this; see
-[AGENTS.md](AGENTS.md)).
+Automatic tests run on the finished pages. They fail if a word in a book has no meaning, or if a card differs from the last version that was read and accepted.
 
-Save each chapter as a UTF-8 HTML file in `sources/`, which git ignores. The
-file needs three things:
+They do not prove that a meaning is right. A word can have a card with the wrong sense for its sentence, and old texts have many words with more than one reading.
 
-- the chapter title in an element with class `p-novel__title`
-- a source link in `<meta property="og:url" content="...">`
-- the paragraphs as `<p>` elements inside `.p-novel__body .p-novel__text`
+## Sources and licences
 
-`examples/sample-chapter.html` is a complete made-up example. Copy it and
-replace the title, link and paragraphs with your own text. An empty paragraph
-(`<p><br></p>`) becomes a blank line. If your text has no source link, put a
-local placeholder in the `og:url` tag, such as `file:///sources/my-story/01`.
+| What | Source | Licence |
+| --- | --- | --- |
+| Book texts | [Aozora Bunko](https://www.aozora.gr.jp/) | Public domain in Japan |
+| Common word meanings | Written for Kotodana from [JMdict](https://www.edrdg.org/jmdict/j_jmdict.html) (EDRDG) | CC BY-SA 4.0 |
+| Other dictionary meanings | JMdict (EDRDG) and [Japanese Wiktionary](https://ja.wiktionary.org/) | CC BY-SA 4.0 |
+| Word levels | Jonathan Waller's JLPT lists (CC BY), through [yomitan-jlpt-vocab](https://github.com/stephenmk/yomitan-jlpt-vocab) | CC BY-SA 4.0 |
+| Korean readings of kanji | [Unihan](https://www.unicode.org/charts/unihan.html) and [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project) (EDRDG) | Unicode License v3, CC BY-SA 4.0 |
+| Voice | [VOICEVOX](https://voicevox.hiroshiba.jp/):青山龍星 | VOICEVOX terms |
+| Code | This repository | [Apache 2.0](LICENSE) |
 
-### 3. Build a reader page
+[NOTICE](NOTICE) lists the credit for each data file.
 
-```sh
-python scripts/build_reader.py examples/sample-chapter.html
-```
+## Using it with your own text
 
-This writes `output/sample-chapter-reader.html`. For your own file:
-
-```sh
-python scripts/build_reader.py sources/my-chapter.html
-python scripts/build_reader.py sources/my-chapter.html --out output/chapter-1.html
-```
-
-For several chapters, build each file into `output/`:
-
-```sh
-for f in sources/my-story/*.html; do
-  python scripts/build_reader.py "$f" --out "output/my-story-$(basename "$f" .html)-reader.html"
-done
-```
-
-The header's 目次 (contents) link appears only when a library page
-is in the same output folder; otherwise it is left out.
-
-The page layout comes from `examples/reader-template.html`. Use
-`--template your-template.html` to try a different one.
-
-### 4. Open it
-
-```sh
-cd output
-python3 -m http.server 8000
-```
-
-Then open `http://127.0.0.1:8000/sample-chapter-reader.html` in your browser.
-
-- Tap or click a word to see its reading and meaning; add it to the notebook
-  (単語帳) or mark it as known. The notebook is saved in your browser.
-- Press ▶ to read aloud. It uses your browser's Japanese voice. If VOICEVOX
-  is running on this computer (port 50021), the reader uses it instead.
-
-### Optional: more word meanings
-
-Meanings come from the glossary files in `scripts/` (`glossary_*_ko.json`).
-Words not in them still get a reading and a dictionary link. Dictionary data
-credits are in `data/JMDICT-LICENSE.txt`.
-
-### Run the tests
-
-```sh
-pip install pytest
-python -m pytest -q tests
-```
-
-On a fresh clone, tests that need the Aozora source files in `aozora/` or the
-recorded clips in `site/audio/` are skipped, because those files are not in
-the repository.
+You can also build a reader page on your own computer from a Japanese text you have. You need Python 3.12 or newer. [docs/setup.md](docs/setup.md) has the steps, the file format and the tests.
