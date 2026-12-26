@@ -236,7 +236,7 @@ def book_report(pages: list[Path], accepted: Counter[Card] | None = None) -> dic
                     "status": "lookup", "occurrences": 0,
                 })
                 item["occurrences"] += 1
-            elif flags := meaning_flags(meanings, word.get("data-source", "")):
+            elif flags := meaning_flags(meanings, word.get("data-source", "") if status == "auto" else ""):
                 item = flagged.setdefault(key, {
                     "identity": key, "lemma": word["data-lemma"], "source": word.get("data-source", ""),
                     "meanings_ko": meanings, "flags": sorted(flags), "occurrences": 0,

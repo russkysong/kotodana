@@ -11,7 +11,7 @@ from bs4 import BeautifulSoup
 from glossary_store import CONTEXT_LAYER_NAME, known_word_key, occurrence_key
 
 
-CONTEXT_SOURCE = "jlpt-context"
+CONTEXT_SOURCE = "kotodana-context"
 MAX_SAMPLES_PER_IDENTITY = 8
 CHAPTER_PAGE = re.compile(r"^(?P<work>.+)-\d{2}-reader\.html$")
 QUEUE_NAME = "jlpt-context-queue.json"

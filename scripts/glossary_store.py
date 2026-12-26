@@ -16,7 +16,7 @@ SURFACE_OVERRIDES_KEY = "surface_overrides"
 PHRASE_ENTRIES_KEY = "phrase_entries"
 ENDING_ENTRIES_KEY = "ending_entries"
 COMPOUND_ALLOWLIST_NAME = "jmdict_compound_allowlist.json"
-JLPT_LAYER_NAME = "jlpt_ko.json"
+COMMON_LAYER_NAME = "common_words_ko.json"
 CONTEXT_LAYER_NAME = "glossary_context_ko.json"
 WORLDVIEW_LAYER_NAME = "glossary_worldview_ko.json"
 OPEN_LAYER_NAME = "glossary_open_ko.json"
@@ -207,13 +207,7 @@ class GlossaryStore:
         )
         if not isinstance(compound_entries, Mapping):
             raise ValueError("compound allowlist must be an object")
-        jlpt_path = verified_path.with_name(JLPT_LAYER_NAME)
-        jlpt_payload: Mapping[str, Any] = {}
-        if jlpt_path.exists():
-            loaded = json.loads(jlpt_path.read_text(encoding="utf-8"))
-            if not isinstance(loaded, Mapping):
-                raise ValueError("jlpt glossary data must be an object")
-            jlpt_payload = loaded
+        jlpt_payload = _data_layer(verified_path, COMMON_LAYER_NAME)
         context_path = verified_path.with_name(CONTEXT_LAYER_NAME)
         context_payload: Mapping[str, Any] = {}
         if context_path.exists():
@@ -243,7 +237,7 @@ class GlossaryStore:
             jlpt_payload,
             context_payload,
             worldview_payload,
-            _open_entries(verified_path),
+            _data_layer(verified_path, OPEN_LAYER_NAME).get(RECORDS_KEY, {}),
         )
 
     def resolve(
@@ -307,11 +301,11 @@ class GlossaryStore:
         for identity in identities:
             if entry := self._jlpt_by_key.get(identity):
                 return entry
-        if entry := self._jlpt_by_unique_lemma.get(normalized_word(span.lemma)):
-            return entry
         for identity in identities:
             if entry := self._automatic_by_key.get(identity):
                 return entry
+        if entry := self._jlpt_by_unique_lemma.get(normalized_word(span.lemma)):
+            return entry
 
         from japanese_analyzer import KANJI_PATTERN, katakana_to_hiragana
         if not KANJI_PATTERN.search(span.lemma) and "固有名詞" not in span.pos:
@@ -352,18 +346,15 @@ def _potential_bases(lemma: str, reading: str) -> list[tuple[str, str]]:
     return [(lemma[:-2] + POTENTIAL_TO_BASE[tail], reading[:-2] + POTENTIAL_TO_BASE[tail])]
 
 
-def _open_entries(verified_path: Path) -> Mapping[str, Any]:
-    """Korean glosses translated from Japanese Wiktionary, with JMdict as backup."""
-    path = verified_path.parents[1] / "data" / OPEN_LAYER_NAME
+def _data_layer(verified_path: Path, name: str) -> Mapping[str, Any]:
+    """A CC BY-SA word file from data/, or nothing when this folder has none."""
+    path = verified_path.parents[1] / "data" / name
     if not path.is_file():
         return {}
     loaded = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(loaded, Mapping):
-        raise ValueError("open glossary data must be an object")
-    entries = loaded.get(RECORDS_KEY, {})
-    if not isinstance(entries, Mapping):
-        raise ValueError("open glossary entries must be an object")
-    return entries
+    if not isinstance(loaded, Mapping) or not isinstance(loaded.get(RECORDS_KEY, {}), Mapping):
+        raise ValueError(f"{name} must be an object with entries")
+    return loaded
 
 
 def _load_verified(

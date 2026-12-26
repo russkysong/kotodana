@@ -14,7 +14,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path)
     arguments = parser.parse_args()
     jlpt = json.loads(
-        (arguments.root / "scripts" / "jlpt_ko.json").read_text(encoding="utf-8")
+        (arguments.root / "data" / "common_words_ko.json").read_text(encoding="utf-8")
     )
     reviews_path = arguments.reviews or default_reviews_path(arguments.root)
     reviews = json.loads(reviews_path.read_text(encoding="utf-8"))

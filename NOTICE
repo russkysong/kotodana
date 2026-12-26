@@ -18,3 +18,12 @@ leave blank) is licensed CC BY-SA 4.0 and built from:
   Machine-readable extract: https://kaikki.org/jawiktionary/rawdata.html
 - JMdict, Electronic Dictionary Research and Development Group
   (CC BY-SA 4.0), https://www.edrdg.org/jmdict/j_jmdict.html
+
+data/common_words_ko.json (Korean meanings and levels of common words) is
+licensed CC BY-SA 4.0. The Korean was written for this project from:
+- JMdict, Electronic Dictionary Research and Development Group
+  (CC BY-SA 4.0), https://www.edrdg.org/jmdict/j_jmdict.html
+The N1 to N5 levels come from:
+- Jonathan Waller's JLPT Resources (CC BY), http://www.tanos.co.uk/jlpt/
+  matched to JMdict entries by https://github.com/stephenmk/yomitan-jlpt-vocab
+  (CC BY-SA 4.0)

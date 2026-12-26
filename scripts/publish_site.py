@@ -51,8 +51,7 @@ NO_NOTEBOOK_STYLE = (
     "  <style>/* kotodana: no word notebook */ "
     "#open-notebook, #save-word, #mark-known { display: none !important; }</style>\n"
 )
-# The word card's source line ("jlpt-anki · max", "sakana-verify · …") names
-# internal build layers; readers do not need it.
+# The word card's source line names internal build layers; readers do not need it.
 # #glossary-credit is separate: Wiktionary and JMdict require that link,
 # so this style must not hide it.
 NO_SOURCE_STYLE = "  <style>/* kotodana: no internal source line */ #glossary-source { display: none !important; }</style>\n"

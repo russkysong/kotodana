@@ -12,7 +12,7 @@ def main() -> None:
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--output", type=Path)
     arguments = parser.parse_args()
-    jlpt = json.loads((arguments.root / "scripts" / "jlpt_ko.json").read_text(encoding="utf-8"))
+    jlpt = json.loads((arguments.root / "data" / "common_words_ko.json").read_text(encoding="utf-8"))
     jlpt_entries = jlpt.get("entries") if isinstance(jlpt, dict) else None
     queue = build_queue(load_reader_html(arguments.root), jlpt_entries)
     output_path = arguments.output or default_queue_path(arguments.root)

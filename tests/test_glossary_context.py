@@ -41,7 +41,7 @@ class GlossaryContextTests(unittest.TestCase):
                     "pos_ko": "대명사",
                     "meanings_ko": ["이것", "이 사람"],
                     "status": "jlpt",
-                    "source": "jlpt-anki",
+                    "source": "jmdict",
                     "jlpt_level": "N5",
                 }
             }
@@ -71,8 +71,8 @@ class GlossaryContextTests(unittest.TestCase):
                     "pos_ko": "대명사",
                     "meanings_ko": ["이것", "이 사람", "지금"],
                     "status": "jlpt",
-                    "source": "jlpt-anki",
-                    "source_id": "max",
+                    "source": "jmdict",
+                    "source_id": "1000000",
                     "jlpt_level": "N5",
                 }
             }

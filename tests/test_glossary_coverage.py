@@ -22,7 +22,7 @@ class MeaningFlagTests(unittest.TestCase):
 
         for meanings in (["귀뚜라미"], ["하인", "종"], ["(비·눈이) 내리다"], ["펴다 · 펴지다", "(꽃이) 피다"]):
             with self.subTest(meanings=meanings):
-                self.assertEqual(meaning_flags(meanings, "jlpt-anki"), set())
+                self.assertEqual(meaning_flags(meanings, "kotodana-audit"), set())
 
     def test_japanese_left_inside_a_meaning_is_flagged(self):
         from glossary_coverage import meaning_flags
@@ -50,7 +50,7 @@ class MeaningFlagTests(unittest.TestCase):
     def test_usage_note_in_brackets_is_only_suspect_in_machine_translated_layers(self):
         from glossary_coverage import meaning_flags
 
-        self.assertEqual(meaning_flags(["(감기가) 들다"], "jlpt-anki"), set())
+        self.assertEqual(meaning_flags(["(감기가) 들다"], "kotodana-audit"), set())
         self.assertEqual(meaning_flags(["(감기가) 들다"], "kotodana-audit"), set())
 
 
@@ -86,7 +86,7 @@ class CoverageBarTests(unittest.TestCase):
         def word(key: str, status: str, meanings: str) -> str:
             return (
                 f'<span class="study-word" data-lemma="語" data-key="{key}" data-status="{status}" '
-                f"data-source=\"jlpt-anki\" data-meanings-ko='{meanings}'>語</span>"
+                f"data-source=\"jmdict\" data-meanings-ko='{meanings}'>語</span>"
             )
 
         with tempfile.TemporaryDirectory() as folder:

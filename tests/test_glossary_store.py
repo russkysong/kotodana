@@ -235,7 +235,7 @@ class GlossaryStoreTests(unittest.TestCase):
                         "pos_ko": "동사",
                         "meanings_ko": ["만나다"],
                         "status": "jlpt",
-                        "source": "jlpt-anki",
+                        "source": "jmdict",
                         "jlpt_level": "N5",
                     }
                 }
@@ -266,7 +266,7 @@ class GlossaryStoreTests(unittest.TestCase):
                         "pos_ko": "형용사",
                         "meanings_ko": ["파랗다"],
                         "status": "jlpt",
-                        "source": "jlpt-anki",
+                        "source": "jmdict",
                         "jlpt_level": "N5",
                     }
                 }
@@ -276,6 +276,24 @@ class GlossaryStoreTests(unittest.TestCase):
         entry = store.resolve(span("青い", "青い", "あおい", "あをい"))
         self.assertEqual(entry.status, "jlpt")
         self.assertEqual(entry.meanings_ko, ("파랗다",))
+
+    def test_automatic_exact_reading_wins_over_same_spelling_with_another_reading(self):
+        from glossary_store import GlossaryStore, known_word_key
+
+        def record(reading, meaning, status):
+            return {
+                "lemma": "間", "reading": reading, "pos_ko": "명사",
+                "meanings_ko": [meaning], "status": status, "source": "jmdict",
+            }
+
+        store = GlossaryStore(
+            {"entries": {}},
+            {known_word_key("間", "あいだ"): record("あいだ", "동안", "auto")},
+            jlpt={"entries": {known_word_key("間", "ま"): record("ま", "틈", "jlpt")}},
+        )
+
+        self.assertEqual(store.resolve(span("間", "間", "あいだ", "あいだ")).meanings_ko, ("동안",))
+        self.assertEqual(store.resolve(span("間", "間", "ま", "ま")).meanings_ko, ("틈",))
 
     def test_normalized_kanji_identity_matches_jlpt(self):
         from glossary_store import GlossaryStore, known_word_key
@@ -292,7 +310,7 @@ class GlossaryStoreTests(unittest.TestCase):
                         "pos_ko": "명사",
                         "meanings_ko": ["물건 · 것"],
                         "status": "jlpt",
-                        "source": "jlpt-anki",
+                        "source": "jmdict",
                         "jlpt_level": "N4",
                     }
                 }
@@ -338,7 +356,7 @@ class GlossaryStoreTests(unittest.TestCase):
                         "pos_ko": "명사",
                         "meanings_ko": ["다섯"],
                         "status": "jlpt",
-                        "source": "jlpt-anki",
+                        "source": "jmdict",
                         "jlpt_level": "N5",
                     }
                 }
@@ -370,7 +388,7 @@ class GlossaryStoreTests(unittest.TestCase):
                         "pos_ko": "대명사",
                         "meanings_ko": ["이것", "이 사람", "지금"],
                         "status": "jlpt",
-                        "source": "jlpt-anki",
+                        "source": "jmdict",
                         "jlpt_level": "N5",
                     }
                 }
@@ -383,7 +401,7 @@ class GlossaryStoreTests(unittest.TestCase):
                         "pos_ko": "대명사",
                         "meanings_ko": ["이것"],
                         "status": "jlpt",
-                        "source": "jlpt-context",
+                        "source": "kotodana-context",
                         "jlpt_level": "N5",
                     }
                 },
@@ -394,7 +412,7 @@ class GlossaryStoreTests(unittest.TestCase):
                         "pos_ko": "대명사",
                         "meanings_ko": ["이 사람"],
                         "status": "jlpt",
-                        "source": "jlpt-context",
+                        "source": "kotodana-context",
                         "jlpt_level": "N5",
                     }
                 },
@@ -402,7 +420,7 @@ class GlossaryStoreTests(unittest.TestCase):
         )
         default = store.resolve(span("これ", "これ", "これ", "これ"))
         self.assertEqual(default.meanings_ko, ("이것",))
-        self.assertEqual(default.source, "jlpt-context")
+        self.assertEqual(default.source, "kotodana-context")
         person = store.resolve(
             span("これ", "これ", "これ", "これ"),
             occurrence_key="prologue\u241fL1\u241fこれ\u241fこれ\u241f0",
@@ -436,7 +454,7 @@ class GlossaryStoreTests(unittest.TestCase):
                         "pos_ko": "명사",
                         "meanings_ko": ["별을 건너다"],
                         "status": "jlpt",
-                        "source": "jlpt-anki",
+                        "source": "jmdict",
                         "jlpt_level": "N1",
                     }
                 }
@@ -498,7 +516,7 @@ class GlossaryStoreTests(unittest.TestCase):
                         "pos_ko": "동사",
                         "meanings_ko": ["발견하다"],
                         "status": "jlpt",
-                        "source": "jlpt-context",
+                        "source": "kotodana-context",
                     }
                 }
             },
