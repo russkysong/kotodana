@@ -111,15 +111,18 @@ def render_game_library(
       --control-radius: .55rem;
       --header-offset: 4.15rem;
     }}
+    /* The reader's bar is shorter on phones; the drawer starts where it ends. */
+    @media (max-width: 700px) {{ :root {{ --header-offset: 3.4rem; }} }}
+    @media (orientation: landscape) and (max-height: 500px) {{ :root {{ --header-offset: 3.35rem; }} }}
     :root[data-theme="dark"] {{
       color-scheme: dark;
-      --rail: #181b2c;
-      --rail-raised: #22263b;
-      --ink: #f2f3fb;
-      --muted: #9ea5bd;
-      --line: #353a55;
-      --bookmark: #9898ef;
-      --frame: #111;
+      --rail: #171714;
+      --rail-raised: #24231f;
+      --ink: #f1ede3;
+      --muted: #aaa397;
+      --line: #454139;
+      --bookmark: #ea9982;
+      --frame: #171714;
       --rail-shadow: rgb(0 0 0 / 28%);
     }}
     * {{ box-sizing: border-box; }}
@@ -159,35 +162,33 @@ def render_game_library(
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      padding: 1rem 0 0;
       border-right: 1px solid var(--line);
-      background: color-mix(in srgb, var(--rail) 72%, transparent);
-      backdrop-filter: blur(18px);
-      box-shadow: 12px 0 40px var(--rail-shadow);
+      background: var(--rail-raised);
+      box-shadow: 12px 0 32px var(--rail-shadow);
       transform: translateX(0);
       transition: transform 180ms ease;
     }}
     body.sidebar-closed aside {{
       transform: translateX(-105%);
+      visibility: hidden;
       pointer-events: none;
     }}
-    .library-head {{ flex: 0 0 auto; padding: 0 1rem .35rem; }}
-    .library-mark {{ display: grid; gap: .2rem; margin: 0 0 .6rem; }}
+    .library-head {{ flex: 0 0 auto; padding: .9rem 1.25rem .5rem; border-bottom: 1px solid var(--line); }}
+    .library-mark {{ display: grid; gap: .2rem; margin: 0 0 .4rem; }}
     .library-mark strong {{ font-size: 1.05rem; }}
     .library-mark span, .works-link {{ color: var(--muted); font-size: .78rem; }}
     .works-link {{ display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; margin: -12.5px 0 calc(.6rem - 12.5px); color: var(--bookmark); }}
-    nav {{ flex: 1; overflow: auto; padding: 0 1rem 2rem; }}
-    ol {{ list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }}
+    nav {{ flex: 1; overflow: auto; padding: 0 0 2rem; }}
+    ol {{ list-style: none; margin: 0; padding: 0; }}
     .part-link {{
       display: block;
-      padding: .55rem .7rem;
-      border-radius: var(--control-radius);
+      padding: .7rem 1.25rem;
+      border-bottom: 1px solid var(--line);
       color: inherit;
-      background: var(--rail-raised);
       text-decoration: none;
       line-height: 1.35;
     }}
-    .part-link[aria-current="page"] {{ outline: 1px solid var(--bookmark); }}
+    .part-link[aria-current="page"] {{ background: color-mix(in srgb, var(--bookmark) 12%, transparent); font-weight: 600; }}
     .adv-group {{ display: grid; gap: .35rem; }}
     .adv-toggle {{
       display: block;
@@ -242,13 +243,32 @@ def render_game_library(
       const expandOnly = (group) => {{
         groups.forEach((item) => setGroupOpen(item, item === group));
       }};
-      const selectReader = (link) => {{
+      const chapterName = (href) => decodeURIComponent((href || '').split(/[?#]/)[0].split('/').pop()).replace(/(-reader)?(\\.html)?$/, '');
+      const linkNamed = (name) => links.find((link) => chapterName(link.getAttribute('href')) === name);
+      const addressedLink = () => {{
+        try {{ return linkNamed(decodeURIComponent(location.hash.slice(1))); }} catch (error) {{ return undefined; }}
+      }};
+      const framedLink = () => {{
+        try {{ return linkNamed(chapterName(frame.contentWindow.location.pathname)); }} catch (error) {{ return undefined; }}
+      }};
+      const addressFor = (link) => `#${{encodeURIComponent(chapterName(link.getAttribute('href')))}}`;
+      let awaited = null;
+      const markReader = (link) => {{
         links.forEach((item) => item.removeAttribute('aria-current'));
         link.setAttribute('aria-current', 'page');
-        frame.src = link.getAttribute('href');
         expandOnly(link.closest('.adv-group'));
+      }};
+      // replace() keeps the frame out of the history, so Back moves one chapter per press.
+      const showReader = (link) => {{
+        markReader(link);
+        awaited = link;
+        frame.contentWindow.location.replace(new URL(link.getAttribute('href'), location.href).href);
         try {{ localStorage.setItem(LAST_READER_KEY, link.getAttribute('href')); }} catch (error) {{}}
         setClosed(true);
+      }};
+      const selectReader = (link) => {{
+        if (link !== addressedLink()) history.pushState(null, '', addressFor(link));
+        showReader(link);
       }};
       toggle.addEventListener('click', () => {{
         setClosed(!body.classList.contains('sidebar-closed'));
@@ -268,10 +288,27 @@ def render_game_library(
         event.preventDefault();
         selectReader(link);
       }}));
+      const firstLink = links.find((link) => link.hasAttribute('aria-current')) || links[0];
+      // Links inside a chapter can change the frame by themselves; the address follows.
+      frame.addEventListener('load', () => {{
+        const framed = framedLink();
+        if (!framed || (awaited && framed !== awaited)) return;
+        awaited = null;
+        if (framed === addressedLink()) return;
+        history.replaceState(null, '', addressFor(framed));
+        markReader(framed);
+      }});
+      window.addEventListener('popstate', () => {{
+        const link = addressedLink() || firstLink;
+        if (link !== framedLink()) showReader(link);
+      }});
       let saved = null;
-      try {{ saved = localStorage.getItem(LAST_READER_KEY); }} catch (error) {{}}
-      const restored = saved && links.find((link) => link.getAttribute('href') === saved);
-      if (restored) selectReader(restored);
+      if (!location.hash) {{
+        try {{ saved = localStorage.getItem(LAST_READER_KEY); }} catch (error) {{}}
+      }}
+      const restored = addressedLink() || (saved && links.find((link) => link.getAttribute('href') === saved));
+      if (restored) showReader(restored);
+      history.replaceState(null, '', addressFor(restored || firstLink));
     }})();
   </script>
 </body>

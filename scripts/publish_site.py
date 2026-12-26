@@ -74,13 +74,9 @@ UI_ENGLISH = (
     ('aria-controls="references">고유명사 · 세계관</button>', 'aria-controls="references">Names &amp; terms</button>'),
     ('<h2 id="references-title">고유명사 · 세계관</h2>', '<h2 id="references-title">Names &amp; terms</h2>'),
     ('aria-label="고유명사 목록 닫기"', 'aria-label="Close"'),
-    ('이 장에 나온 이름과 작품 용어입니다.', 'Names and terms in this chapter.'),
     ('rel="noreferrer">사전에서 더 보기 ↗</a>', 'rel="noreferrer">Dictionary ↗</a>'),
     ('rel="noreferrer">青空文庫</a>', 'rel="noreferrer">Aozora Bunko</a>'),
     ('브라우저 저장소를 사용할 수 없어 이번 창에서만 단어가 유지됩니다.', 'Your browser blocks storage, so settings last only for this window.'),
-    ("'verified': '검증됨'", "'verified': 'Glossary'"),
-    ("'auto': '자동 뜻풀이'", "'auto': 'Glossary'"),
-    ("'lookup': '사전 확인'", "'lookup': 'Dictionary'"),
     ("'작품에 등장하는 고유명사입니다.' : '한국어 뜻이 없습니다. 사전에서 확인하세요.'",
      "'A name from the story.' : 'No Korean meaning yet. Try the dictionary.'"),
     ("'이 장에는 별도로 표시할 고유명사가 없습니다.'", "'No names in this chapter.'"),
@@ -91,22 +87,19 @@ UI_ENGLISH = (
     ('<div class="tts-controls" aria-label="読み上げ">', '<div class="tts-controls" aria-label="Read aloud">'),
     ('aria-label="読み上げ開始"></button>', 'aria-label="Play"></button>'),
     ('aria-label="読み上げ停止"></button>', 'aria-label="Stop"></button>'),
-    ('<span class="settings-label">読み上げ</span>', '<span class="settings-label">Read aloud</span>'),
+    ('<span class="settings-label">読み上げ<', '<span class="settings-label">Read aloud<'),
     ('<div class="tts-rate-controls" aria-label="読み上げ速度">', '<div class="tts-rate-controls" aria-label="Reading speed">'),
-    ('aria-label="読み上げを遅く">遅</button>', 'aria-label="Slower">−</button>'),
+    ('aria-label="読み上げを遅く">遅</button>', 'aria-label="Slower">－</button>'),
     ('aria-label="読み上げを速く">速</button>', 'aria-label="Faster">＋</button>'),
     ("ttsPlaying ? '読み上げ一時停止' : '読み上げ開始'", "ttsPlaying ? 'Pause' : 'Play'"),
     ("ttsEngineLabel.textContent = engine ? 'VOICEVOX' : '未接続';", "ttsEngineLabel.textContent = engine ? 'VOICEVOX' : 'Off';"),
     ("? `VOICEVOX (${engine})`", "? 'VOICEVOX:青山龍星'"),
     (": 'VOICEVOXを起動し、http://127.0.0.1:18768 のローカルリーダーを開いてください';", ": 'Read-aloud is off for this chapter.';"),
-    ('<span class="settings-label">画面</span>', '<span class="settings-label">Theme</span>'),
-    ('<div class="theme-choices" role="group" aria-label="画面">', '<div class="theme-choices" role="group" aria-label="Theme">'),
-    ('aria-pressed="false">明</button>', 'aria-pressed="false">Light</button>'),
-    ('aria-pressed="false">暗</button>', 'aria-pressed="false">Dark</button>'),
+    ("? '明るい画面にする' : '暗い画面にする'", "? 'Switch to light mode' : 'Switch to dark mode'"),
     ('<div class="furigana-levels" role="group" aria-label="ふりがな">', '<div class="furigana-levels" role="group" aria-label="Furigana">'),
-    ('aria-pressed="false" title="N1・N2の語だけ">難</button>', 'aria-pressed="false" title="N1–N2 words only">Tough</button>'),
-    ('aria-pressed="false" title="N3以上の語">中</button>', 'aria-pressed="false" title="N3 and harder">Medium</button>'),
-    ('aria-pressed="false" title="N4以上の語">易</button>', 'aria-pressed="false" title="N4 and harder">Okay</button>'),
+    ('aria-pressed="false" title="N1・N2の語だけ">難</button>', 'aria-pressed="false" title="N1–N2 words only">N1–N2</button>'),
+    ('aria-pressed="false" title="N3以上の語">中</button>', 'aria-pressed="false" title="N3 and harder">N1–N3</button>'),
+    ('aria-pressed="false" title="N4以上の語">易</button>', 'aria-pressed="false" title="N4 and harder">N1–N4</button>'),
 )
 # Strings still in Korean on purpose: only the word notebook uses them, and it is
 # hidden online (see NO_NOTEBOOK_STYLE).
@@ -143,7 +136,6 @@ def publish_page(source: Path, dest: Path) -> Path:
             raise ValueError(f"{source.name} still shows read-aloud controls")
     if 'id="open-notebook"' in text and NO_NOTEBOOK_STYLE not in text:
         text = text.replace("</head>", NO_NOTEBOOK_STYLE + "</head>", 1)
-        text = text.replace(" 학습 단어장과 별도로 표시합니다.", "", 1)
     if 'id="glossary-source"' in text and NO_SOURCE_STYLE not in text:
         text = text.replace("</head>", NO_SOURCE_STYLE + "</head>", 1)
     if 'rel="icon"' not in text:

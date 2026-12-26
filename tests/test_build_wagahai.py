@@ -113,7 +113,7 @@ class WagahaiSplitTests(unittest.TestCase):
         self.assertIn('href="wagahai-01-reader.html"', library)
         self.assertIn('href="works.html"', library)
         self.assertIn('id="library-backdrop"', library)
-        self.assertIn("color-mix(in srgb, var(--rail) 72%, transparent)", library)
+        self.assertIn("background: var(--rail-raised)", library)
         self.assertIn("--header-offset: 4.15rem", library)
 
 

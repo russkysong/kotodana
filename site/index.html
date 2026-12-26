@@ -49,7 +49,7 @@
       "name": "How does furigana work in Kotodana?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Furigana shows the kana reading above kanji. In the reader settings you can choose how much furigana to show by word level: Tough shows it on N1 and N2 words only, Medium on N3 and harder, and Okay on N4 and harder."
+        "text": "Furigana shows the kana reading above kanji. In the reader settings you can choose how much furigana to show by word level: N1–N2 shows it on N1 and N2 words only, N1–N3 on N3 and harder, and N1–N4 on N4 and harder."
       }
     }
   ]
@@ -86,8 +86,8 @@
     .identity { display: flex; align-items: center; gap: .7rem; color: var(--accent); font-size: .8rem; font-weight: 600; letter-spacing: .1em; }
     .identity svg { width: 1.55rem; height: 1.55rem; }
     .identity small { color: var(--muted); font-size: .7rem; font-weight: 400; letter-spacing: .08em; }
-    .intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; padding: 3.2rem 0 3.15rem; }
-    h1 { font-family: var(--serif); font-size: clamp(3rem, 6vw, 4.5rem); font-weight: 500; line-height: 1.18; letter-spacing: .07em; }
+    .intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; padding: 2rem 0 1.75rem; }
+    h1 { font-family: var(--serif); font-size: clamp(2.4rem, 5vw, 3rem); font-weight: 500; line-height: 1.18; letter-spacing: .07em; }
     .intro p { padding-bottom: .35rem; color: var(--muted); font-size: .9rem; letter-spacing: .06em; }
     .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); padding: 1.1rem 0 1.5rem; }
     .section-head h3 { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; letter-spacing: .1em; }
@@ -97,7 +97,6 @@
     .category + .category { margin-top: 5.5rem; }
     .category-head { display: flex; align-items: baseline; gap: 1rem; border-top: 1px solid var(--ink); padding: 1.5rem 0 1.4rem; }
     .category-head h2 { font-family: var(--serif); font-size: clamp(1.75rem, 3vw, 2.2rem); font-weight: 500; letter-spacing: .08em; }
-    .category-head p { color: var(--accent); font-size: .75rem; font-weight: 600; letter-spacing: .05em; }
     .category-head + .author .section-head { border-top: 0; padding-top: .2rem; }
     /* Authors with one book each share a row on wide screens instead of leaving half of it empty. */
     @media (min-width: 801px) {
@@ -108,11 +107,10 @@
       .category--pair .novel-grid { grid-template-columns: minmax(0, 1fr); }
     }
     .author-ja { margin-left: .6rem; color: var(--muted); font-size: .8em; font-weight: 500; letter-spacing: .12em; }
-    .section-head p { color: var(--muted); font-size: .75rem; letter-spacing: .05em; white-space: nowrap; }
     .author-ja { display: inline-block; white-space: nowrap; }
     .novel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; }
     .work { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1fr); align-items: stretch; gap: 1.75rem; min-width: 0; text-decoration: none; }
-    .art { display: flex; align-items: center; justify-content: center; height: 20rem; padding: 1.8rem; background: var(--wash); min-width: 0; }
+    .art { display: flex; align-items: center; justify-content: center; height: 18.5rem; padding: 1.25rem; background: var(--wash); min-width: 0; }
     .art--wagahai { background: #ece6d5; }
     .art--rashomon { background: #e7dfce; }
     .art--yabunonaka { background: #dde3d0; }
@@ -122,7 +120,7 @@
     .art--botchan { background: #ece0cc; }
     .art--kokoro { background: #e3e0d5; }
     /* Typeset cover: the title in vertical type and an original emblem, so no publisher artwork is needed. */
-    .cover { display: flex; flex-direction: row-reverse; justify-content: space-between; gap: .6rem; height: 16.4rem; aspect-ratio: 422 / 600; padding: 1.4rem 1.1rem; background: var(--cover); border: 1px solid #d9d2bf; box-shadow: var(--cover-shadow); font-family: var(--serif); transition: transform 260ms var(--ease), box-shadow 260ms var(--ease); }
+    .cover { display: flex; flex-direction: row-reverse; justify-content: space-between; gap: .6rem; height: 15rem; aspect-ratio: 422 / 600; padding: 1.4rem 1.1rem; background: var(--cover); border: 1px solid #d9d2bf; box-shadow: var(--cover-shadow); font-family: var(--serif); }
     .cover-title, .cover-author { writing-mode: vertical-rl; white-space: nowrap; }
     .cover-title { font-size: 1.45rem; font-weight: 600; letter-spacing: .22em; }
     .cover-author { align-self: flex-end; color: #62665b; font-size: .8rem; letter-spacing: .3em; }
@@ -139,36 +137,27 @@
     .art--botchan .cover { background: #f8eee2; } .art--botchan .cover-title { color: #5c361d; }
     .art--kokoro .cover { background: #f6ece8; } .art--kokoro .cover-title { color: #5f2320; }
     .work-copy { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding-block: 1.2rem .9rem; }
-    .work h4 { font-family: var(--serif); font-weight: 600; font-size: 1.4rem; line-height: 1.65; letter-spacing: .015em; overflow-wrap: anywhere; text-wrap: pretty; }
+    .work h4 { font-family: var(--serif); font-weight: 600; font-size: 1.4rem; line-height: 1.65; letter-spacing: .015em; overflow-wrap: anywhere; text-wrap: pretty; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: .3em; }
     .byline { margin-top: .85rem; color: var(--muted); font-size: .75rem; }
     .description { margin-top: 1.35rem; color: var(--muted); font-size: .8rem; line-height: 1.9; text-wrap: pretty; max-width: 38ch; }
-    .open-work { display: inline-flex; gap: 1.2rem; align-items: center; min-height: 44px; margin-top: auto; padding-top: 1.5rem; color: var(--accent); font-size: .75rem; font-weight: 600; }
-    .arrow { width: 1.2rem; height: 1.2rem; transition: transform 220ms var(--ease); }
-    .work:active .arrow { transform: translateX(2px); }
     .footer { margin-top: 4.5rem; padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .75rem; }
-    .footer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 2rem; }
-    .footer-top > p { padding-block: .7rem; }
     .footer-standard { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: .45rem; }
     .footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; }
     .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.1rem; }
     .footer-links a { color: inherit; text-decoration: none; }
     .footer-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
     .credits { max-width: 38rem; }
-    .credits summary { min-height: 44px; padding-block: .65rem; cursor: pointer; text-align: right; }
+    .credits summary { min-height: 44px; padding-block: .65rem; cursor: pointer; }
     .credits-content { padding-top: 1rem; }
     .credits-content ul { margin: .75rem 0; padding-left: 1.1rem; }
     .credits-content li { margin-block: .6rem; }
     .credits-content a { text-decoration-thickness: 1px; }
     @media (hover: hover) {
-      .work:hover .cover { transform: translateY(-4px); box-shadow: 0 13px 22px rgb(36 41 35 / 17%); }
-      .work:hover .arrow { transform: translateX(5px); }
       .work:hover h4 { color: var(--accent); }
     }
     @media (max-width: 1050px) {
       .novel-grid { gap: 1.5rem; }
       .work { gap: 1.2rem; }
-      .art { padding: 1.25rem; height: 18.5rem; }
-      .cover { height: 15rem; }
       .work h4 { font-size: 1.2rem; }
     }
     @media (max-width: 800px) {
@@ -186,8 +175,8 @@
       .masthead { min-height: 4.8rem; }
       .identity { gap: .5rem; font-size: .75rem; letter-spacing: .05em; }
       .identity svg { width: 1.3rem; height: 1.3rem; }
-      .intro { display: block; padding: 2.2rem 0 2rem; }
-      h1 { font-size: 3.25rem; }
+      .intro { display: block; padding: 1.5rem 0 1.4rem; }
+      h1 { font-size: 2.4rem; }
       .intro p { margin-top: 1rem; font-size: .8rem; }
       .section-head { padding: .9rem 0 1.2rem; }
       .section-head h3 { font-size: 1.2rem; }
@@ -195,7 +184,6 @@
       .author + .author { margin-top: 2.5rem; }
       .category + .category { margin-top: 3.75rem; }
       .category-head { padding-bottom: 1.1rem; }
-      .section-head p { font-size: .75rem; }
       .work { grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.2rem; }
       .art { height: 11.5rem; padding: .8rem; }
       .cover { height: 9.9rem; padding: .8rem .55rem; gap: .3rem; }
@@ -205,20 +193,13 @@
       .work h4 { font-size: 1.12rem; line-height: 1.7; }
       .byline { margin-top: .45rem; font-size: .75rem; }
       .description { margin-top: .7rem; font-size: .8rem; line-height: 1.8; }
-      .open-work { padding-top: .7rem; gap: .8rem; font-size: .75rem; }
       .footer { margin-top: 2.8rem; padding-block: 1rem 1.5rem; }
-      .footer-top { display: block; }
-      .credits summary { text-align: left; }
     }
     @media (max-width: 360px) {
       .wrap { width: calc(100% - 2rem); }
       .work { grid-template-columns: 6.25rem minmax(0, 1fr); gap: 1rem; }
       .art { height: 10rem; padding: .65rem; }
       .cover { height: 8.6rem; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .cover, .arrow { transition: none; }
-      .work:hover .cover, .work:hover .arrow, .work:active .arrow { transform: none; }
     }
   </style>
 </head>
@@ -233,20 +214,18 @@
   <main class="wrap" id="main" tabindex="-1">
     <div class="intro">
       <h1>Shelf</h1>
-      <p>Read Japanese classics with furigana and tap&#8209;for&#8209;meaning.</p>
+      <p>Japanese classics with furigana. Tap a word for its Korean meaning.</p>
     </div>
     <section class="category" id="fiction" aria-labelledby="fiction-heading">
       <div class="category-head">
         <h2 id="fiction-heading">Novels &amp; stories</h2>
-        <p>6 books</p>
       </div>
     <section class="author" id="soseki" aria-labelledby="soseki-heading">
       <div class="section-head">
         <h3 id="soseki-heading">Natsume Sōseki <span class="author-ja" lang="ja">夏目漱石</span></h3>
-        <p>4 books</p>
       </div>
       <div class="novel-grid">
-        <a class="work" href="wagahai-reader.html" aria-labelledby="wagahai-title wagahai-action">
+        <a class="work" href="wagahai-reader.html" aria-labelledby="wagahai-title">
           <div class="art art--wagahai">
             <div class="cover" lang="ja" aria-hidden="true">
               <img class="cover-art" src="covers/wagahai.svg" alt="" width="100" height="100">
@@ -256,12 +235,11 @@
           </div>
           <div class="work-copy">
             <h4 id="wagahai-title" lang="ja">吾輩は猫である</h4>
-            <p class="byline">Novel · 11 chapters</p>
+            <p class="byline">Novel, 11 chapters</p>
             <p class="description">I Am a Cat: a nameless cat watches the people around him.</p>
-            <span class="open-work" id="wagahai-action">Open <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
           </div>
         </a>
-        <a class="work" href="rondonto-reader.html" aria-labelledby="rondonto-title rondonto-action">
+        <a class="work" href="rondonto-reader.html" aria-labelledby="rondonto-title">
           <div class="art art--rondonto">
             <div class="cover" lang="ja" aria-hidden="true">
               <img class="cover-art" src="covers/rondonto.svg" alt="" width="100" height="100">
@@ -272,11 +250,10 @@
           <div class="work-copy">
             <h4 id="rondonto-title" lang="ja">倫敦塔</h4>
             <p class="byline">Short story</p>
-            <p class="description">The Tower of London: one visit during his London years, remembered once and kept.</p>
-            <span class="open-work" id="rondonto-action">Open <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+            <p class="description">The Tower of London: a visit to the Tower during Sōseki’s years in London.</p>
           </div>
         </a>
-        <a class="work" href="botchan-reader.html" aria-labelledby="botchan-title botchan-action">
+        <a class="work" href="botchan-reader.html" aria-labelledby="botchan-title">
           <div class="art art--botchan">
             <div class="cover" lang="ja" aria-hidden="true">
               <img class="cover-art" src="covers/botchan.svg" alt="" width="100" height="100">
@@ -286,12 +263,11 @@
           </div>
           <div class="work-copy">
             <h4 id="botchan-title" lang="ja">坊っちゃん</h4>
-            <p class="byline">Novel · 11 chapters</p>
+            <p class="byline">Novel, 11 chapters</p>
             <p class="description">Botchan: a young Tokyo teacher in a country school, and the trouble that follows.</p>
-            <span class="open-work" id="botchan-action">Open <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
           </div>
         </a>
-        <a class="work" href="kokoro-reader.html" aria-labelledby="kokoro-title kokoro-action">
+        <a class="work" href="kokoro-reader.html" aria-labelledby="kokoro-title">
           <div class="art art--kokoro">
             <div class="cover" lang="ja" aria-hidden="true">
               <img class="cover-art" src="covers/kokoro.svg" alt="" width="100" height="100">
@@ -301,9 +277,8 @@
           </div>
           <div class="work-copy">
             <h4 id="kokoro-title" lang="ja">こころ</h4>
-            <p class="byline">Novel · 3 parts, 10 pages</p>
+            <p class="byline">Novel in 3 parts</p>
             <p class="description">Kokoro: a student, his parents, and the man he calls Sensei.</p>
-            <span class="open-work" id="kokoro-action">Open <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
           </div>
         </a>
       </div>
@@ -311,10 +286,9 @@
     <section class="author" id="akutagawa" aria-labelledby="akutagawa-heading">
       <div class="section-head">
         <h3 id="akutagawa-heading">Akutagawa Ryūnosuke <span class="author-ja" lang="ja">芥川竜之介</span></h3>
-        <p>2 books</p>
       </div>
       <div class="novel-grid">
-        <a class="work" href="rashomon-reader.html" aria-labelledby="rashomon-title rashomon-action">
+        <a class="work" href="rashomon-reader.html" aria-labelledby="rashomon-title">
           <div class="art art--rashomon">
             <div class="cover" lang="ja" aria-hidden="true">
               <img class="cover-art" src="covers/rashomon.svg" alt="" width="100" height="100">
@@ -326,10 +300,9 @@
             <h4 id="rashomon-title" lang="ja">羅生門</h4>
             <p class="byline">Short story</p>
             <p class="description">Rashōmon: a servant waiting out the rain under the great gate.</p>
-            <span class="open-work" id="rashomon-action">Open <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
           </div>
         </a>
-        <a class="work" href="yabunonaka-reader.html" aria-labelledby="yabunonaka-title yabunonaka-action">
+        <a class="work" href="yabunonaka-reader.html" aria-labelledby="yabunonaka-title">
           <div class="art art--yabunonaka">
             <div class="cover" lang="ja" aria-hidden="true">
               <img class="cover-art" src="covers/yabunonaka.svg" alt="" width="100" height="100">
@@ -341,7 +314,6 @@
             <h4 id="yabunonaka-title" lang="ja">藪の中</h4>
             <p class="byline">Short story</p>
             <p class="description">In a Grove: seven accounts of a death in the bamboo grove, none agreeing.</p>
-            <span class="open-work" id="yabunonaka-action">Open <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
           </div>
         </a>
       </div>
@@ -350,15 +322,13 @@
     <section class="category category--pair" id="essays" aria-labelledby="essays-heading">
       <div class="category-head">
         <h2 id="essays-heading">Essays</h2>
-        <p>2 books</p>
       </div>
     <section class="author" id="tanizaki" aria-labelledby="tanizaki-heading">
       <div class="section-head">
         <h3 id="tanizaki-heading">Tanizaki Jun'ichirō <span class="author-ja" lang="ja">谷崎潤一郎</span></h3>
-        <p>1 book</p>
       </div>
       <div class="novel-grid">
-        <a class="work" href="inei-raisan-reader.html" aria-labelledby="inei-raisan-title inei-raisan-action">
+        <a class="work" href="inei-raisan-reader.html" aria-labelledby="inei-raisan-title">
           <div class="art art--inei-raisan">
             <div class="cover" lang="ja" aria-hidden="true">
               <img class="cover-art" src="covers/inei-raisan.svg" alt="" width="100" height="100">
@@ -370,7 +340,6 @@
             <h4 id="inei-raisan-title" lang="ja">陰翳礼讃</h4>
             <p class="byline">Essay</p>
             <p class="description">In Praise of Shadows: light, darkness, and the beauty of old Japanese houses.</p>
-            <span class="open-work" id="inei-raisan-action">Open <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
           </div>
         </a>
       </div>
@@ -378,10 +347,9 @@
     <section class="author" id="okakura" aria-labelledby="okakura-heading">
       <div class="section-head">
         <h3 id="okakura-heading">Okakura Tenshin <span class="author-ja" lang="ja">岡倉天心</span></h3>
-        <p>1 book</p>
       </div>
       <div class="novel-grid">
-        <a class="work" href="cha-no-hon-reader.html" aria-labelledby="cha-no-hon-title cha-no-hon-action">
+        <a class="work" href="cha-no-hon-reader.html" aria-labelledby="cha-no-hon-title">
           <div class="art art--cha-no-hon">
             <div class="cover" lang="ja" aria-hidden="true">
               <img class="cover-art" src="covers/cha-no-hon.svg" alt="" width="100" height="100">
@@ -391,9 +359,8 @@
           </div>
           <div class="work-copy">
             <h4 id="cha-no-hon-title" lang="ja">茶の本</h4>
-            <p class="byline">Tr. Muraoka Hiroshi · 7 chapters and notes</p>
+            <p class="byline">Translated by Muraoka Hiroshi</p>
             <p class="description">The Book of Tea: tea as a way of seeing art, beauty, and everyday life.</p>
-            <span class="open-work" id="cha-no-hon-action">Open <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
           </div>
         </a>
       </div>
@@ -402,7 +369,6 @@
   </main>
   <footer class="footer wrap">
     <div class="footer-top">
-      <p>Tap any word to see its meaning.</p>
       <details class="credits">
         <summary>Text and dictionary</summary>
         <div class="credits-content">
@@ -417,16 +383,12 @@
     </div>
     <div class="footer-standard">
       <div class="footer-row">
-        <span>© 2026 russkysong · Apache-2.0</span>
+        <span>© 2026 russkysong · Apache-2.0. No cookies. No analytics.</span>
         <div class="footer-links">
           <a href="https://russkysong.com/">russkysong.com</a>
           <a href="https://github.com/russkysong/kotodana">Source</a>
-          <a href="https://github.com/russkysong/kotodana/blob/main/SECURITY.md">Security</a>
           <a href="mailto:admin@russkysong.com">admin@russkysong.com</a>
         </div>
-      </div>
-      <div class="footer-row">
-        <span>No cookies. No analytics.</span>
       </div>
     </div>
   </footer>

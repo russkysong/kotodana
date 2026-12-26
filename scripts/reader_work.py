@@ -86,7 +86,7 @@ TTS_CONTROLS = re.compile(
 )
 TTS_SETTINGS = re.compile(
     r"          <div class=\"settings-row tts-settings\">\n"
-    r"            <span class=\"settings-label\">読み上げ</span>\n"
+    r"            <span class=\"settings-label\">読み上げ<span id=\"tts-engine\".*?</span></span>\n"
     r"            <div class=\"tts-rate-controls\" aria-label=\"読み上げ速度\">.*?</div>\n"
     r"          </div>\n",
     re.S,

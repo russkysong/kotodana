@@ -83,13 +83,14 @@ class ThemeTests(unittest.TestCase):
             tuple(DAYLIGHT[name] for name in ("paper", "surface", "ink", "line", "accent")),
         )
 
-    def test_settings_switch_saves_the_choice_the_page_reads_on_load(self):
+    def test_bar_button_saves_the_choice_the_page_reads_on_load(self):
         for template in TEMPLATES:
             with self.subTest(template=template.name):
                 html = template.read_text(encoding="utf-8")
-                panel = html[html.index('id="reader-settings-panel"'):html.index("<!-- /reader-toolbar -->")]
-                self.assertEqual(re.findall(r'data-theme-choice="(\w+)"', panel), ["light", "dark"])
-                self.assertIn("localStorage.setItem('study-theme-v1', button.dataset.themeChoice)", html)
+                bar = html[html.index("<!-- reader-toolbar -->"):html.index("<!-- /reader-toolbar -->")]
+                self.assertLess(bar.index('id="theme-toggle"'), bar.index('id="open-settings"'))
+                self.assertNotIn("data-theme-choice", html)
+                self.assertIn("localStorage.setItem('study-theme-v1', next)", html)
 
     def test_every_published_book_page_has_the_theme(self):
         pages = book_pages()
@@ -100,9 +101,8 @@ class ThemeTests(unittest.TestCase):
                 html = page.read_text(encoding="utf-8")
                 self.assert_light_unless_chosen(html)
                 if 'id="reader-settings-panel"' in html:
-                    self.assertIn('<span class="settings-label">Theme</span>', html)
-                    self.assertIn('data-theme-choice="light" aria-pressed="false">Light</button>', html)
-                    self.assertIn('data-theme-choice="dark" aria-pressed="false">Dark</button>', html)
+                    self.assertIn('id="theme-toggle"', html)
+                    self.assertIn("? 'Switch to light mode' : 'Switch to dark mode'", html)
 
     def test_shelf_and_missing_page_share_the_paper(self):
         for name in ("index.html", "404.html"):

@@ -247,9 +247,9 @@ def render_chapter(
     )
     for template_brand in ("<strong>学習リーダー</strong>",):
         if template_brand in result:
-            result = result.replace(template_brand, f"<strong>{html.escape(WORK_TITLE)}</strong>", 1)
+            brand = f"<strong>{html.escape(WORK_TITLE)}</strong>\n        <span>{html.escape(AUTHOR)}</span>"
+            result = result.replace(template_brand, brand, 1)
             break
-    result = result.replace("<span>JAPANESE READING MODE</span>", f"<span>{html.escape(AUTHOR)}</span>", 1)
     result, source_count = re.subn(
         r'(<a class="source-link" href=")[^"]+',
         rf"\g<1>{SOURCE_URL}",
