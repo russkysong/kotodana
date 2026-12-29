@@ -120,6 +120,7 @@ UI_ENGLISH = (
     ('aria-pressed="false" title="N1・N2の語だけ">難</button>', 'aria-pressed="false" title="N1–N2 words only">N1–N2</button>'),
     ('aria-pressed="false" title="N3以上の語">中</button>', 'aria-pressed="false" title="N3 and harder">N1–N3</button>'),
     ('aria-pressed="false" title="N4以上の語">易</button>', 'aria-pressed="false" title="N4 and harder">N1–N4</button>'),
+    ('aria-pressed="false" title="すべての語">全</button>', 'aria-pressed="false" title="Every word">All</button>'),
 )
 # Strings still in Korean on purpose: only the word notebook uses them, and it is
 # hidden online (see NO_NOTEBOOK_STYLE).

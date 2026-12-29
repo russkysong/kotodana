@@ -111,7 +111,7 @@
       right: 0;
       display: grid;
       gap: .75rem;
-      width: min(20.5rem, calc(100vw - 2 * var(--bar-edge)));
+      width: min(24rem, calc(100vw - 2 * var(--bar-edge)));
       padding: 1rem;
       border: 1px solid var(--line);
       border-radius: .85rem;
@@ -147,13 +147,15 @@
     .reader-settings .settings-panel :is(.font-controls, .furigana-levels, .tts-rate-controls) > * + * { border-left: 1px solid var(--line); }
     .reader-settings .furigana-levels > button[aria-pressed="true"] { color: var(--surface); background: var(--ink); font-weight: 600; }
     .reader-settings .settings-panel button:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
-    /* furigana-level: off (the default) hides readings until hover or tap.
+    /* furigana-level: off (the default) hides readings until hover or tap; all shows every one.
        tough/medium/okay always show readings on words at that level and harder.
        Words without a JLPT level count as hard. Tapping still opens every card. */
-    .reader-settings .settings-panel .furigana-levels { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .reader-settings .settings-panel .furigana-levels { grid-template-columns: .8fr repeat(3, minmax(0, 1.25fr)) .8fr; }
+    .reader-settings .settings-panel .furigana-levels > button { font-size: .78rem; letter-spacing: -.01em; }
     html[data-furigana="tough"] :is(.study-word, .reference-word):not([data-jlpt="N5"], [data-jlpt="N4"], [data-jlpt="N3"]) rt,
     html[data-furigana="medium"] :is(.study-word, .reference-word):not([data-jlpt="N5"], [data-jlpt="N4"]) rt,
-    html[data-furigana="okay"] :is(.study-word, .reference-word):not([data-jlpt="N5"]) rt { opacity: 1; }
+    html[data-furigana="okay"] :is(.study-word, .reference-word):not([data-jlpt="N5"]) rt,
+    html[data-furigana="all"] :is(.study-word, .reference-word, .speaker-name, .character-name) rt { opacity: 1; }
     .tts-settings[hidden] { display: none; }
     #tts-engine { position: absolute; top: 100%; left: 0; font-size: .6875rem; }
     .reader-settings.is-neural #tts-engine { display: none; }
@@ -696,6 +698,7 @@
               <button type="button" data-furigana="tough" aria-pressed="false" title="N1–N2 words only">N1–N2</button>
               <button type="button" data-furigana="medium" aria-pressed="false" title="N3 and harder">N1–N3</button>
               <button type="button" data-furigana="okay" aria-pressed="false" title="N4 and harder">N1–N4</button>
+              <button type="button" data-furigana="all" aria-pressed="false" title="Every word">All</button>
             </div>
           </div>
           <div class="settings-row tts-settings">
@@ -1510,22 +1513,25 @@
       try { readingScale = Number(localStorage.getItem(SCALE_KEY)) || 1; } catch (error) { storageAvailable = false; }
       readingScale = setReadingScale(readingScale);
 
-      // Furigana level: Tough (the default) shows readings on N1/N2 (and unlevelled) words.
-      // Tough shows readings on N1/N2 (and unlevelled) words,
-      // Medium adds N3, Okay adds N4. Other words show theirs when tapped.
-      const FURIGANA_KEY = 'study-furigana-level-v2';
-      const FURIGANA_LEVELS = ['off', 'tough', 'medium', 'okay'];
+      // Furigana level: Off (the default) shows a reading only on hover or tap.
+      // Tough always shows readings on N1/N2 (and unlevelled) words,
+      // Medium adds N3, Okay adds N4, All shows every reading.
+      const FURIGANA_KEY = 'study-furigana-level-v3';
+      const FURIGANA_LEVELS = ['off', 'tough', 'medium', 'okay', 'all'];
       const furiganaButtons = [...document.querySelectorAll('.furigana-levels [data-furigana]')];
       const setFuriganaLevel = (level) => {
-        const chosen = FURIGANA_LEVELS.includes(level) ? level : 'tough';
+        const chosen = FURIGANA_LEVELS.includes(level) ? level : 'off';
         document.documentElement.dataset.furigana = chosen;
         furiganaButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.furigana === chosen)));
-        try { localStorage.setItem(FURIGANA_KEY, chosen); } catch (error) { storageAvailable = false; }
       };
-      let furiganaLevel = 'tough';
-      try { furiganaLevel = localStorage.getItem(FURIGANA_KEY) || 'tough'; } catch (error) { storageAvailable = false; }
+      let furiganaLevel = 'off';
+      try { furiganaLevel = localStorage.getItem(FURIGANA_KEY) || 'off'; } catch (error) { storageAvailable = false; }
       setFuriganaLevel(furiganaLevel);
-      furiganaButtons.forEach((button) => button.addEventListener('click', () => setFuriganaLevel(button.dataset.furigana)));
+      furiganaButtons.forEach((button) => button.addEventListener('click', () => {
+        setFuriganaLevel(button.dataset.furigana);
+        // Saved only when chosen, so a visitor who never picks a level always gets the default.
+        try { localStorage.setItem(FURIGANA_KEY, button.dataset.furigana); } catch (error) { storageAvailable = false; }
+      }));
 
       const themeToggle = document.getElementById('theme-toggle');
       const showTheme = () => themeToggle.setAttribute('aria-label', document.documentElement.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
