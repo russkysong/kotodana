@@ -22,7 +22,7 @@ The shelf has eight books by four authors, all from [Aozora Bunko](https://www.a
 There is no account and nothing to install. You can:
 
 - tap a word for its reading, meaning, part of speech and level
-- show furigana on hard words only, or on more of them
+- show furigana on the hardest words only (the default), on more of them, or only when you hover or tap
 - read the text in vertical columns, in light or dark colours
 - listen to 吾輩は猫である, which has a recorded voice
 
@@ -40,7 +40,7 @@ Python scripts build every page ahead of time. The website is plain HTML files w
 
 ### Furigana levels
 
-Each common word has a level from N5 (easiest) to N1 (hardest). You choose which words show furigana: N1–N2, N1–N3 (the starting choice) or N1–N4. A word with no level counts as hard. Tapping a word always shows its reading.
+Each common word has a level from N5 (easiest) to N1 (hardest). Furigana starts on the hardest words only (N1–N2, and words with no level); in the settings you can show more of it (N1–N3, N1–N4) or turn automatic furigana off so it appears only when you hover or tap a word. Tapping a word always shows its reading.
 
 ### Where the meanings come from
 
